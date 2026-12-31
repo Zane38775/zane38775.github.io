@@ -63,19 +63,13 @@ const publishedProjects = projects.filter((p) => p.published && p.resumeFeatured
           <div>
             <h2 class="resume-name">{zh.fullName}</h2>
             <p class="resume-role">
-              <a href={profile.vibooLandingUrl} target="_blank" rel="noopener noreferrer">VIBOO</a>
-              {' '}联合创始人兼 CEO &middot; {zh.location}
+              VIBOO 联合创始人兼 CEO &middot; {zh.location}
             </p>
           </div>
           <div class="resume-contact">
             <a href={`mailto:${profile.email}`}>{profile.email}</a>
             <a href={profile.github} target="_blank" rel="noopener noreferrer">{profile.githubHandle}</a>
-            <span>
-              <a href={profile.vibooLandingUrl} target="_blank" rel="noopener noreferrer">
-                {profile.vibooLandingHost}
-              </a>
-              {' '}&middot; {profile.siteUrl.replace('https://', '')}
-            </span>
+            <span>{profile.siteUrl.replace('https://', '')}</span>
           </div>
         </header>
 
@@ -87,16 +81,7 @@ const publishedProjects = projects.filter((p) => p.published && p.resumeFeatured
               <div>
                 <div class="resume-entry__head">{item.role}</div>
                 <div class="resume-entry__org">
-                  {item.org === 'VIBOO' ? (
-                    <>
-                      <a href={profile.vibooLandingUrl} target="_blank" rel="noopener noreferrer">
-                        VIBOO ({profile.vibooLandingHost}) ↗
-                      </a>
-                      {' '}&middot; {item.location}
-                    </>
-                  ) : (
-                    <>{item.org} &middot; {item.location}</>
-                  )}
+                  {item.org} &middot; {item.location}
                 </div>
                 <p class="resume-entry__text">{item.summary}</p>
               </div>

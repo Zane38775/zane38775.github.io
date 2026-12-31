@@ -34,18 +34,11 @@ const lineage = zh.vibooLineage;
       <div class="actions" style="margin-top: 24px;">
         <a
           class="btn btn--primary"
-          href={profile.vibooLandingUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          打开 VIBOO 官网 ({profile.vibooLandingHost}) ↗
-        </a>
-        <a
-          class="btn btn--secondary"
           href={`mailto:${profile.email}?subject=${encodeURIComponent('VIBOO — 交流探讨')}`}
         >
           就 VIBOO 发邮件交流
         </a>
+        <a class="text-action" href="/zh/#work">浏览代表工程手记 &rarr;</a>
       </div>
 
       <dl class="meta-bar">
@@ -56,14 +49,6 @@ const lineage = zh.vibooLineage;
         <div>
           <dt>方向</dt>
           <dd>实体 AI 乐器 · 家庭派对场景</dd>
-        </div>
-        <div>
-          <dt>产品官网</dt>
-          <dd>
-            <a href={profile.vibooLandingUrl} target="_blank" rel="noopener noreferrer">
-              {profile.vibooLandingHost} ↗
-            </a>
-          </dd>
         </div>
         <div>
           <dt>最近核验</dt>
@@ -202,14 +187,6 @@ const lineage = zh.vibooLineage;
         <div class="actions">
           <a
             class="btn btn--primary"
-            href={profile.vibooLandingUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            打开 VIBOO 官网 ({profile.vibooLandingHost}) ↗
-          </a>
-          <a
-            class="btn btn--secondary"
             href={`mailto:${profile.email}?subject=${encodeURIComponent('VIBOO — 交流探讨')}`}
           >
             发邮件交流 VIBOO

@@ -125,25 +125,41 @@ for (const file of [...srcFiles, ...distFiles]) {
   }
 }
 
-// 4. Approved external VIBOO Landing Page presence check
+// 4. Approved external VIBOO Landing Page strict single-link check
 const approvedVibooUrl = 'https://dj.viboo.top/';
-const vibooRequiredPages = [
-  'index.html',
-  'zh/index.html',
-  'viboo/index.html',
-  'zh/viboo/index.html',
-  'about/index.html',
-  'zh/about/index.html',
-  'resume/index.html',
-  'zh/resume/index.html',
-];
+const vibooSingleLinkPages = new Set(['index.html', 'zh/index.html']);
+const allDistHtmlFiles = distFiles.filter((f) => f.endsWith('.html'));
 
-for (const relPage of vibooRequiredPages) {
-  const fullPath = path.join(distDir, relPage);
-  if (!fs.existsSync(fullPath)) continue;
-  const html = fs.readFileSync(fullPath, 'utf8');
-  if (!html.includes(`href="${approvedVibooUrl}"`)) {
-    errors.push(`Missing approved VIBOO landing page link (${approvedVibooUrl}) in dist/${relPage}`);
+for (const htmlFile of allDistHtmlFiles) {
+  const relPage = path.relative(distDir, htmlFile).replace(/\\/g, '/');
+  const html = fs.readFileSync(htmlFile, 'utf8');
+  const fullUrlCount = (html.match(/https:\/\/dj\.viboo\.top\//gi) || []).length;
+  const hostCount = (html.match(/dj\.viboo\.top/gi) || []).length;
+  const hrefCount = (html.match(/href="https:\/\/dj\.viboo\.top\/"/g) || []).length;
+
+  if (vibooSingleLinkPages.has(relPage)) {
+    if (fullUrlCount !== 1 || hostCount !== 1 || hrefCount !== 1) {
+      errors.push(
+        `Expected exact count 1 for ${approvedVibooUrl} / dj.viboo.top in dist/${relPage} (got url=${fullUrlCount}, host=${hostCount}, href=${hrefCount})`
+      );
+    }
+  } else {
+    if (fullUrlCount !== 0 || hostCount !== 0) {
+      errors.push(
+        `Expected 0 occurrences of dj.viboo.top in dist/${relPage} (got url=${fullUrlCount}, host=${hostCount})`
+      );
+    }
+  }
+}
+
+// 4b. Verify generated resume PDFs do not contain dj.viboo.top in uncompressed stream text
+for (const pdfRel of ['resume/zane-cheng-resume-en.pdf', 'resume/zane-cheng-resume-zh.pdf']) {
+  const pdfPath = path.join(distDir, pdfRel);
+  if (fs.existsSync(pdfPath)) {
+    const raw = fs.readFileSync(pdfPath).toString('latin1');
+    if (/dj\.viboo\.top/i.test(raw)) {
+      errors.push(`Forbidden dj.viboo.top reference found in binary dist/${pdfRel}`);
+    }
   }
 }
 
@@ -183,10 +199,14 @@ for (const pair of pairedRoutes) {
   }
 }
 
-// 6. Sitemap completeness check (all 14 EN + ZH routes)
+// 6. Sitemap completeness check (all 16 EN + ZH routes)
 const sitemapPath = path.join(distDir, 'sitemap.xml');
 if (fs.existsSync(sitemapPath)) {
   const sitemapXml = fs.readFileSync(sitemapPath, 'utf8');
+  const locCount = (sitemapXml.match(/<loc>/g) || []).length;
+  if (locCount !== pairedRoutes.length * 2) {
+    errors.push(`Expected ${pairedRoutes.length * 2} <loc> entries in sitemap.xml, got ${locCount}`);
+  }
   for (const pair of pairedRoutes) {
     for (const route of [pair.en, pair.zh]) {
       const loc = `<loc>${siteOrigin}${route}</loc>`;
@@ -237,5 +257,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `OK: Verified ${distFiles.length} dist files, ${srcFiles.length} src files, ${pairedRoutes.length} EN/ZH paired routes (${pairedRoutes.length * 2} pages), bidirectional hreflang, approved ${approvedVibooUrl} links, 2 resume PDFs, 0 redline hits, and 0 broken internal links.`
+  `OK: Verified ${distFiles.length} dist files, ${srcFiles.length} src files, ${pairedRoutes.length} EN/ZH paired routes (${pairedRoutes.length * 2} pages), bidirectional hreflang, strict single-link ${approvedVibooUrl} (1 on EN/ZH home, 0 everywhere else), 2 resume PDFs, 0 redline hits, and 0 broken internal links.`
 );

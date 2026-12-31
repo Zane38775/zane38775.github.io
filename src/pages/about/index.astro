@@ -22,7 +22,7 @@ import profile from '../../data/profile.json';
       <h1 class="page-title">{profile.fullName}</h1>
       <p class="page-lead">
         Co-founder &amp; CEO of{' '}
-        <a href={profile.vibooLandingUrl} target="_blank" rel="noopener noreferrer">VIBOO ↗</a>{' '}
+        <a href="/viboo/">VIBOO</a>{' '}
         in Hong Kong. Trained in Integrative Systems &amp; Design (CS Stream) and Big Data Technology
         at HKUST, working at the boundary of embedded hardware, sensing, algorithms, and tactile
         software interfaces.
@@ -44,14 +44,6 @@ import profile from '../../data/profile.json';
             <p>{profile.now.product}</p>
             <div class="actions actions--tight" style="margin-top: 4px;">
               <a class="text-action" href="/viboo/">Interaction notes &rarr;</a>
-              <a
-                class="text-action"
-                href={profile.vibooLandingUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Visit VIBOO Landing Page ({profile.vibooLandingHost}) ↗
-              </a>
             </div>
           </div>
           <div class="note-card">
@@ -155,9 +147,7 @@ import profile from '../../data/profile.json';
               <p class="timeline-org">
                 {item.org === 'VIBOO' ? (
                   <>
-                    <a href={profile.vibooLandingUrl} target="_blank" rel="noopener noreferrer">
-                      VIBOO ({profile.vibooLandingHost}) ↗
-                    </a>
+                    <a href="/viboo/">VIBOO</a>
                     {' '}&middot; {item.location}
                   </>
                 ) : (

@@ -23,8 +23,8 @@ const zh = profile.zh;
       <p class="kicker">背景与工程方法</p>
       <h1 class="page-title">{zh.fullName}</h1>
       <p class="page-lead">
-        <a href={profile.vibooLandingUrl} target="_blank" rel="noopener noreferrer">VIBOO ↗</a>
-        联合创始人兼 CEO，常驻中国香港。本科毕业于香港科技大学（HKUST）综合系统与设计（计算机方向）及大数据科技专业，长期在嵌入式硬件、传感、算法与实体软件交互的交叉地带工作。
+        <a href="/zh/viboo/">VIBOO</a>
+        {' '}联合创始人兼 CEO，常驻中国香港。本科毕业于香港科技大学（HKUST）综合系统与设计（计算机方向）及大数据科技专业，长期在嵌入式硬件、传感、算法与实体软件交互的交叉地带工作。
       </p>
     </div>
   </section>
@@ -43,14 +43,6 @@ const zh = profile.zh;
             <p>{zh.now.product}</p>
             <div class="actions actions--tight" style="margin-top: 4px;">
               <a class="text-action" href="/zh/viboo/">交互手记 &rarr;</a>
-              <a
-                class="text-action"
-                href={profile.vibooLandingUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                访问 VIBOO 官网 ({profile.vibooLandingHost}) ↗
-              </a>
             </div>
           </div>
           <div class="note-card">
@@ -149,9 +141,7 @@ const zh = profile.zh;
               <p class="timeline-org">
                 {item.org === 'VIBOO' ? (
                   <>
-                    <a href={profile.vibooLandingUrl} target="_blank" rel="noopener noreferrer">
-                      VIBOO ({profile.vibooLandingHost}) ↗
-                    </a>
+                    <a href="/zh/viboo/">VIBOO</a>
                     {' '}&middot; {item.location}
                   </>
                 ) : (
