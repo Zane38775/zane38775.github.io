@@ -8,6 +8,7 @@ import profile from '../../data/profile.json';
   title="About & Now — Zane Cheng"
   description="Background, HKUST systems design education, engineering and research experience, and current focus of Zane Cheng, Co-founder & CEO of VIBOO."
   canonicalPath="/about/"
+  lang="en"
 >
   <section class="page-header">
     <div class="container">
@@ -19,9 +20,11 @@ import profile from '../../data/profile.json';
       <p class="kicker">Background &amp; Methodology</p>
       <h1 class="page-title">{profile.fullName}</h1>
       <p class="page-lead">
-        Co-founder &amp; CEO of VIBOO in Hong Kong. Trained in Integrative Systems &amp; Design (CS
-        Stream) and Big Data Technology at HKUST, working at the boundary of embedded hardware,
-        sensing, algorithms, and tactile software interfaces.
+        Co-founder &amp; CEO of{' '}
+        <a href={profile.vibooLandingUrl} target="_blank" rel="noopener noreferrer">VIBOO ↗</a>{' '}
+        in Hong Kong. Trained in Integrative Systems &amp; Design (CS Stream) and Big Data Technology
+        at HKUST, working at the boundary of embedded hardware, sensing, algorithms, and tactile
+        software interfaces.
       </p>
     </div>
   </section>
@@ -38,6 +41,17 @@ import profile from '../../data/profile.json';
           <div class="note-card">
             <p class="mono">PRODUCT</p>
             <p>{profile.now.product}</p>
+            <div class="actions actions--tight" style="margin-top: 4px;">
+              <a class="text-action" href="/viboo/">Interaction notes &rarr;</a>
+              <a
+                class="text-action"
+                href={profile.vibooLandingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Visit VIBOO Landing Page ({profile.vibooLandingHost}) ↗
+              </a>
+            </div>
           </div>
           <div class="note-card">
             <p class="mono">ENGINEERING EXPLORATION</p>
@@ -110,7 +124,7 @@ import profile from '../../data/profile.json';
         <a class="text-action" href="/resume/">Open printable résumé &rarr;</a>
       </div>
 
-      <CareerTimelineDiagram />
+      <CareerTimelineDiagram lang="en" />
 
       <div class="section-head" style="margin-top: 56px;">
         <div>
@@ -125,7 +139,18 @@ import profile from '../../data/profile.json';
             <div class="timeline-period">{item.period}</div>
             <div>
               <h3 class="timeline-title">{item.role}</h3>
-              <p class="timeline-org">{item.org} &middot; {item.location}</p>
+              <p class="timeline-org">
+                {item.org === 'VIBOO' ? (
+                  <>
+                    <a href={profile.vibooLandingUrl} target="_blank" rel="noopener noreferrer">
+                      VIBOO ({profile.vibooLandingHost}) ↗
+                    </a>
+                    {' '}&middot; {item.location}
+                  </>
+                ) : (
+                  <>{item.org} &middot; {item.location}</>
+                )}
+              </p>
               <p class="timeline-desc">{item.summary}</p>
             </div>
           </div>

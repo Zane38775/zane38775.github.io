@@ -1,4 +1,18 @@
 ---
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+const isZh = lang === 'zh';
+const sansFont = isZh
+  ? "'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif"
+  : "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+const monoFont = isZh
+  ? "ui-monospace, SFMono-Regular, Menlo, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace"
+  : "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
 ---
 
 <figure class="method-diagram">
@@ -13,9 +27,11 @@
       aria-labelledby="fig03-method-title fig03-method-desc"
       xmlns="http://www.w3.org/2000/svg"
     >
-      <title id="fig03-method-title">Engineering Method Loop</title>
+      <title id="fig03-method-title">{isZh ? '工程方法闭环' : 'Engineering Method Loop'}</title>
       <desc id="fig03-method-desc">
-        Three-step engineering loop: 01 Constraint and User, 02 Input / Process / Feedback, 03 Verified vs. Open, with a dashed feedback loop returning open limits to the next round of verification.
+        {isZh
+          ? '三步工程闭环：01 约束与使用者，02 输入 / 决策 / 反馈，03 已验证与待验证，并通过虚线回环将待验证边界送回下一轮问题定义。'
+          : 'Three-step engineering loop: 01 Constraint and User, 02 Input / Process / Feedback, 03 Verified vs. Open, with a dashed feedback loop returning open limits to the next round of verification.'}
       </desc>
       <defs>
         <marker id="ml-d-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -34,35 +50,59 @@
         <line x1="605" y1="40" x2="605" y2="45" />
         <line x1="896" y1="40" x2="896" y2="46" />
       </g>
-      <text x="24" y="26" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#58615E" letter-spacing="0.05em">FIG. 03 · ENGINEERING METHOD LOOP · ITERATIVE VERIFICATION</text>
-      <text x="896" y="26" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#58615E">CLOSED-LOOP NOTES</text>
+      <text x="24" y="26" font-family={monoFont} font-size="11" fill="#58615E" letter-spacing="0.04em">
+        {isZh ? '图 03 · 工程方法闭环 · 迭代验证' : 'FIG. 03 · ENGINEERING METHOD LOOP · ITERATIVE VERIFICATION'}
+      </text>
+      <text x="896" y="26" text-anchor="end" font-family={monoFont} font-size="10" fill="#58615E">
+        {isZh ? '闭环记录' : 'CLOSED-LOOP NOTES'}
+      </text>
 
-      <!-- Step 01: x=24, w=256 -->
+      <!-- Step 01 -->
       <rect x="24" y="60" width="256" height="86" rx="4" fill="#FFFFFF" stroke="#17221F" stroke-width="1.45" />
-      <text x="40" y="82" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#58615E">STEP 01 · PROBLEM FRAME</text>
-      <text x="40" y="108" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15.5" font-weight="600" fill="#17221F">Constraint &amp; User</text>
-      <text x="40" y="130" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#58615E">Who acts, under what physical limit</text>
+      <text x="40" y="82" font-family={monoFont} font-size="10.5" fill="#58615E">
+        {isZh ? '步骤 01 · 问题界定' : 'STEP 01 · PROBLEM FRAME'}
+      </text>
+      <text x="40" y="108" font-family={sansFont} font-size="15.5" font-weight="600" fill="#17221F">
+        {isZh ? '约束与使用者' : 'Constraint & User'}
+      </text>
+      <text x="40" y="130" font-family={sansFont} font-size="12" fill="#58615E">
+        {isZh ? '明确谁在操作、受限于何种物理条件' : 'Who acts, under what physical limit'}
+      </text>
 
       <line x1="280" y1="103" x2="324" y2="103" stroke="#17221F" stroke-width="1.6" marker-end="url(#ml-d-ink)" />
 
-      <!-- Step 02: x=332, w=256 (Blue highlight) -->
+      <!-- Step 02 -->
       <rect x="332" y="60" width="256" height="86" rx="4" fill="#E8EEFA" stroke="#214DCC" stroke-width="1.75" />
-      <text x="348" y="82" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#214DCC" font-weight="600">STEP 02 · SYSTEM PATH</text>
-      <text x="348" y="108" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15.5" font-weight="600" fill="#17221F">Input / Process / Feedback</text>
-      <text x="348" y="130" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#58615E">Signal path, trade-off &amp; human override</text>
+      <text x="348" y="82" font-family={monoFont} font-size="10.5" fill="#214DCC" font-weight="600">
+        {isZh ? '步骤 02 · 系统路径' : 'STEP 02 · SYSTEM PATH'}
+      </text>
+      <text x="348" y="108" font-family={sansFont} font-size="15.5" font-weight="600" fill="#17221F">
+        {isZh ? '输入 / 决策 / 反馈' : 'Input / Process / Feedback'}
+      </text>
+      <text x="348" y="130" font-family={sansFont} font-size="12" fill="#58615E">
+        {isZh ? '梳理信号链路、核心权衡与人工介入' : 'Signal path, trade-off & human override'}
+      </text>
 
       <line x1="588" y1="103" x2="632" y2="103" stroke="#214DCC" stroke-width="1.75" marker-end="url(#ml-d-blue)" />
 
-      <!-- Step 03: x=640, w=256 -->
+      <!-- Step 03 -->
       <rect x="640" y="60" width="256" height="86" rx="4" fill="#FFFFFF" stroke="#17221F" stroke-width="1.45" />
-      <text x="656" y="82" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#58615E">STEP 03 · EVIDENCE GATE</text>
-      <text x="656" y="108" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15.5" font-weight="600" fill="#17221F">Verified vs. Open</text>
-      <text x="656" y="130" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" fill="#58615E">Separate tested facts from open bets</text>
+      <text x="656" y="82" font-family={monoFont} font-size="10.5" fill="#58615E">
+        {isZh ? '步骤 03 · 证据闸门' : 'STEP 03 · EVIDENCE GATE'}
+      </text>
+      <text x="656" y="108" font-family={sansFont} font-size="15.5" font-weight="600" fill="#17221F">
+        {isZh ? '已验证与待验证' : 'Verified vs. Open'}
+      </text>
+      <text x="656" y="130" font-family={sansFont} font-size="12" fill="#58615E">
+        {isZh ? '区分已实测事实与尚待检验假设' : 'Separate tested facts from open bets'}
+      </text>
 
       <!-- Dashed feedback loop returning 03 -> 01 -->
       <path d="M 768 146 L 768 196 L 152 196 L 152 154" fill="none" stroke="#214DCC" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ml-d-blue)" />
       <rect x="278" y="182" width="364" height="28" rx="3" fill="#F7F7F2" stroke="#CFD5D1" stroke-width="1" />
-      <text x="460" y="200" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#214DCC" font-weight="600" letter-spacing="0.04em">FEEDBACK LOOP · NEXT ROUND OF VERIFICATION</text>
+      <text x="460" y="200" text-anchor="middle" font-family={monoFont} font-size="10" fill="#214DCC" font-weight="600" letter-spacing="0.04em">
+        {isZh ? '反馈闭环 · 进入下一轮约束验证' : 'FEEDBACK LOOP · NEXT ROUND OF VERIFICATION'}
+      </text>
     </svg>
 
     <!-- Mobile vertical loop -->
@@ -75,9 +115,11 @@
       aria-labelledby="fig03-method-m-title fig03-method-m-desc"
       xmlns="http://www.w3.org/2000/svg"
     >
-      <title id="fig03-method-m-title">Engineering Method Loop</title>
+      <title id="fig03-method-m-title">{isZh ? '工程方法闭环' : 'Engineering Method Loop'}</title>
       <desc id="fig03-method-m-desc">
-        Vertical mobile layout of the three-step engineering loop: 01 Constraint and User, 02 Input / Process / Feedback, 03 Verified vs. Open, with a dashed return loop.
+        {isZh
+          ? '移动端三步工程闭环：约束与使用者、输入/决策/反馈、已验证与待验证。'
+          : 'Vertical mobile layout of the three-step engineering loop.'}
       </desc>
       <defs>
         <marker id="ml-m-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -90,36 +132,44 @@
 
       <rect x="0.5" y="0.5" width="399" height="355" rx="4" fill="#F7F7F2" stroke="#CFD5D1" />
       <line x1="16" y1="38" x2="384" y2="38" stroke="#CFD5D1" />
-      <text x="16" y="24" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#58615E" letter-spacing="0.04em">FIG. 03 · ENGINEERING METHOD LOOP</text>
+      <text x="16" y="24" font-family={monoFont} font-size="10.5" fill="#58615E" letter-spacing="0.03em">
+        {isZh ? '图 03 · 工程方法闭环' : 'FIG. 03 · ENGINEERING METHOD LOOP'}
+      </text>
 
       <!-- Step 01 -->
       <rect x="52" y="54" width="328" height="68" rx="4" fill="#FFFFFF" stroke="#17221F" stroke-width="1.4" />
-      <text x="66" y="74" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#58615E">01 · PROBLEM FRAME</text>
-      <text x="66" y="95" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="600" fill="#17221F">Constraint &amp; User</text>
-      <text x="66" y="112" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#58615E">Who acts, under what physical limit</text>
+      <text x="66" y="74" font-family={monoFont} font-size="9.5" fill="#58615E">{isZh ? '01 · 问题界定' : '01 · PROBLEM FRAME'}</text>
+      <text x="66" y="95" font-family={sansFont} font-size="14" font-weight="600" fill="#17221F">{isZh ? '约束与使用者' : 'Constraint & User'}</text>
+      <text x="66" y="112" font-family={sansFont} font-size="11.5" fill="#58615E">{isZh ? '谁在操作，受限于何种物理条件' : 'Who acts, under what physical limit'}</text>
 
       <line x1="216" y1="122" x2="216" y2="144" stroke="#17221F" stroke-width="1.5" marker-end="url(#ml-m-ink)" />
 
       <!-- Step 02 -->
       <rect x="52" y="150" width="328" height="68" rx="4" fill="#E8EEFA" stroke="#214DCC" stroke-width="1.65" />
-      <text x="66" y="170" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#214DCC" font-weight="600">02 · SYSTEM PATH</text>
-      <text x="66" y="191" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="600" fill="#17221F">Input / Process / Feedback</text>
-      <text x="66" y="208" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#58615E">Signal path, trade-off &amp; human override</text>
+      <text x="66" y="170" font-family={monoFont} font-size="9.5" fill="#214DCC" font-weight="600">{isZh ? '02 · 系统路径' : '02 · SYSTEM PATH'}</text>
+      <text x="66" y="191" font-family={sansFont} font-size="14" font-weight="600" fill="#17221F">{isZh ? '输入 / 决策 / 反馈' : 'Input / Process / Feedback'}</text>
+      <text x="66" y="208" font-family={sansFont} font-size="11.5" fill="#58615E">{isZh ? '信号链路、工程权衡与人工介入' : 'Signal path, trade-off & human override'}</text>
 
       <line x1="216" y1="218" x2="216" y2="240" stroke="#214DCC" stroke-width="1.6" marker-end="url(#ml-m-blue)" />
 
       <!-- Step 03 -->
       <rect x="52" y="246" width="328" height="68" rx="4" fill="#FFFFFF" stroke="#17221F" stroke-width="1.4" />
-      <text x="66" y="266" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#58615E">03 · EVIDENCE GATE</text>
-      <text x="66" y="287" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14" font-weight="600" fill="#17221F">Verified vs. Open</text>
-      <text x="66" y="304" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" fill="#58615E">Separate tested facts from open bets</text>
+      <text x="66" y="266" font-family={monoFont} font-size="9.5" fill="#58615E">{isZh ? '03 · 证据闸门' : '03 · EVIDENCE GATE'}</text>
+      <text x="66" y="287" font-family={sansFont} font-size="14" font-weight="600" fill="#17221F">{isZh ? '已验证与待验证' : 'Verified vs. Open'}</text>
+      <text x="66" y="304" font-family={sansFont} font-size="11.5" fill="#58615E">{isZh ? '区分实测事实与待检验假设' : 'Separate tested facts from open bets'}</text>
 
       <!-- Left dashed return rail -->
       <path d="M 52 280 L 24 280 L 24 88 L 44 88" fill="none" stroke="#214DCC" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ml-m-blue)" />
-      <text x="216" y="338" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#214DCC" font-weight="600">NEXT ROUND OF VERIFICATION</text>
+      <text x="216" y="338" text-anchor="middle" font-family={monoFont} font-size="9.5" fill="#214DCC" font-weight="600">
+        {isZh ? '进入下一轮约束验证' : 'NEXT ROUND OF VERIFICATION'}
+      </text>
     </svg>
   </div>
   <figcaption class="diagram-caption">
-    <strong>Fig. 03</strong> — Engineering method loop. Open questions from each test cycle feed directly back into the next constraint definition.
+    {isZh ? (
+      <><strong>图 03</strong> — 工程方法闭环。每一轮验证暴露出的未解问题，都会直接反馈为下一轮的约束定义。</>
+    ) : (
+      <><strong>Fig. 03</strong> — Engineering method loop. Open questions from each test cycle feed directly back into the next constraint definition.</>
+    )}
   </figcaption>
 </figure>

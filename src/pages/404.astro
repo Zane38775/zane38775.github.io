@@ -4,24 +4,43 @@ import profile from '../data/profile.json';
 ---
 
 <Base
-  title="Page Not Found — Zane Cheng"
-  description="The requested page could not be found on zane38775.github.io."
+  title="404 · Page Not Found / 页面未找到 — Zane Cheng"
+  description="The requested page could not be found on zane38775.github.io. 请返回英文或简体中文首页继续浏览。"
   canonicalPath="/404.html"
   noindex={true}
+  lang="en"
 >
   <section class="section section--first">
     <div class="container">
-      <p class="kicker">HTTP 404 · Route Not Found</p>
-      <h1 class="page-title">This page doesn’t exist here.</h1>
-      <p class="page-lead" style="margin-bottom: 28px;">
-        The link may have moved during the site refresh. You can jump straight back to the main
-        sections below.
+      <p class="kicker">HTTP 404 · Route Not Found / 页面未找到</p>
+      <h1 class="page-title" style="max-width: 28ch;">
+        This page doesn’t exist here.
+      </h1>
+      <p class="page-lead" style="margin-bottom: 12px;">
+        The link may have moved during the site refresh. Jump directly back to the English or
+        Simplified Chinese home page below.
       </p>
-      <div class="actions">
-        <a class="btn btn--primary" href="/">Return home</a>
-        <a class="text-action" href="/viboo/">VIBOO notes &rarr;</a>
-        <a class="text-action" href="/#work">Selected work &rarr;</a>
-        <a class="text-action" href={`mailto:${profile.email}`}>Contact &rarr;</a>
+      <p class="page-lead" lang="zh-Hans" style="margin-bottom: 28px;">
+        你访问的链接可能已在站点升级后迁移。可以直接返回英文首页或简体中文首页继续浏览。
+      </p>
+
+      <div class="actions" style="margin-bottom: 24px;">
+        <a class="btn btn--primary" href="/">Return Home (EN)</a>
+        <a class="btn btn--secondary" href="/zh/" hreflang="zh-Hans" lang="zh-Hans">返回中文首页 (/zh/)</a>
+      </div>
+
+      <div class="actions actions--tight">
+        <a class="text-action" href="/viboo/">VIBOO (EN) &rarr;</a>
+        <a class="text-action" href="/zh/viboo/" hreflang="zh-Hans" lang="zh-Hans">VIBOO（中文） &rarr;</a>
+        <a
+          class="text-action"
+          href={profile.vibooLandingUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          VIBOO Landing Page ({profile.vibooLandingHost}) ↗
+        </a>
+        <a class="text-action" href={`mailto:${profile.email}`}>Contact / 联系 &rarr;</a>
       </div>
     </div>
   </section>

@@ -1,12 +1,22 @@
 ---
+import type { Lang } from '../lib/i18n';
+
 interface Props {
   type: 'collar' | 'lamp' | 'pointcloud';
   caption: string;
+  lang?: Lang;
 }
 
-const { type, caption } = Astro.props;
+const { type, caption, lang = 'en' } = Astro.props;
+const isZh = lang === 'zh';
+const sansFont = isZh
+  ? "'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif"
+  : "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+const monoFont = isZh
+  ? "ui-monospace, SFMono-Regular, Menlo, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace"
+  : "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
 
-const specs = {
+const specsEn = {
   collar: {
     header: 'FIG. 02 · SYSTEM PIPELINE · INPUT → FILTERING → HUMAN-IN-THE-LOOP FEEDBACK',
     boxes: [
@@ -36,7 +46,37 @@ const specs = {
   },
 };
 
-const spec = specs[type];
+const specsZh = {
+  collar: {
+    header: '图 02 · 系统管线 · 传感采集 → 时间窗过滤 → 人在回路反馈',
+    boxes: [
+      { step: '01 · 传感采集', title: '项圈穿戴节点', sub: 'ESP32-S3 + MPU6050 6 轴 IMU', accent: false },
+      { step: '02 · 传输与边缘', title: '时间窗结构化遥测', sub: 'JSON 窗口包送入边缘分析器', accent: false },
+      { step: '03 · 决策反馈', title: '低干扰异常摘要', sub: '主人复核确认以抑制误报疲劳', accent: true },
+    ],
+    footer: '范围：原型 PCB 与固件至边缘管线 · 连续 BLE 续航与跨犬种误报率属于尚待实地验证边界',
+  },
+  lamp: {
+    header: '图 02 · 单关节控制回路 · 角度传感 → 重力前馈补偿 → 无刷直驱',
+    boxes: [
+      { step: '01 · 状态输入', title: '转角与手推外力', sub: '关节编码器 + 直接手推介入', accent: false },
+      { step: '02 · 力矩控制', title: '重力前馈力矩平衡', sub: '动态抵消自重并保持柔顺悬停', accent: true },
+      { step: '03 · 执行机构', title: '无刷直驱单关节', sub: '无减速箱单轴台架验证', accent: false },
+    ],
+    footer: '范围：单关节结构与控制权衡 · 持续负载上限、线圈温升与五轴协同仍待台架实测',
+  },
+  pointcloud: {
+    header: '图 02 · 几何处理管线 · 原始扫描 → 截面切片滤波 → 封闭体积积分',
+    boxes: [
+      { step: '01 · 原始输入', title: '工业罐体原始点云', sub: '含掠射角边界噪点与杂散外点', accent: false },
+      { step: '02 · 核心精修', title: '截面切片轮廓滤波', sub: '逐层在二维截面剔除边界异常点', accent: true },
+      { step: '03 · 几何输出', title: '三维网格与体积积分', sub: '构建封闭外壳并逐层积分求解体积', accent: false },
+    ],
+    footer: '范围：Python / C++ / OpenCV / NumPy 实习算法管线 · 原始工业扫描与客户精度日志保密未公开',
+  },
+};
+
+const spec = (isZh ? specsZh : specsEn)[type];
 ---
 
 <figure>
@@ -50,14 +90,14 @@ const spec = specs[type];
       xmlns="http://www.w3.org/2000/svg"
     >
       <defs>
-        <marker id={`wd-arrow-${type}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <marker id={`wd-arrow-${type}-${lang}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
           <path d="M 1 1 L 9 5 L 1 9 z" fill="#214DCC" />
         </marker>
       </defs>
 
       <rect x="0.5" y="0.5" width="919" height="225" rx="4" fill="#F7F7F2" stroke="#CFD5D1" />
       <line x1="24" y1="42" x2="896" y2="42" stroke="#CFD5D1" />
-      <text x="24" y="27" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#58615E" letter-spacing="0.05em">{spec.header}</text>
+      <text x="24" y="27" font-family={monoFont} font-size="11" fill="#58615E" letter-spacing="0.04em">{spec.header}</text>
 
       {spec.boxes.map((box, idx) => {
         const x = 24 + idx * 308;
@@ -76,7 +116,7 @@ const spec = specs[type];
             <text
               x={x + 18}
               y="91"
-              font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+              font-family={monoFont}
               font-size="10.5"
               fill={box.accent ? '#214DCC' : '#58615E'}
               font-weight={box.accent ? '600' : '400'}
@@ -86,8 +126,8 @@ const spec = specs[type];
             <text
               x={x + 18}
               y="121"
-              font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
-              font-size="16"
+              font-family={sansFont}
+              font-size={isZh ? '15.5' : '16'}
               font-weight="600"
               fill="#17221F"
             >
@@ -96,7 +136,7 @@ const spec = specs[type];
             <text
               x={x + 18}
               y="145"
-              font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+              font-family={sansFont}
               font-size="12"
               fill="#58615E"
             >
@@ -110,14 +150,14 @@ const spec = specs[type];
                 y2="115"
                 stroke="#214DCC"
                 stroke-width="1.75"
-                marker-end={`url(#wd-arrow-${type})`}
+                marker-end={`url(#wd-arrow-${type}-${lang})`}
               />
             )}
           </g>
         );
       })}
 
-      <text x="24" y="202" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#58615E">{spec.footer}</text>
+      <text x="24" y="202" font-family={monoFont} font-size="10" fill="#58615E">{spec.footer}</text>
     </svg>
   </div>
   <figcaption class="diagram-caption">{caption}</figcaption>

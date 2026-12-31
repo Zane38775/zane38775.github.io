@@ -1,4 +1,18 @@
 ---
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+const isZh = lang === 'zh';
+const sansFont = isZh
+  ? "'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif"
+  : "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+const monoFont = isZh
+  ? "ui-monospace, SFMono-Regular, Menlo, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace"
+  : "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
 ---
 
 <figure class="flagship-diagram">
@@ -13,9 +27,15 @@
       aria-labelledby="fig02-home-title fig02-home-desc"
       xmlns="http://www.w3.org/2000/svg"
     >
-      <title id="fig02-home-title">Screen-Bound Playlist vs. Physical Instrument Control Loop</title>
+      <title id="fig02-home-title">
+        {isZh
+          ? '依赖屏幕的播放列表与实体乐器控制回路对比'
+          : 'Screen-Bound Playlist vs. Physical Instrument Control Loop'}
+      </title>
       <desc id="fig02-home-desc">
-        Two-track control loop comparison. Top track (Screen-Bound Control): Step away from conversation, Unlock phone or laptop, Search and edit queue, Attention pulled off room. Bottom track (Physical Instrument Loop): Stay in conversation, Single tactile override, Current track finishes cleanly, Confirmed next track takes over.
+        {isZh
+          ? '双轨控制回路对比。上轨为依赖屏幕控制：离开交谈、解锁手机或电脑、翻找菜单编辑队列、注意力抽离现场；下轨为实体乐器回路：留在对话中、单次触觉接管、当前曲目自然播完、确认曲目平滑衔接。'
+          : 'Two-track control loop comparison. Top track (Screen-Bound Control): Step away from conversation, Unlock phone or laptop, Search and edit queue, Attention pulled off room. Bottom track (Physical Instrument Loop): Stay in conversation, Single tactile override, Current track finishes cleanly, Confirmed next track takes over.'}
       </desc>
 
       <defs>
@@ -37,86 +57,150 @@
         <line x1="896" y1="44" x2="896" y2="50" />
       </g>
       <line x1="24" y1="44" x2="896" y2="44" stroke="#CFD5D1" stroke-width="1" />
-      <text x="24" y="28" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#58615E" letter-spacing="0.05em">FIG. 02 · CONTROL LOOP COMPARISON · SCREEN-BOUND VS. PHYSICAL INSTRUMENT</text>
-      <text x="896" y="28" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#58615E" letter-spacing="0.05em">ABSTRACT FLOW</text>
+      <text x="24" y="28" font-family={monoFont} font-size="11" fill="#58615E" letter-spacing="0.04em">
+        {isZh ? '图 02 · 控制回路对比 · 依赖屏幕 VS. 实体乐器' : 'FIG. 02 · CONTROL LOOP COMPARISON · SCREEN-BOUND VS. PHYSICAL INSTRUMENT'}
+      </text>
+      <text x="896" y="28" text-anchor="end" font-family={monoFont} font-size="10" fill="#58615E" letter-spacing="0.04em">
+        {isZh ? '抽象流程' : 'ABSTRACT FLOW'}
+      </text>
 
-      <!-- TRACK 1: Screen-Bound Control (Muted/Gray) -->
-      <text x="24" y="74" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#58615E" font-weight="600" letter-spacing="0.05em">TRACK 01 — SCREEN-BOUND CONTROL</text>
-      <text x="896" y="74" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#58615E">HIGH ATTENTION COST · INTERRUPTS HOSTING</text>
+      <!-- TRACK 1: Screen-Bound Control -->
+      <text x="24" y="74" font-family={monoFont} font-size="10.5" fill="#58615E" font-weight="600" letter-spacing="0.04em">
+        {isZh ? '轨道 01 — 依赖屏幕的控制方式' : 'TRACK 01 — SCREEN-BOUND CONTROL'}
+      </text>
+      <text x="896" y="74" text-anchor="end" font-family={monoFont} font-size="10" fill="#58615E">
+        {isZh ? '高注意力代价 · 打断派对主持' : 'HIGH ATTENTION COST · INTERRUPTS HOSTING'}
+      </text>
 
-      <!-- T1 Step 1: x=24, w=194 -->
+      <!-- T1 Step 1 -->
       <rect x="24" y="88" width="194" height="72" rx="4" fill="#EFEFE8" stroke="#AEB7B2" stroke-width="1.25" stroke-dasharray="4 3" />
-      <text x="38" y="108" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#58615E">01 · EXIT ROOM LOOP</text>
-      <text x="38" y="130" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="500" fill="#17221F">Step away from</text>
-      <text x="38" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="500" fill="#17221F">conversation</text>
+      <text x="38" y="108" font-family={monoFont} font-size="10" fill="#58615E">
+        {isZh ? '01 · 离开对话' : '01 · EXIT ROOM LOOP'}
+      </text>
+      <text x="38" y="130" font-family={sansFont} font-size="13.5" font-weight="500" fill="#17221F">
+        {isZh ? '暂时抽身离开' : 'Step away from'}
+      </text>
+      <text x="38" y="148" font-family={sansFont} font-size="13.5" font-weight="500" fill="#17221F">
+        {isZh ? '现场交谈' : 'conversation'}
+      </text>
 
       <line x1="218" y1="124" x2="244" y2="124" stroke="#58615E" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#svi-d-muted)" />
 
-      <!-- T1 Step 2: x=250, w=194 -->
+      <!-- T1 Step 2 -->
       <rect x="250" y="88" width="194" height="72" rx="4" fill="#EFEFE8" stroke="#AEB7B2" stroke-width="1.25" stroke-dasharray="4 3" />
-      <text x="264" y="108" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#58615E">02 · DEVICE CONTEXT</text>
-      <text x="264" y="130" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="500" fill="#17221F">Unlock phone /</text>
-      <text x="264" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="500" fill="#17221F">laptop</text>
+      <text x="264" y="108" font-family={monoFont} font-size="10" fill="#58615E">
+        {isZh ? '02 · 切换设备' : '02 · DEVICE CONTEXT'}
+      </text>
+      <text x="264" y="130" font-family={sansFont} font-size="13.5" font-weight="500" fill="#17221F">
+        {isZh ? '解锁手机或' : 'Unlock phone /'}
+      </text>
+      <text x="264" y="148" font-family={sansFont} font-size="13.5" font-weight="500" fill="#17221F">
+        {isZh ? '打开电脑屏幕' : 'laptop'}
+      </text>
 
       <line x1="444" y1="124" x2="470" y2="124" stroke="#58615E" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#svi-d-muted)" />
 
-      <!-- T1 Step 3: x=476, w=194 -->
+      <!-- T1 Step 3 -->
       <rect x="476" y="88" width="194" height="72" rx="4" fill="#EFEFE8" stroke="#AEB7B2" stroke-width="1.25" stroke-dasharray="4 3" />
-      <text x="490" y="108" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#58615E">03 · MENU NAVIGATION</text>
-      <text x="490" y="130" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="500" fill="#17221F">Search &amp; edit</text>
-      <text x="490" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="500" fill="#17221F">queue</text>
+      <text x="490" y="108" font-family={monoFont} font-size="10" fill="#58615E">
+        {isZh ? '03 · 翻找菜单' : '03 · MENU NAVIGATION'}
+      </text>
+      <text x="490" y="130" font-family={sansFont} font-size="13.5" font-weight="500" fill="#17221F">
+        {isZh ? '搜索曲目并' : 'Search & edit'}
+      </text>
+      <text x="490" y="148" font-family={sansFont} font-size="13.5" font-weight="500" fill="#17221F">
+        {isZh ? '手动调整队列' : 'queue'}
+      </text>
 
       <line x1="670" y1="124" x2="696" y2="124" stroke="#58615E" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#svi-d-muted)" />
 
-      <!-- T1 Step 4: x=702, w=194 -->
+      <!-- T1 Step 4 -->
       <rect x="702" y="88" width="194" height="72" rx="4" fill="#EFEFE8" stroke="#58615E" stroke-width="1.25" />
-      <text x="716" y="108" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#58615E">04 · SOCIAL COST</text>
-      <text x="716" y="130" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#58615E">Attention pulled</text>
-      <text x="716" y="148" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#58615E">off room</text>
+      <text x="716" y="108" font-family={monoFont} font-size="10" fill="#58615E">
+        {isZh ? '04 · 社交代价' : '04 · SOCIAL COST'}
+      </text>
+      <text x="716" y="130" font-family={sansFont} font-size="13.5" font-weight="600" fill="#58615E">
+        {isZh ? '注意力被迫' : 'Attention pulled'}
+      </text>
+      <text x="716" y="148" font-family={sansFont} font-size="13.5" font-weight="600" fill="#58615E">
+        {isZh ? '抽离派对现场' : 'off room'}
+      </text>
 
       <!-- Mid divider -->
       <line x1="24" y1="184" x2="896" y2="184" stroke="#CFD5D1" stroke-dasharray="3 3" />
 
-      <!-- TRACK 2: Physical Instrument Loop (Ink + Blue Accent) -->
-      <text x="24" y="212" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#214DCC" font-weight="600" letter-spacing="0.05em">TRACK 02 — PHYSICAL INSTRUMENT LOOP</text>
-      <text x="896" y="212" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#214DCC" font-weight="600">LOW ATTENTION COST · HOST STAYS PRESENT</text>
+      <!-- TRACK 2: Physical Instrument Loop -->
+      <text x="24" y="212" font-family={monoFont} font-size="10.5" fill="#214DCC" font-weight="600" letter-spacing="0.04em">
+        {isZh ? '轨道 02 — 实体乐器控制回路' : 'TRACK 02 — PHYSICAL INSTRUMENT LOOP'}
+      </text>
+      <text x="896" y="212" text-anchor="end" font-family={monoFont} font-size="10" fill="#214DCC" font-weight="600">
+        {isZh ? '低注意力代价 · 主人留在现场' : 'LOW ATTENTION COST · HOST STAYS PRESENT'}
+      </text>
 
       <!-- T2 Step 1 -->
       <rect x="24" y="226" width="194" height="74" rx="4" fill="#FFFFFF" stroke="#17221F" stroke-width="1.5" />
-      <text x="38" y="246" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#58615E">01 · SOCIAL PRESENCE</text>
-      <text x="38" y="268" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#17221F">Stay in</text>
-      <text x="38" y="286" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#17221F">conversation</text>
+      <text x="38" y="246" font-family={monoFont} font-size="10" fill="#58615E">
+        {isZh ? '01 · 保持在场' : '01 · SOCIAL PRESENCE'}
+      </text>
+      <text x="38" y="268" font-family={sansFont} font-size="13.5" font-weight="600" fill="#17221F">
+        {isZh ? '持续留在' : 'Stay in'}
+      </text>
+      <text x="38" y="286" font-family={sansFont} font-size="13.5" font-weight="600" fill="#17221F">
+        {isZh ? '现场交谈中' : 'conversation'}
+      </text>
 
       <line x1="218" y1="263" x2="244" y2="263" stroke="#214DCC" stroke-width="1.8" marker-end="url(#svi-d-accent)" />
 
-      <!-- T2 Step 2 (Blue accent) -->
+      <!-- T2 Step 2 -->
       <rect x="250" y="226" width="194" height="74" rx="4" fill="#E8EEFA" stroke="#214DCC" stroke-width="1.75" />
-      <text x="264" y="246" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#214DCC" font-weight="600">02 · TACTILE INPUT</text>
-      <text x="264" y="268" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#17221F">Single tactile</text>
-      <text x="264" y="286" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#17221F">override</text>
+      <text x="264" y="246" font-family={monoFont} font-size="10" fill="#214DCC" font-weight="600">
+        {isZh ? '02 · 触觉输入' : '02 · TACTILE INPUT'}
+      </text>
+      <text x="264" y="268" font-family={sansFont} font-size="13.5" font-weight="600" fill="#17221F">
+        {isZh ? '单次实体操作' : 'Single tactile'}
+      </text>
+      <text x="264" y="286" font-family={sansFont} font-size="13.5" font-weight="600" fill="#17221F">
+        {isZh ? '直接覆盖队列' : 'override'}
+      </text>
 
       <line x1="444" y1="263" x2="470" y2="263" stroke="#214DCC" stroke-width="1.8" marker-end="url(#svi-d-accent)" />
 
       <!-- T2 Step 3 -->
       <rect x="476" y="226" width="194" height="74" rx="4" fill="#FFFFFF" stroke="#17221F" stroke-width="1.5" />
-      <text x="490" y="246" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#58615E">03 · AUDIO CONTINUITY</text>
-      <text x="490" y="268" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#17221F">Current track</text>
-      <text x="490" y="286" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#17221F">finishes cleanly</text>
+      <text x="490" y="246" font-family={monoFont} font-size="10" fill="#58615E">
+        {isZh ? '03 · 播放连续' : '03 · AUDIO CONTINUITY'}
+      </text>
+      <text x="490" y="268" font-family={sansFont} font-size="13.5" font-weight="600" fill="#17221F">
+        {isZh ? '当前曲目' : 'Current track'}
+      </text>
+      <text x="490" y="286" font-family={sansFont} font-size="13.5" font-weight="600" fill="#17221F">
+        {isZh ? '完整自然播完' : 'finishes cleanly'}
+      </text>
 
       <line x1="670" y1="263" x2="696" y2="263" stroke="#214DCC" stroke-width="1.8" marker-end="url(#svi-d-accent)" />
 
       <!-- T2 Step 4 -->
       <rect x="702" y="226" width="194" height="74" rx="4" fill="#E8EEFA" stroke="#214DCC" stroke-width="1.6" />
       <circle cx="881" cy="242" r="4" fill="#214DCC" />
-      <text x="716" y="246" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#214DCC" font-weight="600">04 · QUEUE HANDOFF</text>
-      <text x="716" y="268" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#17221F">Confirmed next</text>
-      <text x="716" y="286" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#17221F">track takes over</text>
+      <text x="716" y="246" font-family={monoFont} font-size="10" fill="#214DCC" font-weight="600">
+        {isZh ? '04 · 队列交接' : '04 · QUEUE HANDOFF'}
+      </text>
+      <text x="716" y="268" font-family={sansFont} font-size="13.5" font-weight="600" fill="#17221F">
+        {isZh ? '已确认下一首' : 'Confirmed next'}
+      </text>
+      <text x="716" y="286" font-family={sansFont} font-size="13.5" font-weight="600" fill="#17221F">
+        {isZh ? '准时平滑接管' : 'track takes over'}
+      </text>
 
       <!-- Footer -->
-      <text x="24" y="324" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#58615E">Abstract interaction loop only · no physical exterior or industrial design depicted</text>
+      <text x="24" y="324" font-family={monoFont} font-size="10" fill="#58615E">
+        {isZh
+          ? '仅示意抽象交互回路 · 不展示定型外观或工业设计图'
+          : 'Abstract interaction loop only · no physical exterior or industrial design depicted'}
+      </text>
     </svg>
 
-    <!-- Mobile compact stacked two-track comparison (crisp legible typography at 320–720px) -->
+    <!-- Mobile compact stacked two-track comparison -->
     <svg
       class="diagram-svg--mobile"
       viewBox="0 0 400 500"
@@ -126,9 +210,13 @@
       aria-labelledby="fig02-home-m-title fig02-home-m-desc"
       xmlns="http://www.w3.org/2000/svg"
     >
-      <title id="fig02-home-m-title">Screen-Bound Playlist vs. Physical Instrument Control Loop</title>
+      <title id="fig02-home-m-title">
+        {isZh ? '依赖屏幕与实体乐器控制回路对比' : 'Screen-Bound Playlist vs. Physical Instrument Control Loop'}
+      </title>
       <desc id="fig02-home-m-desc">
-        Mobile layout comparing Screen-Bound Control (step away, unlock phone or laptop, search and edit queue, attention pulled off room) against Physical Instrument Loop (stay in conversation, single tactile override, current track finishes cleanly, confirmed next track takes over).
+        {isZh
+          ? '移动端双轨对比：上轨为依赖屏幕控制，下轨为实体乐器回路。'
+          : 'Mobile layout comparing Screen-Bound Control against Physical Instrument Loop.'}
       </desc>
       <defs>
         <marker id="svi-m-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -141,72 +229,84 @@
 
       <rect x="0.5" y="0.5" width="399" height="499" rx="4" fill="#F7F7F2" stroke="#CFD5D1" />
       <line x1="16" y1="38" x2="384" y2="38" stroke="#CFD5D1" />
-      <text x="16" y="24" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#58615E" letter-spacing="0.04em">FIG. 02 · SCREEN VS. PHYSICAL LOOP</text>
+      <text x="16" y="24" font-family={monoFont} font-size="10.5" fill="#58615E" letter-spacing="0.03em">
+        {isZh ? '图 02 · 屏幕操控 VS. 实体回路' : 'FIG. 02 · SCREEN VS. PHYSICAL LOOP'}
+      </text>
 
-      <!-- Track 1: Screen-Bound (2x2 grid) -->
-      <text x="16" y="62" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#58615E" font-weight="600">TRACK 01 — SCREEN-BOUND CONTROL</text>
+      <!-- Track 1 -->
+      <text x="16" y="62" font-family={monoFont} font-size="10" fill="#58615E" font-weight="600">
+        {isZh ? '轨道 01 — 依赖屏幕的控制方式' : 'TRACK 01 — SCREEN-BOUND CONTROL'}
+      </text>
 
       <rect x="16" y="74" width="170" height="62" rx="4" fill="#EFEFE8" stroke="#AEB7B2" stroke-width="1.2" stroke-dasharray="4 3" />
-      <text x="26" y="92" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#58615E">01 · EXIT</text>
-      <text x="26" y="111" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="500" fill="#17221F">Step away from</text>
-      <text x="26" y="126" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="500" fill="#17221F">conversation</text>
+      <text x="26" y="92" font-family={monoFont} font-size="9.5" fill="#58615E">{isZh ? '01 · 离开' : '01 · EXIT'}</text>
+      <text x="26" y="111" font-family={sansFont} font-size="12.5" font-weight="500" fill="#17221F">{isZh ? '抽身离开' : 'Step away from'}</text>
+      <text x="26" y="126" font-family={sansFont} font-size="12.5" font-weight="500" fill="#17221F">{isZh ? '现场交谈' : 'conversation'}</text>
 
       <line x1="186" y1="105" x2="208" y2="105" stroke="#58615E" stroke-width="1.4" stroke-dasharray="3 2" marker-end="url(#svi-m-muted)" />
 
       <rect x="214" y="74" width="170" height="62" rx="4" fill="#EFEFE8" stroke="#AEB7B2" stroke-width="1.2" stroke-dasharray="4 3" />
-      <text x="224" y="92" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#58615E">02 · DEVICE</text>
-      <text x="224" y="111" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="500" fill="#17221F">Unlock phone /</text>
-      <text x="224" y="126" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="500" fill="#17221F">laptop</text>
+      <text x="224" y="92" font-family={monoFont} font-size="9.5" fill="#58615E">{isZh ? '02 · 设备' : '02 · DEVICE'}</text>
+      <text x="224" y="111" font-family={sansFont} font-size="12.5" font-weight="500" fill="#17221F">{isZh ? '解锁手机或' : 'Unlock phone /'}</text>
+      <text x="224" y="126" font-family={sansFont} font-size="12.5" font-weight="500" fill="#17221F">{isZh ? '电脑屏幕' : 'laptop'}</text>
 
       <path d="M 299 136 L 299 148 L 101 148 L 101 158" fill="none" stroke="#58615E" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#svi-m-muted)" />
 
       <rect x="16" y="164" width="170" height="62" rx="4" fill="#EFEFE8" stroke="#AEB7B2" stroke-width="1.2" stroke-dasharray="4 3" />
-      <text x="26" y="182" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#58615E">03 · MENUS</text>
-      <text x="26" y="201" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="500" fill="#17221F">Search &amp; edit</text>
-      <text x="26" y="216" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="500" fill="#17221F">queue</text>
+      <text x="26" y="182" font-family={monoFont} font-size="9.5" fill="#58615E">{isZh ? '03 · 菜单' : '03 · MENUS'}</text>
+      <text x="26" y="201" font-family={sansFont} font-size="12.5" font-weight="500" fill="#17221F">{isZh ? '搜索曲目并' : 'Search & edit'}</text>
+      <text x="26" y="216" font-family={sansFont} font-size="12.5" font-weight="500" fill="#17221F">{isZh ? '编辑队列' : 'queue'}</text>
 
       <line x1="186" y1="195" x2="208" y2="195" stroke="#58615E" stroke-width="1.4" stroke-dasharray="3 2" marker-end="url(#svi-m-muted)" />
 
       <rect x="214" y="164" width="170" height="62" rx="4" fill="#EFEFE8" stroke="#58615E" stroke-width="1.25" />
-      <text x="224" y="182" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#58615E">04 · COST</text>
-      <text x="224" y="201" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#58615E">Attention pulled</text>
-      <text x="224" y="216" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#58615E">off room</text>
+      <text x="224" y="182" font-family={monoFont} font-size="9.5" fill="#58615E">{isZh ? '04 · 代价' : '04 · COST'}</text>
+      <text x="224" y="201" font-family={sansFont} font-size="12.5" font-weight="600" fill="#58615E">{isZh ? '注意力被迫' : 'Attention pulled'}</text>
+      <text x="224" y="216" font-family={sansFont} font-size="12.5" font-weight="600" fill="#58615E">{isZh ? '抽离现场' : 'off room'}</text>
 
       <line x1="16" y1="248" x2="384" y2="248" stroke="#CFD5D1" stroke-dasharray="3 3" />
 
-      <!-- Track 2: Physical Instrument Loop (2x2 grid) -->
-      <text x="16" y="272" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#214DCC" font-weight="600">TRACK 02 — PHYSICAL INSTRUMENT LOOP</text>
+      <!-- Track 2 -->
+      <text x="16" y="272" font-family={monoFont} font-size="10" fill="#214DCC" font-weight="600">
+        {isZh ? '轨道 02 — 实体乐器控制回路' : 'TRACK 02 — PHYSICAL INSTRUMENT LOOP'}
+      </text>
 
       <rect x="16" y="284" width="170" height="66" rx="4" fill="#FFFFFF" stroke="#17221F" stroke-width="1.4" />
-      <text x="26" y="302" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#58615E">01 · PRESENCE</text>
-      <text x="26" y="322" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#17221F">Stay in</text>
-      <text x="26" y="338" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#17221F">conversation</text>
+      <text x="26" y="302" font-family={monoFont} font-size="9.5" fill="#58615E">{isZh ? '01 · 在场' : '01 · PRESENCE'}</text>
+      <text x="26" y="322" font-family={sansFont} font-size="12.5" font-weight="600" fill="#17221F">{isZh ? '继续留在' : 'Stay in'}</text>
+      <text x="26" y="338" font-family={sansFont} font-size="12.5" font-weight="600" fill="#17221F">{isZh ? '现场交谈中' : 'conversation'}</text>
 
       <line x1="186" y1="317" x2="208" y2="317" stroke="#214DCC" stroke-width="1.8" marker-end="url(#svi-m-accent)" />
 
       <rect x="214" y="284" width="170" height="66" rx="4" fill="#E8EEFA" stroke="#214DCC" stroke-width="1.6" />
-      <text x="224" y="302" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#214DCC" font-weight="600">02 · OVERRIDE</text>
-      <text x="224" y="322" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#17221F">Single tactile</text>
-      <text x="224" y="338" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#17221F">override</text>
+      <text x="224" y="302" font-family={monoFont} font-size="9.5" fill="#214DCC" font-weight="600">{isZh ? '02 · 接管' : '02 · OVERRIDE'}</text>
+      <text x="224" y="322" font-family={sansFont} font-size="12.5" font-weight="600" fill="#17221F">{isZh ? '单次触觉操作' : 'Single tactile'}</text>
+      <text x="224" y="338" font-family={sansFont} font-size="12.5" font-weight="600" fill="#17221F">{isZh ? '直接覆盖队列' : 'override'}</text>
 
       <path d="M 299 350 L 299 364 L 101 364 L 101 374" fill="none" stroke="#214DCC" stroke-width="1.6" marker-end="url(#svi-m-accent)" />
 
       <rect x="16" y="380" width="170" height="66" rx="4" fill="#FFFFFF" stroke="#17221F" stroke-width="1.4" />
-      <text x="26" y="398" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#58615E">03 · CONTINUITY</text>
-      <text x="26" y="418" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#17221F">Current track</text>
-      <text x="26" y="434" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#17221F">finishes cleanly</text>
+      <text x="26" y="398" font-family={monoFont} font-size="9.5" fill="#58615E">{isZh ? '03 · 连续' : '03 · CONTINUITY'}</text>
+      <text x="26" y="418" font-family={sansFont} font-size="12.5" font-weight="600" fill="#17221F">{isZh ? '当前曲目' : 'Current track'}</text>
+      <text x="26" y="434" font-family={sansFont} font-size="12.5" font-weight="600" fill="#17221F">{isZh ? '自然完整播完' : 'finishes cleanly'}</text>
 
       <line x1="186" y1="413" x2="208" y2="413" stroke="#214DCC" stroke-width="1.8" marker-end="url(#svi-m-accent)" />
 
       <rect x="214" y="380" width="170" height="66" rx="4" fill="#E8EEFA" stroke="#214DCC" stroke-width="1.6" />
-      <text x="224" y="398" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#214DCC" font-weight="600">04 · HANDOFF</text>
-      <text x="224" y="418" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#17221F">Confirmed next</text>
-      <text x="224" y="434" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#17221F">track takes over</text>
+      <text x="224" y="398" font-family={monoFont} font-size="9.5" fill="#214DCC" font-weight="600">{isZh ? '04 · 交接' : '04 · HANDOFF'}</text>
+      <text x="224" y="418" font-family={sansFont} font-size="12.5" font-weight="600" fill="#17221F">{isZh ? '已确认下一首' : 'Confirmed next'}</text>
+      <text x="224" y="434" font-family={sansFont} font-size="12.5" font-weight="600" fill="#17221F">{isZh ? '平滑接管播放' : 'track takes over'}</text>
 
-      <text x="16" y="482" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#58615E">Abstract flow only · no hardware exterior depicted</text>
+      <text x="16" y="482" font-family={monoFont} font-size="9.5" fill="#58615E">
+        {isZh ? '仅示意抽象流程 · 不展示硬件外观' : 'Abstract flow only · no hardware exterior depicted'}
+      </text>
     </svg>
   </div>
   <figcaption class="diagram-caption">
-    <strong>Fig. 02</strong> — Screen-bound playlist vs. physical instrument control loop. A dedicated tactile override keeps attention in the room while letting the current track finish cleanly.
+    {isZh ? (
+      <><strong>图 02</strong> — 依赖屏幕的播放列表与实体乐器控制回路对比。专用的实体触觉覆盖让主人留在现场交流，同时确保当前曲目自然播完。</>
+    ) : (
+      <><strong>Fig. 02</strong> — Screen-bound playlist vs. physical instrument control loop. A dedicated tactile override keeps attention in the room while letting the current track finish cleanly.</>
+    )}
   </figcaption>
 </figure>

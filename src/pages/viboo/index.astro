@@ -14,6 +14,7 @@ const lineage = profile.vibooLineage;
   description="How VIBOO separates AI queue suggestion from physical host override at house parties—interaction concept, founder scope, and verified vs. open engineering questions."
   canonicalPath="/viboo/"
   ogType="article"
+  lang="en"
 >
   <section class="page-header">
     <div class="container">
@@ -31,6 +32,23 @@ const lineage = profile.vibooLineage;
         host step in immediately.
       </p>
 
+      <div class="actions" style="margin-top: 24px;">
+        <a
+          class="btn btn--primary"
+          href={profile.vibooLandingUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open VIBOO Landing Page ({profile.vibooLandingHost}) ↗
+        </a>
+        <a
+          class="btn btn--secondary"
+          href={`mailto:${profile.email}?subject=VIBOO%20%E2%80%94%20Conversation`}
+        >
+          Email Zane about VIBOO
+        </a>
+      </div>
+
       <dl class="meta-bar">
         <div>
           <dt>Role</dt>
@@ -41,8 +59,12 @@ const lineage = profile.vibooLineage;
           <dd>Physical AI Instrument · House Parties</dd>
         </div>
         <div>
-          <dt>Public Scope</dt>
-          <dd>Interaction concept &amp; control model</dd>
+          <dt>Landing Page</dt>
+          <dd>
+            <a href={profile.vibooLandingUrl} target="_blank" rel="noopener noreferrer">
+              {profile.vibooLandingHost} ↗
+            </a>
+          </dd>
         </div>
         <div>
           <dt>Last Checked</dt>
@@ -67,7 +89,7 @@ const lineage = profile.vibooLineage;
         </p>
       </div>
 
-      <VibooFlowDiagram />
+      <VibooFlowDiagram lang="en" />
 
       <div class="callout" style="margin-top: 24px;">
         <p>
@@ -96,7 +118,7 @@ const lineage = profile.vibooLineage;
         </p>
       </div>
 
-      <VibooLayersDiagram />
+      <VibooLayersDiagram lang="en" />
 
       <div class="cards-grid" style="margin-top: 24px;">
         <article class="note-card">
@@ -188,6 +210,14 @@ const lineage = profile.vibooLineage;
         <div class="actions">
           <a
             class="btn btn--primary"
+            href={profile.vibooLandingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open VIBOO Landing Page ({profile.vibooLandingHost}) ↗
+          </a>
+          <a
+            class="btn btn--secondary"
             href={`mailto:${profile.email}?subject=VIBOO%20%E2%80%94%20Conversation`}
           >
             Email Zane about VIBOO

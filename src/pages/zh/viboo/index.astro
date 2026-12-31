@@ -1,0 +1,221 @@
+---
+import Base from '../../../layouts/Base.astro';
+import VibooFlowDiagram from '../../../components/VibooFlowDiagram.astro';
+import VibooLayersDiagram from '../../../components/VibooLayersDiagram.astro';
+import profile from '../../../data/profile.json';
+import projects from '../../../data/projects.json';
+
+const zh = profile.zh;
+const vibeBox = projects.find((p) => p.slug === 'vibe-box');
+const lineage = zh.vibooLineage;
+---
+
+<Base
+  title="VIBOO — 交互设计手记 · 程子恒"
+  description="VIBOO 如何在家庭派对中将 AI 排曲建议与主人实体接管解耦——交互概念、创始人职责、Vibe Box 前身脉络及已验证与待验证工程问题。"
+  canonicalPath="/zh/viboo/"
+  ogType="article"
+  lang="zh"
+>
+  <section class="page-header">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/zh/">首页</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">VIBOO</span>
+      </nav>
+      <p class="kicker">核心产品 · 交互设计手记</p>
+      <h1 class="page-title">软件负责建议，主人保留决定权。</h1>
+      <p class="page-lead">
+        家庭派对里，歌单常常不知不觉偏离现场气氛，而每次手动切歌又会把主人拉回手机或电脑屏幕。VIBOO 探索一款面向家庭派对的实体 AI 辅助 DJ 乐器：由软件承接日常排曲，让实体控制把即时改曲的主动权还给现场主人。
+      </p>
+
+      <div class="actions" style="margin-top: 24px;">
+        <a
+          class="btn btn--primary"
+          href={profile.vibooLandingUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          打开 VIBOO 官网 ({profile.vibooLandingHost}) ↗
+        </a>
+        <a
+          class="btn btn--secondary"
+          href={`mailto:${profile.email}?subject=${encodeURIComponent('VIBOO — 交流探讨')}`}
+        >
+          就 VIBOO 发邮件交流
+        </a>
+      </div>
+
+      <dl class="meta-bar">
+        <div>
+          <dt>角色</dt>
+          <dd>联合创始人兼 CEO</dd>
+        </div>
+        <div>
+          <dt>方向</dt>
+          <dd>实体 AI 乐器 · 家庭派对场景</dd>
+        </div>
+        <div>
+          <dt>产品官网</dt>
+          <dd>
+            <a href={profile.vibooLandingUrl} target="_blank" rel="noopener noreferrer">
+              {profile.vibooLandingHost} ↗
+            </a>
+          </dd>
+        </div>
+        <div>
+          <dt>最近核验</dt>
+          <dd class="mono">{zh.lastUpdated}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Scenario & Two-Row Diagram -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="kicker">01 · 主人现场接管时刻</p>
+          <h2 class="section-title">在不打断现场的前提下，即时改写下一首歌</h2>
+        </div>
+        <p class="section-note">
+          设想聚会进行到一半：曲目 A 正在顺畅播放，软件已将曲目 B 排为默认下一首，这时朋友现场点播了曲目 C。主人应当能通过一次直接的实体操作重写下一首，既不生硬切断曲目 A，也不必低头翻找多层软件菜单。
+        </p>
+      </div>
+
+      <VibooFlowDiagram lang="zh" />
+
+      <div class="callout" style="margin-top: 24px;">
+        <p>
+          <strong>公开边界说明：</strong>本页仅分享交互模型与控制原则，不公开任何定型工业设计外观图、机械外壳图纸或未经实测验证的性能指标。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Abstract System Layers & Precursor Lineage -->
+  <section class="section section--tinted" aria-labelledby="lineage-heading">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="kicker">02 · 演进脉络与抽象架构</p>
+          <h2 id="lineage-heading" class="section-title">
+            三层抽象控制架构与 Vibe Box 前身脉络
+          </h2>
+        </div>
+        <p class="section-note">
+          VIBOO 将 AI 排曲、低注意力实体介入与连续音频播放拆分为三个协同层级。它的问题定义承接自更早期的夏令营实验原型，但在架构与产品方向上完全独立演进。
+        </p>
+      </div>
+
+      <VibooLayersDiagram lang="zh" />
+
+      <div class="cards-grid" style="margin-top: 24px;">
+        <article class="note-card">
+          <p class="mono">前身原型 · {lineage.precursorYear}</p>
+          <h3>{lineage.precursorName} — {lineage.precursorRelation}</h3>
+          <p>{lineage.precursorSummary}</p>
+          {vibeBox && (
+            <p class="mono" style="margin-top: 4px;">
+              历史记录：{vibeBox.zh.stage} · {vibeBox.zh.role}
+            </p>
+          )}
+        </article>
+
+        <article class="note-card">
+          <p class="mono">脉络边界</p>
+          <h3>为什么将 Vibe Box 与 VIBOO 分开记录</h3>
+          <p>{lineage.currentSeparation}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Role / Focus / Boundaries -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="kicker">03 · 职责范围与证据边界</p>
+          <h2 class="section-title">我负责什么、正在推进什么，以及仍待验证的问题</h2>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <article class="note-card">
+          <p class="mono">01 / 我的职责</p>
+          <h3>产品定义与软硬件系统集成</h3>
+          <ul>
+            <li>定义 AI 自动排曲与即时实体介入之间以主人为核心的控制闭环。</li>
+            <li>主导嵌入式到软件层的架构权衡、原型推进优先级与真实用户测试复盘。</li>
+            <li>在香港统筹硬件探索、软件迭代以及外部合作方与测试者沟通。</li>
+          </ul>
+        </article>
+
+        <article class="note-card">
+          <p class="mono">02 / 当前重点</p>
+          <h3>让“建议”与“覆盖”之间的交接足够可靠</h3>
+          <ul>
+            <li>无论主人沿用软件默认队列，还是在曲目尾声临时改歌，都能保持可预测的平滑衔接。</li>
+            <li>在真实硬件原型上验证实体触控手感、操作反馈与音频状态同步。</li>
+            <li>检验非专业 DJ 的普通派对主人，在嘈杂、低注意力社交现场能否一眼读懂队列状态。</li>
+          </ul>
+        </article>
+
+        <article class="note-card">
+          <p class="mono">03 / 已确立的设计原则</p>
+          <h3>当前工程决策的底层约束</h3>
+          <ul>
+            <li><strong>绝不粗暴打断当前播放：</strong>覆盖下一首候补时，正在播放的曲目必须保持完整直至衔接点。</li>
+            <li><strong>极低屏幕依赖：</strong>常规状态应在两秒内一眼可辨，让主人始终留在宾客交流之中。</li>
+            <li><strong>无干预时的自然兜底：</strong>即便主人整晚不触碰任何实体控件，队列也能独立连贯演进。</li>
+          </ul>
+        </article>
+
+        <article class="note-card">
+          <p class="mono">04 / 待验证的开放问题</p>
+          <h3>在对外宣称前仍在持续实测的边界</h3>
+          <ul>
+            <li>哪些实体手势无需口头教学，就能让初次上手的派对主人凭直觉理解？</li>
+            <li>当房间气氛突然起伏时，覆盖延迟、预听提示与切换时机应如何自适应？</li>
+            <li>脱离受控演示环境后，长时间连续运行的稳定性与硬件成本权衡能否真正站稳？</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Invitation to discuss -->
+  <section class="section section--tinted">
+    <div class="container two-col">
+      <div class="col-5">
+        <p class="kicker">04 · 交流 VIBOO</p>
+        <h2 class="section-title">聊聊你经历过的一次“歌单带偏气氛”的聚会时刻。</h2>
+      </div>
+      <div class="col-7">
+        <p class="section-note" style="margin-bottom: 24px;">
+          无论你是关注实体 AI 硬件的投资人、硬件或工业设计协作者，还是在意音乐如何影响聚会氛围的派对主人，都很欢迎一起交换真实体验。
+        </p>
+        <div class="actions">
+          <a
+            class="btn btn--primary"
+            href={profile.vibooLandingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            打开 VIBOO 官网 ({profile.vibooLandingHost}) ↗
+          </a>
+          <a
+            class="btn btn--secondary"
+            href={`mailto:${profile.email}?subject=${encodeURIComponent('VIBOO — 交流探讨')}`}
+          >
+            发邮件交流 VIBOO
+          </a>
+          <a class="text-action" href="/zh/#work">浏览代表工程手记 &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

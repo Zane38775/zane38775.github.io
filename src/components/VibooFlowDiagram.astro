@@ -1,4 +1,18 @@
 ---
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+const isZh = lang === 'zh';
+const sansFont = isZh
+  ? "'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif"
+  : "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+const monoFont = isZh
+  ? "ui-monospace, SFMono-Regular, Menlo, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace"
+  : "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
 ---
 
 <figure>
@@ -11,9 +25,13 @@
       aria-labelledby="viboo-flow-title viboo-flow-desc"
       xmlns="http://www.w3.org/2000/svg"
     >
-      <title id="viboo-flow-title">VIBOO two-row interaction concept diagram</title>
+      <title id="viboo-flow-title">
+        {isZh ? 'VIBOO 双行控制交接交互概念图' : 'VIBOO two-row interaction concept diagram'}
+      </title>
       <desc id="viboo-flow-desc">
-        Row 1 shows the default software queue: Track A is playing, software suggests Track B, and awaits confirmation. Row 2 shows a host override: a friend requests Track C, the host intervenes with physical control without opening a screen, and Track C becomes the confirmed next track while Track A finishes cleanly.
+        {isZh
+          ? '第一行展示软件默认队列：曲目 A 正在播放、软件建议曲目 B 并等待确认；第二行展示主人接管：朋友点播曲目 C、主人通过实体控制直接替换 B 为 C，且曲目 A 完整播完后再衔接至曲目 C。'
+          : 'Row 1 shows the default software queue: Track A is playing, software suggests Track B, and awaits confirmation. Row 2 shows a host override: a friend requests Track C, the host intervenes with physical control without opening a screen, and Track C becomes the confirmed next track while Track A finishes cleanly.'}
       </desc>
 
       <defs>
@@ -27,59 +45,111 @@
 
       <rect x="0.5" y="0.5" width="879" height="347" rx="4" fill="#F7F7F2" stroke="#CFD5D1" />
       <line x1="24" y1="44" x2="856" y2="44" stroke="#CFD5D1" />
-      <text x="24" y="28" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" fill="#58615E" letter-spacing="0.06em">FIG. 02 · TWO-ROW CONTROL HANDOFF · PLACEHOLDER TRACKS A / B / C (INTERACTION CONCEPT)</text>
+      <text x="24" y="28" font-family={monoFont} font-size="11.5" fill="#58615E" letter-spacing="0.04em">
+        {isZh
+          ? '图 02 · 双行控制交接 · 曲目 A / B / C 占位示意（交互概念）'
+          : 'FIG. 02 · TWO-ROW CONTROL HANDOFF · PLACEHOLDER TRACKS A / B / C (INTERACTION CONCEPT)'}
+      </text>
 
       <!-- ROW 1 -->
-      <text x="24" y="74" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#58615E" letter-spacing="0.05em">ROW 1 — SOFTWARE SUGGESTS NEXT TRACK</text>
+      <text x="24" y="74" font-family={monoFont} font-size="11" fill="#58615E" letter-spacing="0.04em">
+        {isZh ? '第一行 — 软件建议下一首' : 'ROW 1 — SOFTWARE SUGGESTS NEXT TRACK'}
+      </text>
 
       <rect x="24" y="88" width="232" height="72" rx="4" fill="#FAFAF6" stroke="#17221F" stroke-width="1.5" />
-      <text x="40" y="110" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#58615E">STEP 1A · ACTIVE OUTPUT</text>
-      <text x="40" y="135" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#17221F">Track A is playing</text>
-      <text x="40" y="151" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#58615E">Host stays with guests</text>
+      <text x="40" y="110" font-family={monoFont} font-size="10.5" fill="#58615E">
+        {isZh ? '步骤 1A · 当前输出' : 'STEP 1A · ACTIVE OUTPUT'}
+      </text>
+      <text x="40" y="135" font-family={sansFont} font-size={isZh ? '15.5' : '16'} font-weight="600" fill="#17221F">
+        {isZh ? '曲目 A 正在播放' : 'Track A is playing'}
+      </text>
+      <text x="40" y="151" font-family={monoFont} font-size="10" fill="#58615E">
+        {isZh ? '主人留在宾客身边' : 'Host stays with guests'}
+      </text>
 
       <line x1="256" y1="124" x2="314" y2="124" stroke="#58615E" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#vf-muted)" />
 
       <rect x="322" y="88" width="236" height="72" rx="4" fill="#EFEFE8" stroke="#58615E" stroke-width="1.35" stroke-dasharray="5 3" />
-      <text x="338" y="110" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#58615E">STEP 1B · AI PROPOSAL</text>
-      <text x="338" y="135" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#17221F">Software suggests Track B</text>
-      <text x="338" y="151" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#58615E">Ordered &amp; queued as default</text>
+      <text x="338" y="110" font-family={monoFont} font-size="10.5" fill="#58615E">
+        {isZh ? '步骤 1B · AI 提案' : 'STEP 1B · AI PROPOSAL'}
+      </text>
+      <text x="338" y="135" font-family={sansFont} font-size={isZh ? '15.5' : '16'} font-weight="600" fill="#17221F">
+        {isZh ? '软件建议曲目 B' : 'Software suggests Track B'}
+      </text>
+      <text x="338" y="151" font-family={monoFont} font-size="10" fill="#58615E">
+        {isZh ? '自动排好并作为默认候补' : 'Ordered & queued as default'}
+      </text>
 
       <line x1="558" y1="124" x2="616" y2="124" stroke="#58615E" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#vf-muted)" />
 
       <rect x="624" y="88" width="232" height="72" rx="4" fill="#FAFAF6" stroke="#58615E" stroke-width="1.25" />
-      <text x="640" y="110" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#58615E">STEP 1C · DEFAULT STATE</text>
-      <text x="640" y="135" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="500" fill="#17221F">Awaiting confirmation</text>
-      <text x="640" y="151" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#58615E">Plays if host makes no change</text>
+      <text x="640" y="110" font-family={monoFont} font-size="10.5" fill="#58615E">
+        {isZh ? '步骤 1C · 默认状态' : 'STEP 1C · DEFAULT STATE'}
+      </text>
+      <text x="640" y="135" font-family={sansFont} font-size={isZh ? '15.5' : '16'} font-weight="500" fill="#17221F">
+        {isZh ? '等待主人确认' : 'Awaiting confirmation'}
+      </text>
+      <text x="640" y="151" font-family={monoFont} font-size="10" fill="#58615E">
+        {isZh ? '若无干预则按默认续播' : 'Plays if host makes no change'}
+      </text>
 
       <!-- Divider -->
       <line x1="24" y1="186" x2="856" y2="186" stroke="#CFD5D1" stroke-dasharray="3 3" />
 
       <!-- ROW 2 -->
-      <text x="24" y="216" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#214DCC" font-weight="600" letter-spacing="0.05em">ROW 2 — HOST OVERRIDES VIA PHYSICAL CONTROL</text>
+      <text x="24" y="216" font-family={monoFont} font-size="11" fill="#214DCC" font-weight="600" letter-spacing="0.04em">
+        {isZh ? '第二行 — 主人通过实体控制现场接管' : 'ROW 2 — HOST OVERRIDES VIA PHYSICAL CONTROL'}
+      </text>
 
       <rect x="24" y="230" width="232" height="76" rx="4" fill="#FAFAF6" stroke="#214DCC" stroke-width="1.5" />
-      <text x="40" y="252" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#214DCC">STEP 2A · ROOM MOMENT</text>
-      <text x="40" y="277" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#17221F">Friend requests Track C</text>
-      <text x="40" y="294" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#58615E">Host decides to pivot the queue</text>
+      <text x="40" y="252" font-family={monoFont} font-size="10.5" fill="#214DCC">
+        {isZh ? '步骤 2A · 现场时刻' : 'STEP 2A · ROOM MOMENT'}
+      </text>
+      <text x="40" y="277" font-family={sansFont} font-size={isZh ? '15.5' : '16'} font-weight="600" fill="#17221F">
+        {isZh ? '朋友点播曲目 C' : 'Friend requests Track C'}
+      </text>
+      <text x="40" y="294" font-family={monoFont} font-size="10" fill="#58615E">
+        {isZh ? '主人决定即时转向氛围' : 'Host decides to pivot the queue'}
+      </text>
 
       <line x1="256" y1="268" x2="314" y2="268" stroke="#214DCC" stroke-width="2" marker-end="url(#vf-accent)" />
 
       <rect x="322" y="230" width="236" height="76" rx="4" fill="#E8EEFA" stroke="#214DCC" stroke-width="1.75" />
-      <text x="338" y="252" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#214DCC" font-weight="600">STEP 2B · PHYSICAL OVERRIDE</text>
-      <text x="338" y="277" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#17221F">Host replaces B with C</text>
-      <text x="338" y="294" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#58615E">Direct tactile input · low screen focus</text>
+      <text x="338" y="252" font-family={monoFont} font-size="10.5" fill="#214DCC" font-weight="600">
+        {isZh ? '步骤 2B · 实体覆盖' : 'STEP 2B · PHYSICAL OVERRIDE'}
+      </text>
+      <text x="338" y="277" font-family={sansFont} font-size={isZh ? '15.5' : '16'} font-weight="600" fill="#17221F">
+        {isZh ? '主人以 C 替换 B' : 'Host replaces B with C'}
+      </text>
+      <text x="338" y="294" font-family={monoFont} font-size="10" fill="#58615E">
+        {isZh ? '直接触觉输入 · 无需盯屏' : 'Direct tactile input · low screen focus'}
+      </text>
 
       <line x1="558" y1="268" x2="616" y2="268" stroke="#214DCC" stroke-width="2" marker-end="url(#vf-accent)" />
 
       <rect x="624" y="230" width="232" height="76" rx="4" fill="#FAFAF6" stroke="#17221F" stroke-width="1.75" />
-      <text x="640" y="252" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#17221F" font-weight="600">STEP 2C · CONTINUITY</text>
-      <text x="640" y="277" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="16" font-weight="600" fill="#17221F">Track A → Track C</text>
-      <text x="640" y="294" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#58615E">Current track stays uninterrupted</text>
+      <text x="640" y="252" font-family={monoFont} font-size="10.5" fill="#17221F" font-weight="600">
+        {isZh ? '步骤 2C · 播放连续' : 'STEP 2C · CONTINUITY'}
+      </text>
+      <text x="640" y="277" font-family={sansFont} font-size={isZh ? '15.5' : '16'} font-weight="600" fill="#17221F">
+        {isZh ? '曲目 A → 曲目 C' : 'Track A → Track C'}
+      </text>
+      <text x="640" y="294" font-family={monoFont} font-size="10" fill="#58615E">
+        {isZh ? '当前曲目不受打断自然播完' : 'Current track stays uninterrupted'}
+      </text>
 
-      <text x="24" y="331" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#58615E">Conceptual interaction flow only · Track A, B, and C are placeholder names · No industrial exterior shown</text>
+      <text x="24" y="331" font-family={monoFont} font-size="10" fill="#58615E">
+        {isZh
+          ? '仅示意概念交互流 · 曲目 A / B / C 为占位名称 · 不展示任何定型硬件外观'
+          : 'Conceptual interaction flow only · Track A, B, and C are placeholder names · No industrial exterior shown'}
+      </text>
     </svg>
   </div>
   <figcaption class="diagram-caption">
-    <strong>Fig. 02</strong> — Queue continuity vs. host override. Replacing the upcoming suggestion leaves the currently playing track intact until transition.
+    {isZh ? (
+      <><strong>图 02</strong> — 队列连续性与主人现场接管。改写下一首候选曲目时，正在播放的曲目仍保持完整直至交接。</>
+    ) : (
+      <><strong>Fig. 02</strong> — Queue continuity vs. host override. Replacing the upcoming suggestion leaves the currently playing track intact until transition.</>
+    )}
   </figcaption>
 </figure>

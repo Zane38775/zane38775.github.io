@@ -2,6 +2,7 @@
 import Head from '../components/Head.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import type { Lang } from '../lib/i18n';
 
 interface Props {
   title: string;
@@ -9,14 +10,17 @@ interface Props {
   canonicalPath?: string;
   ogType?: 'website' | 'article';
   noindex?: boolean;
+  lang?: Lang;
 }
 
-const { title, description, canonicalPath, ogType, noindex } = Astro.props;
-const currentPath = Astro.url.pathname;
+const { title, description, canonicalPath, ogType, noindex, lang = 'en' } = Astro.props;
+const currentPath = canonicalPath ?? Astro.url.pathname;
+const htmlLang = lang === 'zh' ? 'zh-Hans' : 'en';
+const skipLabel = lang === 'zh' ? '跳至正文内容' : 'Skip to main content';
 ---
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang={htmlLang}>
   <head>
     <Head
       title={title}
@@ -24,14 +28,15 @@ const currentPath = Astro.url.pathname;
       canonicalPath={canonicalPath}
       ogType={ogType}
       noindex={noindex}
+      lang={lang}
     />
   </head>
   <body>
-    <a class="skip-link" href="#top">Skip to main content</a>
-    <Header currentPath={currentPath} />
+    <a class="skip-link" href="#top">{skipLabel}</a>
+    <Header currentPath={currentPath} lang={lang} />
     <main id="top">
       <slot />
     </main>
-    <Footer />
+    <Footer lang={lang} />
   </body>
 </html>

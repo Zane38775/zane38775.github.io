@@ -1,0 +1,101 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import WorkDiagram from '../../../components/WorkDiagram.astro';
+import profile from '../../../data/profile.json';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('workZh');
+  return entries.map((entry) => ({
+    params: { slug: entry.data.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const data = entry.data;
+---
+
+<Base
+  title={`${data.title} — 工程手记 · 程子恒`}
+  description={data.summary}
+  canonicalPath={`/zh/work/${data.slug}/`}
+  ogType="article"
+  lang="zh"
+>
+  <section class="page-header">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/zh/">首页</a>
+        <span aria-hidden="true">/</span>
+        <a href="/zh/#work">代表作</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">/{data.index}</span>
+      </nav>
+
+      <p class="kicker">工程手记 /{data.index} &middot; {data.category}</p>
+      <h1 class="page-title">{data.title}</h1>
+      <p class="page-lead">{data.question}</p>
+
+      <dl class="meta-bar">
+        <div>
+          <dt>角色</dt>
+          <dd>{data.role}</dd>
+        </div>
+        <div>
+          <dt>阶段</dt>
+          <dd>{data.stage}</dd>
+        </div>
+        <div>
+          <dt>周期</dt>
+          <dd class="mono">{data.date}</dd>
+        </div>
+        <div>
+          <dt>最近核验</dt>
+          <dd class="mono">{data.lastVerified}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- System Diagram -->
+  <section class="section">
+    <div class="container">
+      <WorkDiagram type={data.diagramType} caption={data.diagramCaption} lang="zh" />
+    </div>
+  </section>
+
+  <!-- Three-Part Engineering Note -->
+  <section class="section section--tinted">
+    <div class="container">
+      <article class="article-body">
+        <Content />
+      </article>
+    </div>
+  </section>
+
+  <!-- Open Question & Next Actions -->
+  <section class="section">
+    <div class="container two-col">
+      <div class="col-5">
+        <p class="kicker">下一轮开放问题</p>
+        <h2 class="section-title">下一步我会验证什么</h2>
+      </div>
+      <div class="col-7">
+        <div class="callout" style="margin-bottom: 24px;">
+          <p>{data.openQuestion}</p>
+        </div>
+        <div class="actions">
+          <a
+            class="btn btn--primary"
+            href={`mailto:${profile.email}?subject=${encodeURIComponent(data.emailSubject)}`}
+          >
+            交流这个项目
+          </a>
+          <a class="text-action" href="/zh/#work">&larr; 返回代表工程列表</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,216 @@
+---
+import Base from '../../layouts/Base.astro';
+import HeroDiagram from '../../components/HeroDiagram.astro';
+import ScreenVsInstrumentDiagram from '../../components/ScreenVsInstrumentDiagram.astro';
+import MethodLoopDiagram from '../../components/MethodLoopDiagram.astro';
+import WorkThumb from '../../components/WorkThumb.astro';
+import profile from '../../data/profile.json';
+import projects from '../../data/projects.json';
+
+const zh = profile.zh;
+const publishedProjects = projects.filter((p) => p.published);
+---
+
+<Base
+  title="程子恒（Zane Cheng）— VIBOO 联合创始人兼 CEO"
+  description="程子恒（香港科技大学）— VIBOO 联合创始人兼 CEO，正在打造面向家庭派对的实体 AI 辅助 DJ 乐器；同步记录嵌入式传感、无刷直驱机械与三维点云几何工程手记。"
+  canonicalPath="/zh/"
+  lang="zh"
+>
+  <!-- 1. HERO -->
+  <section class="section section--first">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="identity-line">{zh.identityLine}</p>
+        <p class="background-line">{zh.backgroundLine}</p>
+        <h1 class="hero-h1">{zh.heroHeadline}</h1>
+        <p class="hero-question">{zh.heroQuestion}</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="/zh/viboo/">了解 VIBOO</a>
+          <a
+            class="btn btn--secondary"
+            href={profile.vibooLandingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            访问 VIBOO 官网 ↗
+          </a>
+          <a class="text-action" href="#work">代表工程 &rarr;</a>
+        </div>
+      </div>
+
+      <HeroDiagram lang="zh" />
+    </div>
+  </section>
+
+  <!-- 2. VIBOO FLAGSHIP -->
+  <section class="section section--tinted" aria-labelledby="viboo-heading">
+    <div class="container">
+      <div class="flagship-grid">
+        <div class="flagship-lead">
+          <p class="kicker">01 · 核心产品方向</p>
+          <h2 id="viboo-heading" class="section-title">
+            朋友现场点了一首歌，播放队列该怎么回应？
+          </h2>
+        </div>
+        <div class="flagship-body">
+          <p>
+            我们正在设计一套软件，帮助派对主人选曲、排布整晚节奏并管理播放；而实体控制界面则让主人可以在不抽身操作手机或电脑屏幕的前提下，当场改写下一首歌，立刻回到与朋友的交谈中。
+          </p>
+          <p>
+            为什么要把软件与实体乐器结合在一起？因为家庭派对的主持是一种社交循环，而不是伏案处理的桌面工作流。自动化应当承担日常排曲的琐碎负担，实体触控则把最终的氛围决定权稳稳留给主人。
+          </p>
+          <div class="flagship-meta">
+            <span class="boundary-tag">交互概念 · 仅公开控制模型与设计手记</span>
+            <div class="actions actions--tight">
+              <a class="text-action" href="/zh/viboo/">阅读交互手记 &rarr;</a>
+              <a
+                class="text-action"
+                href={profile.vibooLandingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                访问 VIBOO 官网 ({profile.vibooLandingHost}) ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ScreenVsInstrumentDiagram lang="zh" />
+    </div>
+  </section>
+
+  <!-- 3. SELECTED ENGINEERING WORK -->
+  <section id="work" class="section" aria-labelledby="work-heading">
+    <div class="container">
+      <span id="projects" class="sr-only" aria-hidden="true"></span>
+      <div class="section-head">
+        <div>
+          <p class="kicker">02 · 代表工程手记</p>
+          <h2 id="work-heading" class="section-title">真实物理约束下的工程权衡。</h2>
+        </div>
+        <p class="section-note">
+          每一篇手记都围绕一个具体约束展开，记录所选的系统权衡，以及尚未完成验证的边界。
+        </p>
+      </div>
+
+      <div class="work-list">
+        {publishedProjects.map((project) => (
+          <a class="work-row" href={`/zh/work/${project.slug}/`}>
+            <div class="work-row__thumb">
+              <div class="work-thumb-box">
+                <WorkThumb type={project.diagramType as 'collar' | 'lamp' | 'pointcloud'} lang="zh" />
+              </div>
+              <span class="work-row__index">/{project.index} &middot; {project.zh.date}</span>
+            </div>
+
+            <div>
+              <h3 class="work-row__title">{project.zh.title}</h3>
+              <p class="work-row__question">{project.zh.question}</p>
+            </div>
+
+            <div class="work-row__tradeoff-col">
+              <span class="work-row__label">核心工程权衡</span>
+              <p class="work-row__tradeoff">{project.zh.tradeoff}</p>
+            </div>
+
+            <div class="work-row__evidence">
+              <div>
+                <span class="work-row__label">证据边界</span>
+                <p class="work-row__evidence-text">{project.zh.evidenceType}</p>
+              </div>
+              <span class="work-row__cta">阅读手记 &rarr;</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. BACKGROUND & APPROACH -->
+  <section id="about" class="section section--tinted" aria-labelledby="approach-heading">
+    <div class="container">
+      <span id="skills" class="sr-only" aria-hidden="true"></span>
+      <span id="experience" class="sr-only" aria-hidden="true"></span>
+      <div class="two-col">
+        <div class="col-5">
+          <p class="kicker">03 · 背景与工程方法</p>
+          <h2 id="approach-heading" class="section-title">
+            从真实约束出发，区分已验证事实与待检验假设。
+          </h2>
+        </div>
+        <div class="col-7">
+          <div class="prose-stack">
+            {zh.approach.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </div>
+
+          <dl class="fact-strip">
+            <div class="fact-item">
+              <dt>当前主线</dt>
+              <dd>{zh.role}</dd>
+            </div>
+            <div class="fact-item">
+              <dt>学术训练</dt>
+              <dd>香港科技大学（HKUST）· 综合系统与设计（CS）+ 大数据，2022–2026</dd>
+            </div>
+            <div class="fact-item">
+              <dt>核心领域</dt>
+              <dd>嵌入式系统 · 传感 · 计算机视觉与三维几何</dd>
+            </div>
+            <div class="fact-item">
+              <dt>最近核验</dt>
+              <dd class="mono">{zh.now.updatedLabel}</dd>
+            </div>
+          </dl>
+
+          <div class="actions" style="margin-top: 24px;">
+            <a class="text-action" href="/zh/about/">关于与近况 &rarr;</a>
+            <a class="text-action" href="/zh/resume/">查看履历 &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <MethodLoopDiagram lang="zh" />
+    </div>
+  </section>
+
+  <!-- 5. CONTACT -->
+  <section id="contact" class="section" aria-labelledby="contact-heading">
+    <div class="container contact-box">
+      <div class="col-5">
+        <p class="kicker">04 · 联系交流</p>
+        <h2 id="contact-heading" class="section-title">从一个具体问题聊起。</h2>
+      </div>
+      <div class="col-7">
+        <p class="section-note" style="margin-bottom: 20px;">
+          如果你想交流 VIBOO、硬件或工业设计协作，或站内的某篇工程手记，欢迎直接发邮件告诉我你正在面对的具体场景，以及一个我们可以一起验证的问题。
+        </p>
+        <a
+          class="contact-email"
+          href={`mailto:${profile.email}?subject=${encodeURIComponent('你好 Zane — VIBOO / 工程交流')}`}
+        >
+          {profile.email}
+        </a>
+        <div class="actions">
+          <a
+            class="btn btn--primary"
+            href={`mailto:${profile.email}?subject=${encodeURIComponent('你好 Zane — VIBOO / 工程交流')}`}
+          >
+            发邮件给程子恒
+          </a>
+          <a
+            class="text-action"
+            href={profile.github}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub ({profile.githubHandle}) ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

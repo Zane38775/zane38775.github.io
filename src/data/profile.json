@@ -15,6 +15,8 @@
   "github": "https://github.com/Zane38775",
   "githubHandle": "github.com/Zane38775",
   "siteUrl": "https://zane38775.github.io",
+  "vibooLandingUrl": "https://dj.viboo.top/",
+  "vibooLandingHost": "dj.viboo.top",
   "lastUpdated": "Dec 2026",
   "lastUpdatedIso": "2026-12-31",
   "approach": [
@@ -118,5 +120,121 @@
       "group": "Systems & Software",
       "items": ["Python", "TypeScript / JavaScript", "Real-time edge pipelines", "Human-in-the-loop interaction design"]
     }
-  ]
+  ],
+  "zh": {
+    "name": "程子恒",
+    "fullName": "程子恒（Zane Cheng）",
+    "role": "VIBOO 联合创始人兼 CEO",
+    "identityLine": "程子恒 · VIBOO 联合创始人兼 CEO",
+    "backgroundLine": "香港科技大学（HKUST）· 综合系统与设计（CS 方向）及大数据科技",
+    "backgroundLineCompact": "香港科技大学 · 嵌入式系统与软件",
+    "heroHeadline": "我正在打造 VIBOO，一款面向家庭派对、由 AI 辅助的实体 DJ 乐器。",
+    "heroQuestion": "如何让派对主人少看屏幕，也能在现场随时接管下一首歌？",
+    "location": "中国香港",
+    "languages": "普通话（母语）· 英语（流利）",
+    "interests": "摄影 · 音乐制作 · 乒乓球",
+    "lastUpdated": "2026 年 12 月",
+    "approach": [
+      "我本科就读于香港科技大学（HKUST）综合系统与设计（计算机科学方向）及大数据科技专业，工程实践覆盖嵌入式传感、计算机视觉与三维点云重建。",
+      "在每一篇工程手记中，我都从具体使用者与物理约束出发，梳理从输入、决策到反馈的系统路径，并明确区分已经验证的事实与尚待实测的边界。"
+    ],
+    "now": {
+      "updatedLabel": "2026 年 12 月更新",
+      "product": "聚焦定义 VIBOO 从软件排曲到实体接管的控制回路，让家庭派对主人既可采用 AI 建议队列，也能随时不看屏幕直接介入调整。",
+      "engineering": "推进单关节无刷直驱机构与嵌入式控制回路原型验证，确保在真实物理约束下手动接管依然可预测、顺手。",
+      "collaboration": "欢迎关注实体 AI 乐器的硬件/工业设计协作者、早期体验者与投资人交流具体问题。"
+    },
+    "vibooLineage": {
+      "precursorName": "Vibe Box",
+      "precursorYear": "2026",
+      "precursorHonor": "Innox Summer Camp 2026 最佳项目奖",
+      "precursorRelation": "VIBOO 的早期原型与前身",
+      "precursorSummary": "VIBOO 脱胎于早期原型 Vibe Box（Innox Summer Camp 2026 最佳项目奖）。Vibe Box 是一台探索性的 AI 辅助 DJ 实验站，结合 AI 音频、Arduino 驱动的响应式灯光与内置扬声器，用来验证单一实体设备如何塑造房间氛围。",
+      "currentSeparation": "Vibe Box 属于夏令营阶段的探索原型；VIBOO 则是当前独立推进的产品线，聚焦主人优先的队列交接、低注意力触觉覆盖与连续音频衔接。早期原型的配置与奖项仅作为演进脉络记录，不作为 VIBOO 定型产品的规格宣称。"
+    },
+    "education": [
+      {
+        "period": "2022.09 – 2026.06",
+        "degree": "理学士 · 综合系统与设计（计算机方向）与大数据科技",
+        "institution": "香港科技大学（HKUST）",
+        "location": "香港",
+        "notes": "主攻嵌入式硬件原型、机器学习、计算机视觉、三维建模与系统工程。"
+      },
+      {
+        "period": "2025.01 – 2025.05",
+        "degree": "学期交换 · 计算机科学与数学",
+        "institution": "新加坡国立大学（NUS）",
+        "location": "新加坡",
+        "notes": "本科交换学期，修读计算机科学与数学基础课程。"
+      },
+      {
+        "period": "2023.06 – 2023.08",
+        "degree": "暑期交换 · 中东欧跨学科研究",
+        "institution": "查理大学（Charles University）",
+        "location": "布拉格",
+        "notes": "跨学科暑期学术交流项目。"
+      }
+    ],
+    "experience": [
+      {
+        "period": "2026 – 至今",
+        "role": "联合创始人兼 CEO",
+        "org": "VIBOO",
+        "location": "香港",
+        "summary": "主导面向家庭派对的实体 AI 辅助 DJ 乐器产品定义、人在回路交互设计与软硬件系统集成。"
+      },
+      {
+        "period": "2025.06 – 2025.09",
+        "role": "AI 与计算机视觉工程师实习生",
+        "org": "Fase Technology",
+        "location": "香港",
+        "summary": "构建本地部署的实时车辆识别管线，结合 YOLOv8 与 ByteTrack 跟踪，并集成大模型辅助的车辆属性与多地区车牌解析。"
+      },
+      {
+        "period": "2024.06 – 2025.06",
+        "role": "本科生研究员（UROP）",
+        "org": "香港科技大学（HKUST）",
+        "location": "香港",
+        "summary": "基于 PyTorch 训练并评估 U-Net 与 DeepLabV3 语义分割模型，用于拍照食物营养分析及数据可视化。"
+      },
+      {
+        "period": "2023.12 – 2024.02",
+        "role": "图形算法工程师实习生",
+        "org": "博智林机器人（Bright Dream Robotics）",
+        "location": "广东",
+        "summary": "使用 Python 与 C++ 开发工业罐体点云处理、截面切片轮廓优化及三维表面重建算法，用于容器体积估算。"
+      }
+    ],
+    "honors": [
+      {
+        "year": "2026",
+        "title": "最佳项目奖 — Innox Summer Camp（Vibe Box）",
+        "org": "VIBOO 早期原型 / 前身"
+      },
+      {
+        "year": "2024 – 2026",
+        "title": "跨学科学院学生大使",
+        "org": "香港科技大学（HKUST）"
+      },
+      {
+        "year": "2023",
+        "title": "铜奖 — “Our Livable City, We Engineer” 工程竞赛",
+        "org": "香港工程师学会（HKIE）"
+      }
+    ],
+    "capabilities": [
+      {
+        "group": "嵌入式与硬件",
+        "items": ["微控制器（ESP32-S3、Arduino）", "C / C++", "6 轴 IMU 与传感器集成", "无刷直驱执行机构原型", "PCB 调试与点亮"]
+      },
+      {
+        "group": "算法与视觉",
+        "items": ["点云处理与三维重建", "信号滤波与时间窗事件归纳", "YOLOv8 / ByteTrack", "语义分割（PyTorch、OpenCV）"]
+      },
+      {
+        "group": "系统与软件",
+        "items": ["Python", "TypeScript / JavaScript", "边缘实时数据管线", "人在回路（Human-in-the-Loop）交互设计"]
+      }
+    ]
+  }
 }

@@ -41,6 +41,23 @@ html {
   scroll-behavior: smooth;
 }
 
+html[lang="zh-Hans"] {
+  --font-sans: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace;
+  line-height: 1.72;
+}
+
+html[lang="zh-Hans"] .hero-h1 {
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+  max-width: 17em;
+}
+
+html[lang="zh-Hans"] .page-title {
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
@@ -215,6 +232,45 @@ a:hover {
   background-color: var(--surface);
 }
 
+.nav-desktop a.lang-switch,
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 6px;
+  padding: 5px 11px;
+  min-height: 34px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface-card);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-decoration: none;
+  line-height: 1;
+}
+
+.nav-desktop a.lang-switch:hover,
+.lang-switch:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.header-mobile-actions {
+  display: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.lang-switch--mobile {
+  margin-left: 0;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 10px;
+}
+
 .menu-toggle {
   display: none;
   align-items: center;
@@ -282,7 +338,11 @@ a:hover {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 16px 24px;
+  gap: 14px 20px;
+}
+
+.actions--tight {
+  gap: 8px 18px;
 }
 
 .btn {
@@ -1008,6 +1068,26 @@ a:hover {
   margin-bottom: 0;
 }
 
+.resume-entry--compact {
+  margin-bottom: 7px;
+}
+
+.resume-entry__inline {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.resume-entry__inline .resume-entry__head {
+  display: inline;
+  font-size: 0.93rem;
+}
+
+.resume-entry__inline .resume-entry__org {
+  display: inline;
+  margin-bottom: 0;
+}
+
 .resume-entry__date {
   font-family: var(--font-mono);
   font-size: 0.78rem;
@@ -1122,6 +1202,10 @@ a:hover {
     display: none;
   }
 
+  .header-mobile-actions {
+    display: inline-flex;
+  }
+
   .menu-toggle {
     display: inline-flex;
   }
@@ -1231,19 +1315,32 @@ a:hover {
   }
 }
 
-/* Print Styles (A4 Clean Output for /resume/) */
+/* Print Styles (Strict Single-Page A4 Clean Output for /resume/ & /zh/resume/) */
 @media print {
   @page {
-    size: A4;
-    margin: 14mm 15mm;
+    size: A4 portrait;
+    margin: 10.5mm 13mm;
   }
 
   html,
   body {
     background: #FFFFFF !important;
     color: #111111 !important;
-    font-size: 10pt;
-    line-height: 1.45;
+    font-size: 9pt;
+    line-height: 1.38;
+  }
+
+  html[lang="zh-Hans"] {
+    font-size: 9.1pt;
+    line-height: 1.44;
+  }
+
+  html[lang="zh-Hans"] .resume-section {
+    margin-bottom: 12px;
+  }
+
+  html[lang="zh-Hans"] .resume-entry {
+    margin-bottom: 7.5px;
   }
 
   .site-header,
@@ -1269,23 +1366,97 @@ a:hover {
     background: #FFFFFF;
     border: none;
     border-radius: 0;
-    padding: 0;
+    padding: 0 !important;
     box-shadow: none;
   }
 
   .resume-top {
-    margin-bottom: 16px;
-    padding-bottom: 12px;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    justify-content: space-between !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+    margin-bottom: 11px;
+    padding-bottom: 8px;
+    border-bottom: 1.5px solid #17221F;
+  }
+
+  .resume-name {
+    font-size: 16pt;
+    line-height: 1.15;
+  }
+
+  .resume-role {
+    font-size: 9.2pt;
+    margin-top: 2px;
+    color: #464E4B !important;
+  }
+
+  .resume-contact {
+    font-size: 8pt;
+    gap: 2px;
+    text-align: right !important;
+    flex-shrink: 0;
   }
 
   .resume-section {
-    margin-bottom: 14px;
+    margin-bottom: 10px;
     break-inside: avoid;
   }
 
+  .resume-section-title {
+    font-size: 7.5pt;
+    padding-bottom: 4px;
+    margin-bottom: 7px;
+    letter-spacing: 0.06em;
+  }
+
   .resume-entry {
-    margin-bottom: 9px;
+    display: grid !important;
+    grid-template-columns: 118px minmax(0, 1fr) !important;
+    gap: 2px 14px !important;
+    margin-bottom: 6.5px;
     break-inside: avoid;
+  }
+
+  .resume-entry--compact {
+    margin-bottom: 3.5px;
+  }
+
+  .resume-entry__date {
+    font-size: 7.6pt;
+    padding-top: 1px;
+  }
+
+  .resume-entry__head {
+    font-size: 9pt;
+    line-height: 1.3;
+  }
+
+  .resume-entry__org {
+    font-size: 8.2pt;
+    line-height: 1.3;
+    margin-bottom: 1.5px;
+    color: #464E4B !important;
+  }
+
+  .resume-entry__text {
+    font-size: 8.4pt;
+    line-height: 1.38;
+  }
+
+  .resume-entry__inline {
+    font-size: 8.4pt;
+    line-height: 1.36;
+  }
+
+  .resume-entry__inline .resume-entry__head {
+    font-size: 8.5pt;
+  }
+
+  .resume-entry__inline .resume-entry__org {
+    font-size: 8.2pt;
   }
 
   a {

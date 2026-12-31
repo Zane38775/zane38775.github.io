@@ -1,0 +1,166 @@
+---
+import Base from '../../../layouts/Base.astro';
+import profile from '../../../data/profile.json';
+import projects from '../../../data/projects.json';
+
+const zh = profile.zh;
+const publishedProjects = projects.filter((p) => p.published);
+---
+
+<Base
+  title="履历 — 程子恒（Zane Cheng）"
+  description="程子恒（Zane Cheng）克制、可打印单页 A4 中文网页履历：VIBOO 联合创始人兼 CEO，香港科技大学综合系统与设计（CS）及大数据科技背景。"
+  canonicalPath="/zh/resume/"
+  lang="zh"
+>
+  <section class="page-header no-print">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/zh/">首页</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">履历</span>
+      </nav>
+      <div class="section-head" style="margin-bottom: 0;">
+        <div>
+          <p class="kicker">克制公开履历 &middot; {zh.lastUpdated}</p>
+          <h1 class="page-title" style="margin-bottom: 10px;">个人履历</h1>
+          <p class="page-lead">
+            已核实的创业、实习、学术与代表工程手记，兼顾屏幕阅读与单页 A4 印刷排版。
+          </p>
+        </div>
+        <div class="actions">
+          <a
+            class="btn btn--primary"
+            href="/resume/zane-cheng-resume-zh.pdf"
+            download="zane-cheng-resume-zh.pdf"
+          >
+            下载一页 PDF (A4)
+          </a>
+          <button id="print-resume-btn" class="btn btn--secondary" type="button">
+            打印
+          </button>
+          <a class="text-action" href={`mailto:${profile.email}`}>
+            邮件联系 &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <article class="resume-sheet" aria-label="程子恒（Zane Cheng）个人履历">
+        <header class="resume-top">
+          <div>
+            <h2 class="resume-name">{zh.fullName}</h2>
+            <p class="resume-role">
+              <a href={profile.vibooLandingUrl} target="_blank" rel="noopener noreferrer">VIBOO</a>
+              {' '}联合创始人兼 CEO &middot; {zh.location}
+            </p>
+          </div>
+          <div class="resume-contact">
+            <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            <a href={profile.github} target="_blank" rel="noopener noreferrer">{profile.githubHandle}</a>
+            <span>
+              <a href={profile.vibooLandingUrl} target="_blank" rel="noopener noreferrer">
+                {profile.vibooLandingHost}
+              </a>
+              {' '}&middot; {profile.siteUrl.replace('https://', '')}
+            </span>
+          </div>
+        </header>
+
+        <section class="resume-section">
+          <h3 class="resume-section-title">经历与科研</h3>
+          {zh.experience.map((item) => (
+            <div class="resume-entry">
+              <div class="resume-entry__date">{item.period}</div>
+              <div>
+                <div class="resume-entry__head">{item.role}</div>
+                <div class="resume-entry__org">
+                  {item.org === 'VIBOO' ? (
+                    <>
+                      <a href={profile.vibooLandingUrl} target="_blank" rel="noopener noreferrer">
+                        VIBOO ({profile.vibooLandingHost}) ↗
+                      </a>
+                      {' '}&middot; {item.location}
+                    </>
+                  ) : (
+                    <>{item.org} &middot; {item.location}</>
+                  )}
+                </div>
+                <p class="resume-entry__text">{item.summary}</p>
+              </div>
+            </div>
+          ))}
+        </section>
+
+        <section class="resume-section">
+          <h3 class="resume-section-title">教育背景</h3>
+          {zh.education.map((edu) => (
+            <div class="resume-entry">
+              <div class="resume-entry__date">{edu.period}</div>
+              <div>
+                <div class="resume-entry__head">{edu.degree}</div>
+                <div class="resume-entry__org">{edu.institution} &middot; {edu.location}</div>
+                <p class="resume-entry__text">{edu.notes}</p>
+              </div>
+            </div>
+          ))}
+        </section>
+
+        <section class="resume-section">
+          <h3 class="resume-section-title">代表工程手记</h3>
+          {publishedProjects.map((project) => (
+            <div class="resume-entry">
+              <div class="resume-entry__date">{project.zh.date}</div>
+              <div>
+                <div class="resume-entry__head">
+                  <a href={`/zh/work/${project.slug}/`}>{project.zh.title}</a>
+                </div>
+                <div class="resume-entry__org">{project.zh.role}</div>
+                <p class="resume-entry__text">{project.zh.tradeoff}</p>
+              </div>
+            </div>
+          ))}
+        </section>
+
+        <section class="resume-section">
+          <h3 class="resume-section-title">技术领域</h3>
+          {zh.capabilities.map((cap) => (
+            <div class="resume-entry resume-entry--compact">
+              <div class="resume-entry__date">{cap.group}</div>
+              <p class="resume-entry__text">{cap.items.join(' · ')}</p>
+            </div>
+          ))}
+        </section>
+
+        <section class="resume-section">
+          <h3 class="resume-section-title">荣誉与补充</h3>
+          {zh.honors.map((honor) => (
+            <div class="resume-entry resume-entry--compact">
+              <div class="resume-entry__date">{honor.year}</div>
+              <div class="resume-entry__inline">
+                <span class="resume-entry__head">{honor.title}</span>
+                <span class="resume-entry__org"> &middot; {honor.org}</span>
+              </div>
+            </div>
+          ))}
+          <div class="resume-entry resume-entry--compact">
+            <div class="resume-entry__date">语言与版本</div>
+            <p class="resume-entry__text">{zh.languages} &middot; 克制公开版（核验于 {zh.lastUpdated}）</p>
+          </div>
+        </section>
+      </article>
+    </div>
+  </section>
+</Base>
+
+<script is:inline>
+  (() => {
+    const btn = document.getElementById('print-resume-btn');
+    if (btn) {
+      btn.addEventListener('click', () => window.print());
+    }
+  })();
+</script>

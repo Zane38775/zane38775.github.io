@@ -1,4 +1,18 @@
 ---
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+const isZh = lang === 'zh';
+const sansFont = isZh
+  ? "'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif"
+  : "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+const monoFont = isZh
+  ? "ui-monospace, SFMono-Regular, Menlo, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace"
+  : "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
 ---
 
 <figure>
@@ -13,9 +27,13 @@
       aria-labelledby="about-tl-title about-tl-desc"
       xmlns="http://www.w3.org/2000/svg"
     >
-      <title id="about-tl-title">2022 to 2026 Academic, Engineering and Product Timeline</title>
+      <title id="about-tl-title">
+        {isZh ? '2022 至 2026 学术、工程与产品时间轴' : '2022 to 2026 Academic, Engineering and Product Timeline'}
+      </title>
       <desc id="about-tl-desc">
-        Scaled timeline from 2022 through 2026 across three lanes: Academic (HKUST BSc ISD + Big Data 2022-2026, Charles University Exchange Summer 2023, NUS Exchange Spring 2025), Engineering and Research (Bright Dream Robotics Internship Dec 2023-Feb 2024, HKUST UROP Jun 2024-Jun 2025, Fase Technology Internship Jun-Sep 2025), and Product Lineage (Vibe Box earlier prototype 2026 evolving into VIBOO 2026-Present).
+        {isZh
+          ? '2022 至 2026 年三轨道时间轴：学术轨道（HKUST 综合系统与设计及大数据本科、查理大学暑期交换、NUS 学期交换）、工程与科研轨道（博智林机器人实习、HKUST UROP、Fase Technology 实习）、产品演进轨道（Vibe Box 早期原型演进至 VIBOO）。'
+          : 'Scaled timeline from 2022 through 2026 across three lanes: Academic (HKUST BSc ISD + Big Data 2022-2026, Charles University Exchange Summer 2023, NUS Exchange Spring 2025), Engineering and Research (Bright Dream Robotics Internship Dec 2023-Feb 2024, HKUST UROP Jun 2024-Jun 2025, Fase Technology Internship Jun-Sep 2025), and Product Lineage (Vibe Box earlier prototype 2026 evolving into VIBOO 2026-Present).'}
       </desc>
       <defs>
         <marker id="tl-d-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -25,55 +43,39 @@
 
       <rect x="0.5" y="0.5" width="919" height="355" rx="4" fill="#F7F7F2" stroke="#CFD5D1" />
       <line x1="24" y1="42" x2="896" y2="42" stroke="#CFD5D1" />
-      <text x="24" y="27" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#58615E" letter-spacing="0.05em">FIG. 01 · 2022 – 2026 ACADEMIC, ENGINEERING &amp; PRODUCT TIMELINE</text>
-      <text x="896" y="27" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#58615E">VERIFIED MILESTONES</text>
-
-      <!--
-        Year scale x-axis:
-        Left label column: 24..148
-        Timeline plot area: x=156 (Sep 2022) to x=896 (Late 2026+)
-        Year grid ticks:
-          2022 (Sep 22): 164
-          2023 (Jan 23): 220
-          2024 (Jan 24): 390
-          2025 (Jan 25): 560
-          2026 (Jan 26): 730
-          NOW  (Dec 26): 886
-          (1 year = 170 px; 1 month ≈ 14.17 px)
-      -->
+      <text x="24" y="27" font-family={monoFont} font-size="11" fill="#58615E" letter-spacing="0.04em">
+        {isZh ? '图 01 · 2022 – 2026 学术、工程与产品演进时间轴' : 'FIG. 01 · 2022 – 2026 ACADEMIC, ENGINEERING & PRODUCT TIMELINE'}
+      </text>
+      <text x="896" y="27" text-anchor="end" font-family={monoFont} font-size="10" fill="#58615E">
+        {isZh ? '已核实里程碑' : 'VERIFIED MILESTONES'}
+      </text>
 
       <!-- Year ruler header -->
       <line x1="156" y1="74" x2="896" y2="74" stroke="#17221F" stroke-width="1.2" />
-      <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#58615E">
-        <!-- 2022 -->
+      <g font-family={monoFont} font-size="10" fill="#58615E">
         <line x1="164" y1="68" x2="164" y2="322" stroke="#CFD5D1" stroke-dasharray="2 3" />
         <line x1="164" y1="68" x2="164" y2="78" stroke="#17221F" stroke-width="1.2" />
         <text x="164" y="62" text-anchor="middle">2022</text>
 
-        <!-- 2023 -->
         <line x1="220" y1="68" x2="220" y2="322" stroke="#CFD5D1" stroke-dasharray="2 3" />
         <line x1="220" y1="68" x2="220" y2="78" stroke="#17221F" stroke-width="1.2" />
         <text x="220" y="62" text-anchor="middle">2023</text>
 
-        <!-- 2024 -->
         <line x1="390" y1="68" x2="390" y2="322" stroke="#CFD5D1" stroke-dasharray="2 3" />
         <line x1="390" y1="68" x2="390" y2="78" stroke="#17221F" stroke-width="1.2" />
         <text x="390" y="62" text-anchor="middle">2024</text>
 
-        <!-- 2025 -->
         <line x1="560" y1="68" x2="560" y2="322" stroke="#CFD5D1" stroke-dasharray="2 3" />
         <line x1="560" y1="68" x2="560" y2="78" stroke="#17221F" stroke-width="1.2" />
         <text x="560" y="62" text-anchor="middle">2025</text>
 
-        <!-- 2026 -->
         <line x1="730" y1="68" x2="730" y2="322" stroke="#CFD5D1" stroke-dasharray="2 3" />
         <line x1="730" y1="68" x2="730" y2="78" stroke="#17221F" stroke-width="1.2" />
         <text x="730" y="62" text-anchor="middle">2026</text>
 
-        <!-- NOW -->
         <line x1="886" y1="68" x2="886" y2="322" stroke="#214DCC" stroke-width="1" stroke-dasharray="3 3" />
         <line x1="886" y1="68" x2="886" y2="78" stroke="#214DCC" stroke-width="1.4" />
-        <text x="886" y="62" text-anchor="middle" fill="#214DCC" font-weight="600">NOW</text>
+        <text x="886" y="62" text-anchor="middle" fill="#214DCC" font-weight="600">{isZh ? '至今' : 'NOW'}</text>
       </g>
 
       <!-- Minor half-year ticks -->
@@ -85,70 +87,116 @@
       </g>
 
       <!-- LANE 1: ACADEMIC -->
-      <text x="24" y="106" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#17221F">01 / ACADEMIC</text>
-      <text x="24" y="121" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" fill="#58615E">Degree &amp; Exchanges</text>
+      <text x="24" y="106" font-family={monoFont} font-size="10" font-weight="600" fill="#17221F">
+        {isZh ? '01 / 学术背景' : '01 / ACADEMIC'}
+      </text>
+      <text x="24" y="121" font-family={monoFont} font-size="9.2" fill="#58615E">
+        {isZh ? '学位与国际交换' : 'Degree & Exchanges'}
+      </text>
 
-      <!-- HKUST span: Sep 2022 (164) to Jun 2026 (800) -->
+      <!-- HKUST span -->
       <rect x="164" y="88" width="636" height="30" rx="3" fill="#FFFFFF" stroke="#17221F" stroke-width="1.35" />
-      <text x="176" y="107" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#17221F">HKUST · BSc Integrative Systems &amp; Design (CS) + Big Data</text>
-      <text x="788" y="107" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#58615E">Sep 2022 – Jun 2026</text>
+      <text x="176" y="107" font-family={sansFont} font-size="12.5" font-weight="600" fill="#17221F">
+        {isZh
+          ? 'HKUST · 综合系统与设计（CS）与大数据科技 理学士'
+          : 'HKUST · BSc Integrative Systems & Design (CS) + Big Data'}
+      </text>
+      <text x="788" y="107" text-anchor="end" font-family={monoFont} font-size="9.5" fill="#58615E">
+        {isZh ? '2022.09 – 2026.06' : 'Sep 2022 – Jun 2026'}
+      </text>
 
-      <!-- Charles Univ Exchange: Jun–Aug 2023 (around x=290) -->
+      <!-- Charles Univ Exchange -->
       <line x1="305" y1="118" x2="305" y2="128" stroke="#58615E" stroke-width="1.1" />
       <rect x="220" y="128" width="176" height="28" rx="3" fill="#EFEFE8" stroke="#58615E" stroke-width="1.1" />
-      <text x="230" y="146" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.2" font-weight="500" fill="#17221F">Charles Univ. · Summer ’23</text>
+      <text x="230" y="146" font-family={sansFont} font-size="11.2" font-weight="500" fill="#17221F">
+        {isZh ? '查理大学 · 2023 暑期交换' : 'Charles Univ. · Summer ’23'}
+      </text>
 
-      <!-- NUS Exchange: Jan–May 2025 (x=560..630) -->
+      <!-- NUS Exchange -->
       <line x1="595" y1="118" x2="595" y2="128" stroke="#58615E" stroke-width="1.1" />
       <rect x="524" y="128" width="154" height="28" rx="3" fill="#EFEFE8" stroke="#58615E" stroke-width="1.1" />
-      <text x="534" y="146" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.2" font-weight="500" fill="#17221F">NUS Exchange · ’25</text>
+      <text x="534" y="146" font-family={sansFont} font-size="11.2" font-weight="500" fill="#17221F">
+        {isZh ? 'NUS 学期交换 · 2025' : 'NUS Exchange · ’25'}
+      </text>
 
       <!-- Lane divider 1->2 -->
       <line x1="24" y1="170" x2="896" y2="170" stroke="#CFD5D1" />
 
       <!-- LANE 2: ENGINEERING & RESEARCH -->
-      <text x="24" y="198" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#17221F">02 / ENGINEERING</text>
-      <text x="24" y="213" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" fill="#58615E">Internships &amp; UROP</text>
+      <text x="24" y="198" font-family={monoFont} font-size="10" font-weight="600" fill="#17221F">
+        {isZh ? '02 / 工程科研' : '02 / ENGINEERING'}
+      </text>
+      <text x="24" y="213" font-family={monoFont} font-size="9.2" fill="#58615E">
+        {isZh ? '行业实习与 UROP' : 'Internships & UROP'}
+      </text>
 
-      <!-- Bright Dream Robotics: Dec 2023 – Feb 2024 (around x=376..418, card placed cleanly x=240..422) -->
+      <!-- Bright Dream Robotics -->
       <rect x="240" y="182" width="184" height="48" rx="3" fill="#FFFFFF" stroke="#17221F" stroke-width="1.25" />
-      <text x="252" y="200" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#58615E">DEC ’23 – FEB ’24</text>
-      <text x="252" y="218" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#17221F">Bright Dream Robotics</text>
+      <text x="252" y="200" font-family={monoFont} font-size="9" fill="#58615E">
+        {isZh ? '2023.12 – 2024.02' : 'DEC ’23 – FEB ’24'}
+      </text>
+      <text x="252" y="218" font-family={sansFont} font-size="12" font-weight="600" fill="#17221F">
+        {isZh ? '博智林机器人 · 图形算法' : 'Bright Dream Robotics'}
+      </text>
 
-      <!-- HKUST UROP: Jun 2024 – Jun 2025 (x=460..630) -->
+      <!-- HKUST UROP -->
       <rect x="444" y="182" width="186" height="48" rx="3" fill="#FFFFFF" stroke="#17221F" stroke-width="1.25" />
-      <text x="456" y="200" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#58615E">JUN ’24 – JUN ’25</text>
-      <text x="456" y="218" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#17221F">HKUST UROP · Vision</text>
+      <text x="456" y="200" font-family={monoFont} font-size="9" fill="#58615E">
+        {isZh ? '2024.06 – 2025.06' : 'JUN ’24 – JUN ’25'}
+      </text>
+      <text x="456" y="218" font-family={sansFont} font-size="12" font-weight="600" fill="#17221F">
+        {isZh ? 'HKUST UROP · 视觉' : 'HKUST UROP · Vision'}
+      </text>
 
-      <!-- Fase Technology: Jun – Sep 2025 (x=644..818) -->
+      <!-- Fase Technology -->
       <rect x="646" y="182" width="174" height="48" rx="3" fill="#FFFFFF" stroke="#17221F" stroke-width="1.25" />
-      <text x="658" y="200" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#58615E">JUN – SEP ’25</text>
-      <text x="658" y="218" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#17221F">Fase Technology · CV</text>
+      <text x="658" y="200" font-family={monoFont} font-size="9" fill="#58615E">
+        {isZh ? '2025.06 – 2025.09' : 'JUN – SEP ’25'}
+      </text>
+      <text x="658" y="218" font-family={sansFont} font-size="12" font-weight="600" fill="#17221F">
+        {isZh ? 'Fase Technology · CV' : 'Fase Technology · CV'}
+      </text>
 
       <!-- Lane divider 2->3 -->
       <line x1="24" y1="244" x2="896" y2="244" stroke="#CFD5D1" />
 
-      <!-- LANE 3: PRODUCT LINEAGE (Vibe Box -> VIBOO) -->
-      <text x="24" y="274" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" font-weight="600" fill="#214DCC">03 / PRODUCT</text>
-      <text x="24" y="289" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" fill="#58615E">Prototype → Venture</text>
+      <!-- LANE 3: PRODUCT LINEAGE -->
+      <text x="24" y="274" font-family={monoFont} font-size="10" font-weight="600" fill="#214DCC">
+        {isZh ? '03 / 产品创业' : '03 / PRODUCT'}
+      </text>
+      <text x="24" y="289" font-family={monoFont} font-size="9.2" fill="#58615E">
+        {isZh ? '早期原型 → 产品线' : 'Prototype → Venture'}
+      </text>
 
-      <!-- Vibe Box precursor node -->
+      <!-- Vibe Box -->
       <rect x="444" y="256" width="214" height="58" rx="4" fill="#EFEFE8" stroke="#58615E" stroke-width="1.3" stroke-dasharray="4 3" />
-      <text x="456" y="274" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#58615E">2026 · EARLIER PROTOTYPE</text>
-      <text x="456" y="293" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#17221F">Vibe Box</text>
-      <text x="456" y="307" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.6" fill="#58615E">Innox Best Project · precursor</text>
+      <text x="456" y="274" font-family={monoFont} font-size="9" fill="#58615E">
+        {isZh ? '2026 · 早期原型' : '2026 · EARLIER PROTOTYPE'}
+      </text>
+      <text x="456" y="293" font-family={sansFont} font-size="13" font-weight="600" fill="#17221F">Vibe Box</text>
+      <text x="456" y="307" font-family={monoFont} font-size="8.6" fill="#58615E">
+        {isZh ? 'Innox 最佳项目 · 前身原型' : 'Innox Best Project · precursor'}
+      </text>
 
       <!-- Arrow Vibe Box -> VIBOO -->
       <line x1="658" y1="285" x2="696" y2="285" stroke="#214DCC" stroke-width="1.8" marker-end="url(#tl-d-blue)" />
 
-      <!-- VIBOO main venture track -->
+      <!-- VIBOO -->
       <rect x="704" y="256" width="192" height="58" rx="4" fill="#E8EEFA" stroke="#214DCC" stroke-width="1.75" />
       <circle cx="882" cy="270" r="3.5" fill="#214DCC" />
-      <text x="716" y="274" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#214DCC" font-weight="600">2026 – PRESENT</text>
-      <text x="716" y="293" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#17221F">VIBOO</text>
-      <text x="716" y="307" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.6" fill="#214DCC">Co-founder &amp; CEO · AI DJ</text>
+      <text x="716" y="274" font-family={monoFont} font-size="9" fill="#214DCC" font-weight="600">
+        {isZh ? '2026 – 至今' : '2026 – PRESENT'}
+      </text>
+      <text x="716" y="293" font-family={sansFont} font-size="13.5" font-weight="600" fill="#17221F">VIBOO</text>
+      <text x="716" y="307" font-family={monoFont} font-size="8.6" fill="#214DCC">
+        {isZh ? '联合创始人兼 CEO · AI DJ' : 'Co-founder & CEO · AI DJ'}
+      </text>
 
-      <text x="24" y="340" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.8" fill="#58615E">Horizontal positions indicate chronological sequence · Vibe Box documented as distinct precursor prototype to VIBOO</text>
+      <text x="24" y="340" font-family={monoFont} font-size="9.8" fill="#58615E">
+        {isZh
+          ? '横向位置表示时间先后顺序 · Vibe Box 作为 VIBOO 早期前身原型单独标注'
+          : 'Horizontal positions indicate chronological sequence · Vibe Box documented as distinct precursor prototype to VIBOO'}
+      </text>
     </svg>
 
     <!-- Mobile clean vertical engineering ruler -->
@@ -161,75 +209,115 @@
       aria-labelledby="about-tl-m-title about-tl-m-desc"
       xmlns="http://www.w3.org/2000/svg"
     >
-      <title id="about-tl-m-title">2022 to 2026 Academic, Engineering and Product Timeline</title>
+      <title id="about-tl-m-title">
+        {isZh ? '2022 至 2026 学术、工程与产品时间轴' : '2022 to 2026 Academic, Engineering and Product Timeline'}
+      </title>
       <desc id="about-tl-m-desc">
-        Vertical mobile timeline from 2022 to 2026 covering HKUST BSc, Charles University exchange, Bright Dream Robotics internship, HKUST UROP, NUS exchange, Fase Technology internship, Vibe Box prototype, and VIBOO.
+        {isZh
+          ? '移动端纵向时间轴，串联 HKUST 本科、国际交换、三段工程科研经历、Vibe Box 早期原型与 VIBOO。'
+          : 'Vertical mobile timeline from 2022 to 2026 covering HKUST BSc, exchanges, internships, Vibe Box prototype, and VIBOO.'}
       </desc>
       <rect x="0.5" y="0.5" width="399" height="519" rx="4" fill="#F7F7F2" stroke="#CFD5D1" />
       <line x1="16" y1="38" x2="384" y2="38" stroke="#CFD5D1" />
-      <text x="16" y="24" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" fill="#58615E">FIG. 01 · 2022 – 2026 TIMELINE</text>
+      <text x="16" y="24" font-family={monoFont} font-size="10.2" fill="#58615E">
+        {isZh ? '图 01 · 2022 – 2026 时间轴' : 'FIG. 01 · 2022 – 2026 TIMELINE'}
+      </text>
 
       <!-- Vertical rail -->
       <line x1="78" y1="54" x2="78" y2="486" stroke="#17221F" stroke-width="1.4" />
 
       <!-- 1. HKUST -->
       <circle cx="78" cy="70" r="4.5" fill="#17221F" />
-      <text x="66" y="74" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#58615E">2022–26</text>
+      <text x="66" y="74" text-anchor="end" font-family={monoFont} font-size="9.5" fill="#58615E">2022–26</text>
       <rect x="94" y="54" width="288" height="40" rx="3" fill="#FFFFFF" stroke="#17221F" stroke-width="1.2" />
-      <text x="106" y="71" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#17221F">HKUST · BSc ISD (CS) + Big Data</text>
-      <text x="106" y="86" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#58615E">Hong Kong · Academic Foundation</text>
+      <text x="106" y="71" font-family={sansFont} font-size="12" font-weight="600" fill="#17221F">
+        {isZh ? 'HKUST · 综合系统与设计 + 大数据' : 'HKUST · BSc ISD (CS) + Big Data'}
+      </text>
+      <text x="106" y="86" font-family={monoFont} font-size="9" fill="#58615E">
+        {isZh ? '香港 · 本科学术训练' : 'Hong Kong · Academic Foundation'}
+      </text>
 
       <!-- 2. Charles Univ -->
       <circle cx="78" cy="126" r="4" fill="#58615E" />
-      <text x="66" y="130" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#58615E">2023</text>
+      <text x="66" y="130" text-anchor="end" font-family={monoFont} font-size="9.5" fill="#58615E">2023</text>
       <rect x="94" y="108" width="288" height="36" rx="3" fill="#EFEFE8" stroke="#58615E" stroke-width="1.1" />
-      <text x="106" y="129" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#17221F">Charles University · Summer Exchange</text>
+      <text x="106" y="129" font-family={sansFont} font-size="12" font-weight="500" fill="#17221F">
+        {isZh ? '查理大学 · 暑期学术交换' : 'Charles University · Summer Exchange'}
+      </text>
 
       <!-- 3. Bright Dream -->
       <circle cx="78" cy="180" r="4.5" fill="#17221F" />
-      <text x="66" y="184" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#58615E">23–24</text>
+      <text x="66" y="184" text-anchor="end" font-family={monoFont} font-size="9.5" fill="#58615E">23–24</text>
       <rect x="94" y="158" width="288" height="44" rx="3" fill="#FFFFFF" stroke="#17221F" stroke-width="1.2" />
-      <text x="106" y="176" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#17221F">Bright Dream Robotics · Intern</text>
-      <text x="106" y="192" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#58615E">Point-cloud 3D reconstruction &amp; volume</text>
+      <text x="106" y="176" font-family={sansFont} font-size="12" font-weight="600" fill="#17221F">
+        {isZh ? '博智林机器人 · 图形算法实习' : 'Bright Dream Robotics · Intern'}
+      </text>
+      <text x="106" y="192" font-family={monoFont} font-size="9" fill="#58615E">
+        {isZh ? '工业点云三维重建与罐体体积估算' : 'Point-cloud 3D reconstruction & volume'}
+      </text>
 
       <!-- 4. HKUST UROP -->
       <circle cx="78" cy="238" r="4.5" fill="#17221F" />
-      <text x="66" y="242" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#58615E">24–25</text>
+      <text x="66" y="242" text-anchor="end" font-family={monoFont} font-size="9.5" fill="#58615E">24–25</text>
       <rect x="94" y="216" width="288" height="44" rx="3" fill="#FFFFFF" stroke="#17221F" stroke-width="1.2" />
-      <text x="106" y="234" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#17221F">HKUST UROP · Researcher</text>
-      <text x="106" y="250" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#58615E">PyTorch U-Net &amp; DeepLabV3 segmentation</text>
+      <text x="106" y="234" font-family={sansFont} font-size="12" font-weight="600" fill="#17221F">
+        {isZh ? 'HKUST UROP · 本科生研究员' : 'HKUST UROP · Researcher'}
+      </text>
+      <text x="106" y="250" font-family={monoFont} font-size="9" fill="#58615E">
+        {isZh ? 'PyTorch U-Net 与 DeepLabV3 语义分割' : 'PyTorch U-Net & DeepLabV3 segmentation'}
+      </text>
 
       <!-- 5. NUS Exchange -->
       <circle cx="78" cy="292" r="4" fill="#58615E" />
-      <text x="66" y="296" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#58615E">2025</text>
+      <text x="66" y="296" text-anchor="end" font-family={monoFont} font-size="9.5" fill="#58615E">2025</text>
       <rect x="94" y="274" width="288" height="36" rx="3" fill="#EFEFE8" stroke="#58615E" stroke-width="1.1" />
-      <text x="106" y="295" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="500" fill="#17221F">NUS · CS &amp; Mathematics Exchange</text>
+      <text x="106" y="295" font-family={sansFont} font-size="12" font-weight="500" fill="#17221F">
+        {isZh ? 'NUS · 计算机科学与数学学期交换' : 'NUS · CS & Mathematics Exchange'}
+      </text>
 
       <!-- 6. Fase Tech -->
       <circle cx="78" cy="346" r="4.5" fill="#17221F" />
-      <text x="66" y="350" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#58615E">2025</text>
+      <text x="66" y="350" text-anchor="end" font-family={monoFont} font-size="9.5" fill="#58615E">2025</text>
       <rect x="94" y="324" width="288" height="44" rx="3" fill="#FFFFFF" stroke="#17221F" stroke-width="1.2" />
-      <text x="106" y="342" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#17221F">Fase Technology · AI &amp; CV Intern</text>
-      <text x="106" y="358" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#58615E">Real-time YOLOv8 + ByteTrack pipeline</text>
+      <text x="106" y="342" font-family={sansFont} font-size="12" font-weight="600" fill="#17221F">
+        {isZh ? 'Fase Technology · AI 与视觉实习' : 'Fase Technology · AI & CV Intern'}
+      </text>
+      <text x="106" y="358" font-family={monoFont} font-size="9" fill="#58615E">
+        {isZh ? 'YOLOv8 + ByteTrack 实时车辆识别管线' : 'Real-time YOLOv8 + ByteTrack pipeline'}
+      </text>
 
       <!-- 7. Vibe Box -->
       <circle cx="78" cy="404" r="4.5" fill="#EFEFE8" stroke="#58615E" stroke-width="1.5" />
-      <text x="66" y="408" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#58615E">2026</text>
+      <text x="66" y="408" text-anchor="end" font-family={monoFont} font-size="9.5" fill="#58615E">2026</text>
       <rect x="94" y="382" width="288" height="44" rx="3" fill="#EFEFE8" stroke="#58615E" stroke-width="1.25" stroke-dasharray="4 3" />
-      <text x="106" y="400" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#17221F">Vibe Box · Earlier Prototype</text>
-      <text x="106" y="416" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#58615E">Innox Best Project · precursor to VIBOO</text>
+      <text x="106" y="400" font-family={sansFont} font-size="12" font-weight="600" fill="#17221F">
+        {isZh ? 'Vibe Box · 早期原型' : 'Vibe Box · Earlier Prototype'}
+      </text>
+      <text x="106" y="416" font-family={monoFont} font-size="9" fill="#58615E">
+        {isZh ? 'Innox 最佳项目 · VIBOO 前身' : 'Innox Best Project · precursor to VIBOO'}
+      </text>
 
       <!-- 8. VIBOO -->
       <circle cx="78" cy="466" r="5" fill="#214DCC" />
-      <text x="66" y="470" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" fill="#214DCC" font-weight="600">2026+</text>
+      <text x="66" y="470" text-anchor="end" font-family={monoFont} font-size="9.5" fill="#214DCC" font-weight="600">2026+</text>
       <rect x="94" y="440" width="288" height="48" rx="4" fill="#E8EEFA" stroke="#214DCC" stroke-width="1.65" />
-      <text x="106" y="459" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#17221F">VIBOO · Co-founder &amp; CEO</text>
-      <text x="106" y="476" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#214DCC">Current physical AI instrument track</text>
+      <text x="106" y="459" font-family={sansFont} font-size="12.5" font-weight="600" fill="#17221F">
+        {isZh ? 'VIBOO · 联合创始人兼 CEO' : 'VIBOO · Co-founder & CEO'}
+      </text>
+      <text x="106" y="476" font-family={monoFont} font-size="9" fill="#214DCC">
+        {isZh ? '当前独立实体 AI 乐器产品线' : 'Current physical AI instrument track'}
+      </text>
 
-      <text x="16" y="508" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9" fill="#58615E">Vibe Box kept distinct as precursor prototype to VIBOO</text>
+      <text x="16" y="508" font-family={monoFont} font-size="9" fill="#58615E">
+        {isZh ? 'Vibe Box 作为 VIBOO 早期前身原型单独区分' : 'Vibe Box kept distinct as precursor prototype to VIBOO'}
+      </text>
     </svg>
   </div>
   <figcaption class="diagram-caption">
-    <strong>Fig. 01</strong> — 2022–2026 academic, engineering, and product timeline linking HKUST training, industry internships, the earlier Vibe Box prototype, and VIBOO.
+    {isZh ? (
+      <><strong>图 01</strong> — 2022–2026 学术、工程与产品时间轴，串联香港科技大学训练、行业实习、Vibe Box 早期原型与 VIBOO。</>
+    ) : (
+      <><strong>Fig. 01</strong> — 2022–2026 academic, engineering, and product timeline linking HKUST training, industry internships, the earlier Vibe Box prototype, and VIBOO.</>
+    )}
   </figcaption>
 </figure>

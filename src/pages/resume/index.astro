@@ -10,6 +10,7 @@ const publishedProjects = projects.filter((p) => p.published);
   title="Résumé — Zane Cheng"
   description="Conservative, print-ready web résumé for Ziheng (Zane) Cheng — Co-founder & CEO of VIBOO, HKUST BSc in Integrative Systems & Design (CS) + Big Data Technology."
   canonicalPath="/resume/"
+  lang="en"
 >
   <section class="page-header no-print">
     <div class="container">
@@ -24,15 +25,22 @@ const publishedProjects = projects.filter((p) => p.published);
           <h1 class="page-title" style="margin-bottom: 10px;">Curriculum Vitae</h1>
           <p class="page-lead">
             Verified roles, education, and selected engineering notes formatted cleanly for both
-            screen reading and A4 PDF printing.
+            screen reading and single-page A4 PDF printing.
           </p>
         </div>
         <div class="actions">
-          <button id="print-resume-btn" class="btn btn--primary" type="button">
-            Print / Save as PDF
+          <a
+            class="btn btn--primary"
+            href="/resume/zane-cheng-resume-en.pdf"
+            download="zane-cheng-resume-en.pdf"
+          >
+            Download PDF (A4)
+          </a>
+          <button id="print-resume-btn" class="btn btn--secondary" type="button">
+            Print
           </button>
-          <a class="btn btn--secondary" href={`mailto:${profile.email}`}>
-            Email Zane
+          <a class="text-action" href={`mailto:${profile.email}`}>
+            Email Zane &rarr;
           </a>
         </div>
       </div>
@@ -45,12 +53,21 @@ const publishedProjects = projects.filter((p) => p.published);
         <header class="resume-top">
           <div>
             <h2 class="resume-name">{profile.fullName}</h2>
-            <p class="resume-role">{profile.role} &middot; {profile.location}</p>
+            <p class="resume-role">
+              Co-founder &amp; CEO of{' '}
+              <a href={profile.vibooLandingUrl} target="_blank" rel="noopener noreferrer">VIBOO</a>
+              {' '}&middot; {profile.location}
+            </p>
           </div>
           <div class="resume-contact">
             <a href={`mailto:${profile.email}`}>{profile.email}</a>
             <a href={profile.github} target="_blank" rel="noopener noreferrer">{profile.githubHandle}</a>
-            <span>{profile.siteUrl.replace('https://', '')}</span>
+            <span>
+              <a href={profile.vibooLandingUrl} target="_blank" rel="noopener noreferrer">
+                {profile.vibooLandingHost}
+              </a>
+              {' '}&middot; {profile.siteUrl.replace('https://', '')}
+            </span>
           </div>
         </header>
 
@@ -61,7 +78,18 @@ const publishedProjects = projects.filter((p) => p.published);
               <div class="resume-entry__date">{item.period}</div>
               <div>
                 <div class="resume-entry__head">{item.role}</div>
-                <div class="resume-entry__org">{item.org} &middot; {item.location}</div>
+                <div class="resume-entry__org">
+                  {item.org === 'VIBOO' ? (
+                    <>
+                      <a href={profile.vibooLandingUrl} target="_blank" rel="noopener noreferrer">
+                        VIBOO ({profile.vibooLandingHost}) ↗
+                      </a>
+                      {' '}&middot; {item.location}
+                    </>
+                  ) : (
+                    <>{item.org} &middot; {item.location}</>
+                  )}
+                </div>
                 <p class="resume-entry__text">{item.summary}</p>
               </div>
             </div>
@@ -101,7 +129,7 @@ const publishedProjects = projects.filter((p) => p.published);
         <section class="resume-section">
           <h3 class="resume-section-title">Technical Areas</h3>
           {profile.capabilities.map((cap) => (
-            <div class="resume-entry">
+            <div class="resume-entry resume-entry--compact">
               <div class="resume-entry__date">{cap.group}</div>
               <p class="resume-entry__text">{cap.items.join(' · ')}</p>
             </div>
@@ -109,27 +137,19 @@ const publishedProjects = projects.filter((p) => p.published);
         </section>
 
         <section class="resume-section">
-          <h3 class="resume-section-title">Honors &amp; Service</h3>
+          <h3 class="resume-section-title">Honors &amp; Additional</h3>
           {profile.honors.map((honor) => (
-            <div class="resume-entry">
+            <div class="resume-entry resume-entry--compact">
               <div class="resume-entry__date">{honor.year}</div>
-              <div>
-                <div class="resume-entry__head">{honor.title}</div>
-                <div class="resume-entry__org">{honor.org}</div>
+              <div class="resume-entry__inline">
+                <span class="resume-entry__head">{honor.title}</span>
+                <span class="resume-entry__org"> &middot; {honor.org}</span>
               </div>
             </div>
           ))}
-        </section>
-
-        <section class="resume-section">
-          <h3 class="resume-section-title">Additional</h3>
-          <div class="resume-entry">
+          <div class="resume-entry resume-entry--compact">
             <div class="resume-entry__date">Languages</div>
-            <p class="resume-entry__text">{profile.languages}</p>
-          </div>
-          <div class="resume-entry">
-            <div class="resume-entry__date">Version</div>
-            <p class="resume-entry__text">Conservative public summary · Verified {profile.lastUpdated}</p>
+            <p class="resume-entry__text">{profile.languages} &middot; Conservative public résumé of {profile.name} (Verified {profile.lastUpdated})</p>
           </div>
         </section>
       </article>

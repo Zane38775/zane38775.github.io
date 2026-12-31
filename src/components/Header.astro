@@ -1,32 +1,55 @@
 ---
 import profile from '../data/profile.json';
+import { getSwitchHref, type Lang } from '../lib/i18n';
 
 interface Props {
   currentPath: string;
+  lang?: Lang;
 }
 
-const { currentPath } = Astro.props;
+const { currentPath, lang = 'en' } = Astro.props;
+const isZh = lang === 'zh';
+const homeHref = isZh ? '/zh/' : '/';
+const switchHref = getSwitchHref(currentPath, lang);
+const switchLabel = isZh ? 'EN' : '中文';
+const switchLangAttr = isZh ? 'en' : 'zh-Hans';
+const switchAria = isZh ? 'Switch to English' : '切换到简体中文';
 
-const navItems = [
-  { label: 'VIBOO', href: '/viboo/', match: '/viboo/' },
-  { label: 'Work', href: '/#work', match: '/work/' },
-  { label: 'About', href: '/about/', match: '/about/' },
-  { label: 'Resume', href: '/resume/', match: '/resume/' },
-  { label: 'Contact', href: '/#contact', match: '' },
-];
+const navItems = isZh
+  ? [
+      { label: 'VIBOO', href: '/zh/viboo/', match: '/zh/viboo/' },
+      { label: '代表作', href: '/zh/#work', match: '/zh/work/' },
+      { label: '关于', href: '/zh/about/', match: '/zh/about/' },
+      { label: '履历', href: '/zh/resume/', match: '/zh/resume/' },
+      { label: '联系', href: '/zh/#contact', match: '' },
+    ]
+  : [
+      { label: 'VIBOO', href: '/viboo/', match: '/viboo/' },
+      { label: 'Work', href: '/#work', match: '/work/' },
+      { label: 'About', href: '/about/', match: '/about/' },
+      { label: 'Resume', href: '/resume/', match: '/resume/' },
+      { label: 'Contact', href: '/#contact', match: '' },
+    ];
 
 const isCurrent = (match: string) =>
-  Boolean(match) && (currentPath === match || (match === '/work/' && currentPath.startsWith('/work/')));
+  Boolean(match) &&
+  (currentPath === match ||
+    ((match === '/work/' || match === '/zh/work/') && currentPath.startsWith(match)));
+
+const menuOpenLabel = isZh ? '菜单' : 'Menu';
+const menuCloseLabel = isZh ? '关闭' : 'Close';
+const menuOpenAria = isZh ? '打开导航菜单' : 'Open navigation menu';
+const menuCloseAria = isZh ? '关闭导航菜单' : 'Close navigation menu';
 ---
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="site-brand" href="/" aria-current={currentPath === '/' ? 'page' : undefined}>
-      <span>{profile.name}</span>
+    <a class="site-brand" href={homeHref} aria-current={currentPath === homeHref ? 'page' : undefined}>
+      <span>{isZh ? profile.zh.name : profile.name}</span>
       <span class="site-brand__sub">VIBOO</span>
     </a>
 
-    <nav class="nav-desktop" aria-label="Primary navigation">
+    <nav class="nav-desktop" aria-label={isZh ? '主导航' : 'Primary navigation'}>
       {navItems.map((item) => (
         <a
           href={item.href}
@@ -35,24 +58,48 @@ const isCurrent = (match: string) =>
           {item.label}
         </a>
       ))}
+      <a
+        class="lang-switch"
+        href={switchHref}
+        hreflang={switchLangAttr}
+        lang={switchLangAttr}
+        aria-label={switchAria}
+      >
+        {switchLabel}
+      </a>
     </nav>
 
-    <button
-      id="mobile-menu-toggle"
-      class="menu-toggle"
-      type="button"
-      aria-expanded="false"
-      aria-controls="mobile-nav"
-      aria-label="Open navigation menu"
-    >
-      <span id="mobile-menu-label">Menu</span>
-    </button>
+    <div class="header-mobile-actions">
+      <a
+        class="lang-switch lang-switch--mobile"
+        href={switchHref}
+        hreflang={switchLangAttr}
+        lang={switchLangAttr}
+        aria-label={switchAria}
+      >
+        {switchLabel}
+      </a>
+      <button
+        id="mobile-menu-toggle"
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label={menuOpenAria}
+        data-open-label={menuOpenLabel}
+        data-close-label={menuCloseLabel}
+        data-open-aria={menuOpenAria}
+        data-close-aria={menuCloseAria}
+      >
+        <span id="mobile-menu-label">{menuOpenLabel}</span>
+      </button>
+    </div>
   </div>
 
   <nav
     id="mobile-nav"
     class="nav-mobile"
-    aria-label="Mobile navigation"
+    aria-label={isZh ? '移动端导航' : 'Mobile navigation'}
     hidden
     inert
   >
@@ -66,6 +113,15 @@ const isCurrent = (match: string) =>
           <span class="mono" aria-hidden="true">→</span>
         </a>
       ))}
+      <a
+        href={switchHref}
+        hreflang={switchLangAttr}
+        lang={switchLangAttr}
+        aria-label={switchAria}
+      >
+        <span>{isZh ? 'English Version (EN)' : '简体中文版（中文）'}</span>
+        <span class="mono" aria-hidden="true">⇄</span>
+      </a>
     </div>
   </nav>
 </header>
@@ -77,10 +133,15 @@ const isCurrent = (match: string) =>
     const label = document.getElementById('mobile-menu-label');
     if (!toggle || !panel || !label) return;
 
+    const openLabel = toggle.getAttribute('data-open-label') || 'Menu';
+    const closeLabel = toggle.getAttribute('data-close-label') || 'Close';
+    const openAria = toggle.getAttribute('data-open-aria') || 'Open navigation menu';
+    const closeAria = toggle.getAttribute('data-close-aria') || 'Close navigation menu';
+
     const setOpen = (open) => {
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
-      label.textContent = open ? 'Close' : 'Menu';
+      toggle.setAttribute('aria-label', open ? closeAria : openAria);
+      label.textContent = open ? closeLabel : openLabel;
       panel.hidden = !open;
       panel.inert = !open;
     };

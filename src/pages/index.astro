@@ -14,6 +14,7 @@ const publishedProjects = projects.filter((p) => p.published);
   title="Zane Cheng — Co-founder & CEO of VIBOO"
   description="Zane Cheng (HKUST) — Co-founder & CEO of VIBOO, building a physical instrument for AI-assisted DJing at house parties, alongside engineering notes across embedded sensing, direct-drive mechanics, and 3D geometry."
   canonicalPath="/"
+  lang="en"
 >
   <!-- 1. HERO -->
   <section class="section section--first">
@@ -25,11 +26,19 @@ const publishedProjects = projects.filter((p) => p.published);
         <p class="hero-question">{profile.heroQuestion}</p>
         <div class="actions">
           <a class="btn btn--primary" href="/viboo/">Explore VIBOO</a>
+          <a
+            class="btn btn--secondary"
+            href={profile.vibooLandingUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Visit VIBOO Landing Page ↗
+          </a>
           <a class="text-action" href="#work">Selected work &rarr;</a>
         </div>
       </div>
 
-      <HeroDiagram />
+      <HeroDiagram lang="en" />
     </div>
   </section>
 
@@ -56,12 +65,22 @@ const publishedProjects = projects.filter((p) => p.published);
           </p>
           <div class="flagship-meta">
             <span class="boundary-tag">Interaction concept · public design notes only</span>
-            <a class="text-action" href="/viboo/">Read the design notes &rarr;</a>
+            <div class="actions actions--tight">
+              <a class="text-action" href="/viboo/">Read the design notes &rarr;</a>
+              <a
+                class="text-action"
+                href={profile.vibooLandingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Visit VIBOO Landing Page ({profile.vibooLandingHost}) ↗
+              </a>
+            </div>
           </div>
         </div>
       </div>
 
-      <ScreenVsInstrumentDiagram />
+      <ScreenVsInstrumentDiagram lang="en" />
     </div>
   </section>
 
@@ -85,7 +104,7 @@ const publishedProjects = projects.filter((p) => p.published);
           <a class="work-row" href={`/work/${project.slug}/`}>
             <div class="work-row__thumb">
               <div class="work-thumb-box">
-                <WorkThumb type={project.diagramType as 'collar' | 'lamp' | 'pointcloud'} />
+                <WorkThumb type={project.diagramType as 'collar' | 'lamp' | 'pointcloud'} lang="en" />
               </div>
               <span class="work-row__index">/{project.index} &middot; {project.date}</span>
             </div>
@@ -158,7 +177,7 @@ const publishedProjects = projects.filter((p) => p.published);
         </div>
       </div>
 
-      <MethodLoopDiagram />
+      <MethodLoopDiagram lang="en" />
     </div>
   </section>
 
@@ -193,7 +212,7 @@ const publishedProjects = projects.filter((p) => p.published);
             target="_blank"
             rel="noopener noreferrer"
           >
-            GitHub ({profile.githubHandle}) &rarr;
+            GitHub ({profile.githubHandle}) ↗
           </a>
         </div>
       </div>

@@ -47,25 +47,52 @@ for (const file of distFiles) {
   }
 }
 
-// 2. Required output files
+// 2. Required EN/ZH paired routes + static assets + resume PDFs
+const pairedRoutes = [
+  { en: '/', zh: '/zh/', enFile: 'index.html', zhFile: 'zh/index.html' },
+  { en: '/viboo/', zh: '/zh/viboo/', enFile: 'viboo/index.html', zhFile: 'zh/viboo/index.html' },
+  { en: '/about/', zh: '/zh/about/', enFile: 'about/index.html', zhFile: 'zh/about/index.html' },
+  { en: '/resume/', zh: '/zh/resume/', enFile: 'resume/index.html', zhFile: 'zh/resume/index.html' },
+  {
+    en: '/work/canine-collar/',
+    zh: '/zh/work/canine-collar/',
+    enFile: 'work/canine-collar/index.html',
+    zhFile: 'zh/work/canine-collar/index.html',
+  },
+  {
+    en: '/work/desk-lamp/',
+    zh: '/zh/work/desk-lamp/',
+    enFile: 'work/desk-lamp/index.html',
+    zhFile: 'zh/work/desk-lamp/index.html',
+  },
+  {
+    en: '/work/point-cloud-volume/',
+    zh: '/zh/work/point-cloud-volume/',
+    enFile: 'work/point-cloud-volume/index.html',
+    zhFile: 'zh/work/point-cloud-volume/index.html',
+  },
+];
+
 const requiredFiles = [
-  'index.html',
-  'viboo/index.html',
-  'about/index.html',
-  'resume/index.html',
-  'work/canine-collar/index.html',
-  'work/desk-lamp/index.html',
-  'work/point-cloud-volume/index.html',
+  ...pairedRoutes.flatMap((p) => [p.enFile, p.zhFile]),
   '404.html',
   'sitemap.xml',
   'robots.txt',
   'favicon.svg',
   'og/default.png',
+  'resume/zane-cheng-resume-en.pdf',
+  'resume/zane-cheng-resume-zh.pdf',
 ];
 
 for (const req of requiredFiles) {
-  if (!fs.existsSync(path.join(distDir, req))) {
+  const fullPath = path.join(distDir, req);
+  if (!fs.existsSync(fullPath)) {
     errors.push(`Missing required output in dist/: ${req}`);
+  } else if (req.endsWith('.pdf')) {
+    const stat = fs.statSync(fullPath);
+    if (stat.size < 1024) {
+      errors.push(`Resume PDF looks empty or corrupt (${stat.size} bytes): dist/${req}`);
+    }
   }
 }
 
@@ -78,7 +105,6 @@ const forbiddenTextRules = [
   { label: 'Windows local path', rx: /\b[CD]:\\|C:\/Users|D:\/DJ/i },
   { label: 'Simulated telemetry label', rx: /LIVE\s+IMU/i },
   { label: 'Unconfirmed financing/oral terms', rx: /xbotpark|50,000\s*\+\s*500,000|12\.5%/i },
-  { label: 'Timed-out external link', rx: /dj\.viboo\.top/i },
 ];
 
 for (const file of [...srcFiles, ...distFiles]) {
@@ -93,7 +119,79 @@ for (const file of [...srcFiles, ...distFiles]) {
   }
 }
 
-// 4. Internal link resolution check across dist/*.html
+// 4. Approved external VIBOO Landing Page presence check
+const approvedVibooUrl = 'https://dj.viboo.top/';
+const vibooRequiredPages = [
+  'index.html',
+  'zh/index.html',
+  'viboo/index.html',
+  'zh/viboo/index.html',
+  'about/index.html',
+  'zh/about/index.html',
+  'resume/index.html',
+  'zh/resume/index.html',
+];
+
+for (const relPage of vibooRequiredPages) {
+  const fullPath = path.join(distDir, relPage);
+  if (!fs.existsSync(fullPath)) continue;
+  const html = fs.readFileSync(fullPath, 'utf8');
+  if (!html.includes(`href="${approvedVibooUrl}"`)) {
+    errors.push(`Missing approved VIBOO landing page link (${approvedVibooUrl}) in dist/${relPage}`);
+  }
+}
+
+// 5. Paired EN/ZH hreflang & canonical reciprocity check
+const siteOrigin = 'https://zane38775.github.io';
+for (const pair of pairedRoutes) {
+  const enAbs = `${siteOrigin}${pair.en}`;
+  const zhAbs = `${siteOrigin}${pair.zh}`;
+
+  for (const [lang, file, expectedCanonical, expectedHtmlLang] of [
+    ['en', pair.enFile, enAbs, 'en'],
+    ['zh', pair.zhFile, zhAbs, 'zh-Hans'],
+  ]) {
+    const fullPath = path.join(distDir, file);
+    if (!fs.existsSync(fullPath)) continue;
+    const html = fs.readFileSync(fullPath, 'utf8');
+
+    if (!html.includes(`<html lang="${expectedHtmlLang}"`)) {
+      errors.push(`Expected <html lang="${expectedHtmlLang}"> in dist/${file}`);
+    }
+    if (!html.includes(`<link rel="canonical" href="${expectedCanonical}">`)) {
+      errors.push(`Missing or mismatched canonical (${expectedCanonical}) in dist/${file}`);
+    }
+    if (!html.includes(`<link rel="alternate" hreflang="en" href="${enAbs}">`)) {
+      errors.push(`Missing hreflang="en" (${enAbs}) in dist/${file}`);
+    }
+    if (!html.includes(`<link rel="alternate" hreflang="zh-Hans" href="${zhAbs}">`)) {
+      errors.push(`Missing hreflang="zh-Hans" (${zhAbs}) in dist/${file}`);
+    }
+    if (!html.includes(`<link rel="alternate" hreflang="x-default" href="${enAbs}">`)) {
+      errors.push(`Missing hreflang="x-default" (${enAbs}) in dist/${file}`);
+    }
+    const oppositeHref = lang === 'en' ? pair.zh : pair.en;
+    if (!html.includes(`href="${oppositeHref}"`)) {
+      errors.push(`Missing language switch link to "${oppositeHref}" in dist/${file}`);
+    }
+  }
+}
+
+// 6. Sitemap completeness check (all 14 EN + ZH routes)
+const sitemapPath = path.join(distDir, 'sitemap.xml');
+if (fs.existsSync(sitemapPath)) {
+  const sitemapXml = fs.readFileSync(sitemapPath, 'utf8');
+  for (const pair of pairedRoutes) {
+    for (const route of [pair.en, pair.zh]) {
+      const loc = `<loc>${siteOrigin}${route}</loc>`;
+      if (!sitemapXml.includes(loc)) {
+        errors.push(`Missing sitemap entry ${loc}`);
+      }
+    }
+  }
+}
+
+// 7. Internal link resolution check across dist/*.html
 const htmlFiles = distFiles.filter((f) => f.endsWith('.html'));
 const hrefRegex = /href="([^"]+)"/g;
 
@@ -132,4 +230,6 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log(`OK: Verified ${distFiles.length} dist files and ${srcFiles.length} src files with 0 redline hits and 0 broken internal links.`);
+console.log(
+  `OK: Verified ${distFiles.length} dist files, ${srcFiles.length} src files, 7 EN/ZH paired routes (14 pages), bidirectional hreflang, approved ${approvedVibooUrl} links, 2 resume PDFs, 0 redline hits, and 0 broken internal links.`
+);

@@ -22,6 +22,7 @@ const data = entry.data;
   description={data.summary}
   canonicalPath={`/work/${data.slug}/`}
   ogType="article"
+  lang="en"
 >
   <section class="page-header">
     <div class="container">
@@ -61,7 +62,7 @@ const data = entry.data;
   <!-- System Diagram -->
   <section class="section">
     <div class="container">
-      <WorkDiagram type={data.diagramType} caption={data.diagramCaption} />
+      <WorkDiagram type={data.diagramType} caption={data.diagramCaption} lang="en" />
     </div>
   </section>
 

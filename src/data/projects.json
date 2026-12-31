@@ -13,7 +13,18 @@
     "lastVerified": "Dec 2026",
     "published": false,
     "precursorOf": "viboo",
-    "diagramType": "none"
+    "diagramType": "none",
+    "zh": {
+      "title": "Vibe Box",
+      "category": "早期原型 · VIBOO 前身",
+      "question": "一台实体设备如何同时协调房间氛围、音频播放与响应式灯光？",
+      "tradeoff": "在 Innox Summer Camp 2026 搭建的探索性 AI 辅助 DJ 实验站（结合 AI 音频、Arduino、响应式 LED 阵列与内置扬声器），其一线经验促使 VIBOO 聚焦到更纯粹的低注意力触觉队列接管。",
+      "evidenceType": "VIBOO 早期原型 / 前身 · Innox Summer Camp 2026 最佳项目奖",
+      "role": "核心搭建者 — 嵌入式与 AI",
+      "stage": "早期原型（Innox Summer Camp 2026 · 最佳项目奖）",
+      "date": "2026",
+      "lastVerified": "2026 年 12 月"
+    }
   },
   {
     "slug": "canine-collar",
@@ -28,7 +39,18 @@
     "date": "2025 – 2026",
     "lastVerified": "Dec 2026",
     "published": true,
-    "diagramType": "collar"
+    "diagramType": "collar",
+    "zh": {
+      "title": "犬只情绪与行为监测项圈",
+      "category": "嵌入式 · 传感 · 机器学习",
+      "question": "哪些运动信号真正值得主人停下来关注？",
+      "tradeoff": "以 ESP32-S3 与 6 轴 IMU 穿戴节点配合边缘时间窗归纳和主人确认机制，主动抑制误报疲劳，而不是直接推送原始阈值尖峰。",
+      "evidenceType": "架构与原型记录 · 明确标注实地测试边界",
+      "role": "毕业设计（HKUST FYP）— 嵌入式硬件与软件",
+      "stage": "已完成原型（HKUST 毕业设计）",
+      "date": "2025 – 2026",
+      "lastVerified": "2026 年 12 月"
+    }
   },
   {
     "slug": "desk-lamp",
@@ -43,7 +65,18 @@
     "date": "2026",
     "lastVerified": "Dec 2026",
     "published": true,
-    "diagramType": "lamp"
+    "diagramType": "lamp",
+    "zh": {
+      "title": "无刷直驱多关节机械臂台灯",
+      "category": "机电系统 · 运动控制",
+      "question": "在五个关节联动之前，单个关节必须先证明什么？",
+      "tradeoff": "刻意先隔离验证单个无刷直驱关节的重力补偿、可手推反向驱动手感与静态悬停稳定性，再决定是否投入五轴整机复杂度。",
+      "evidenceType": "单关节权衡记录 · 负载与温升待台架实测",
+      "role": "独立硬件与控制探索",
+      "stage": "单关节架构与验证阶段",
+      "date": "2026",
+      "lastVerified": "2026 年 12 月"
+    }
   },
   {
     "slug": "point-cloud-volume",
@@ -58,6 +91,17 @@
     "date": "Dec 2023 – Feb 2024",
     "lastVerified": "Dec 2026",
     "published": true,
-    "diagramType": "pointcloud"
+    "diagramType": "pointcloud",
+    "zh": {
+      "title": "点云三维重建与罐体体积估算",
+      "category": "三维几何 · 算法工程",
+      "question": "如何避免扫描边缘噪点扭曲最终的体积估算结果？",
+      "tradeoff": "在曲面网格化与体积积分之前插入截面切片轮廓滤波，逐层剔除工业罐体原始扫描中的掠射边界异常点，而非直接对未滤噪点云做全局拟合。",
+      "evidenceType": "算法管线手记 · 工业现场数据保密未公开",
+      "role": "图形算法工程师实习生（博智林机器人）",
+      "stage": "实习交付成果（2023.12 – 2024.02）",
+      "date": "2023.12 – 2024.02",
+      "lastVerified": "2026 年 12 月"
+    }
   }
 ]

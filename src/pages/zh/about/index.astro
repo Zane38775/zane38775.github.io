@@ -1,0 +1,175 @@
+---
+import Base from '../../../layouts/Base.astro';
+import CareerTimelineDiagram from '../../../components/CareerTimelineDiagram.astro';
+import profile from '../../../data/profile.json';
+
+const zh = profile.zh;
+---
+
+<Base
+  title="关于与近况 — 程子恒（Zane Cheng）"
+  description="程子恒的学术背景、工程与科研经历、工作方法及当前重点：VIBOO 联合创始人兼 CEO，香港科技大学综合系统与设计（CS）及大数据科技背景。"
+  canonicalPath="/zh/about/"
+  lang="zh"
+>
+  <section class="page-header">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="面包屑导航">
+        <a href="/zh/">首页</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">关于</span>
+      </nav>
+      <p class="kicker">背景与工程方法</p>
+      <h1 class="page-title">{zh.fullName}</h1>
+      <p class="page-lead">
+        <a href={profile.vibooLandingUrl} target="_blank" rel="noopener noreferrer">VIBOO ↗</a>
+        联合创始人兼 CEO，常驻中国香港。本科毕业于香港科技大学（HKUST）综合系统与设计（计算机方向）及大数据科技专业，长期在嵌入式硬件、传感、算法与实体软件交互的交叉地带工作。
+      </p>
+    </div>
+  </section>
+
+  <!-- Now Section (#now) -->
+  <section id="now" class="section section--tinted" aria-labelledby="now-heading">
+    <div class="container two-col">
+      <div class="col-5">
+        <p class="kicker">近况 &middot; {zh.now.updatedLabel}</p>
+        <h2 id="now-heading" class="section-title">此刻我正在专注的事情</h2>
+      </div>
+      <div class="col-7">
+        <div class="cards-grid" style="grid-template-columns: 1fr;">
+          <div class="note-card">
+            <p class="mono">产品主线</p>
+            <p>{zh.now.product}</p>
+            <div class="actions actions--tight" style="margin-top: 4px;">
+              <a class="text-action" href="/zh/viboo/">交互手记 &rarr;</a>
+              <a
+                class="text-action"
+                href={profile.vibooLandingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                访问 VIBOO 官网 ({profile.vibooLandingHost}) ↗
+              </a>
+            </div>
+          </div>
+          <div class="note-card">
+            <p class="mono">工程探索</p>
+            <p>{zh.now.engineering}</p>
+          </div>
+          <div class="note-card">
+            <p class="mono">交流合作</p>
+            <p>{zh.now.collaboration}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Approach & Personal Note -->
+  <section class="section">
+    <div class="container two-col">
+      <div class="col-5">
+        <p class="kicker">工作方式</p>
+        <h2 class="section-title">问题先行，证据边界清晰</h2>
+      </div>
+      <div class="col-7">
+        <div class="prose-stack">
+          {zh.approach.map((p) => (
+            <p>{p}</p>
+          ))}
+          <p>
+            过往工程实践覆盖实时计算机视觉、工业三维点云重建、穿戴式 IMU 原型以及无刷直驱机电探索，并在新加坡国立大学（NUS）与布拉格查理大学完成学术交换。这条“硬件 + AI”线索经由早期夏令营原型 <strong>Vibe Box</strong>（Innox Summer Camp 2026 最佳项目奖），最终汇聚为当前独立推进的实体 AI DJ 乐器 <strong>VIBOO</strong>。
+          </p>
+          <p>
+            工作之余，我花时间在摄影、音乐制作与乒乓球上。
+          </p>
+        </div>
+
+        <dl class="fact-strip">
+          <div class="fact-item">
+            <dt>所在地区</dt>
+            <dd>{zh.location}</dd>
+          </div>
+          <div class="fact-item">
+            <dt>工作语言</dt>
+            <dd>{zh.languages}</dd>
+          </div>
+          <div class="fact-item">
+            <dt>业余兴趣</dt>
+            <dd>{zh.interests}</dd>
+          </div>
+          <div class="fact-item">
+            <dt>资料核验</dt>
+            <dd class="mono">{zh.lastUpdated}</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience & Education Summary -->
+  <section class="section section--tinted">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="kicker">2022 – 2026 概览</p>
+          <h2 class="section-title">学术、工程与产品演进时间轴</h2>
+        </div>
+        <a class="text-action" href="/zh/resume/">打开可打印履历 &rarr;</a>
+      </div>
+
+      <CareerTimelineDiagram lang="zh" />
+
+      <div class="section-head" style="margin-top: 56px;">
+        <div>
+          <p class="kicker">经历与科研</p>
+          <h2 class="section-title">代表角色</h2>
+        </div>
+      </div>
+
+      <div class="timeline">
+        {zh.experience.map((item) => (
+          <div class="timeline-row">
+            <div class="timeline-period">{item.period}</div>
+            <div>
+              <h3 class="timeline-title">{item.role}</h3>
+              <p class="timeline-org">
+                {item.org === 'VIBOO' ? (
+                  <>
+                    <a href={profile.vibooLandingUrl} target="_blank" rel="noopener noreferrer">
+                      VIBOO ({profile.vibooLandingHost}) ↗
+                    </a>
+                    {' '}&middot; {item.location}
+                  </>
+                ) : (
+                  <>{item.org} &middot; {item.location}</>
+                )}
+              </p>
+              <p class="timeline-desc">{item.summary}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="section-head" style="margin-top: 56px;">
+        <div>
+          <p class="kicker">教育背景</p>
+          <h2 class="section-title">学术经历</h2>
+        </div>
+      </div>
+
+      <div class="timeline">
+        {zh.education.map((edu) => (
+          <div class="timeline-row">
+            <div class="timeline-period">{edu.period}</div>
+            <div>
+              <h3 class="timeline-title">{edu.degree}</h3>
+              <p class="timeline-org">{edu.institution} &middot; {edu.location}</p>
+              <p class="timeline-desc">{edu.notes}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
