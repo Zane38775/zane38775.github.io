@@ -9,6 +9,7 @@ import profile from '../../data/profile.json';
   description="Background, HKUST systems design education, engineering and research experience, and current focus of Zane Cheng, Co-founder & CEO of VIBOO."
   canonicalPath="/about/"
   lang="en"
+  showReadingProgress={true}
 >
   <section class="page-header">
     <div class="container">
@@ -60,6 +61,18 @@ import profile from '../../data/profile.json';
           <div class="note-card">
             <p class="mono">COLLABORATION</p>
             <p>{profile.now.collaboration}</p>
+            <div class="contact-email-row" style="margin-top: 4px; margin-bottom: 0;">
+              <a class="mono" href={`mailto:${profile.email}`}>{profile.email}</a>
+              <button
+                type="button"
+                class="copy-email-btn"
+                data-copy-email={profile.email}
+                data-label-default="Copy Email"
+                data-label-copied="Copied ✓"
+              >
+                Copy Email
+              </button>
+            </div>
           </div>
         </div>
       </div>

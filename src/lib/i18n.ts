@@ -8,6 +8,7 @@ export const PAIRED_EN_PATHS = [
   '/work/canine-collar/',
   '/work/desk-lamp/',
   '/work/point-cloud-volume/',
+  '/work/folding-bike-electronics/',
 ] as const;
 
 export function normalizePath(pathname: string): string {

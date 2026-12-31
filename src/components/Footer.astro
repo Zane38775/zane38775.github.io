@@ -11,21 +11,32 @@ const isZh = lang === 'zh';
 ---
 
 <footer class="site-footer">
-  <div class="container footer-inner">
-    <span>
-      &copy; 2026 {isZh ? profile.zh.fullName : profile.fullName} &middot; {isZh ? profile.zh.location : profile.location} &middot;
-      <span class="mono">{isZh ? `更新于 ${profile.zh.lastUpdated}` : `Updated ${profile.lastUpdated}`}</span>
-    </span>
-    <nav class="footer-links" aria-label={isZh ? '页脚导航' : 'Footer navigation'}>
-      <a href={isZh ? '/zh/viboo/' : '/viboo/'}>VIBOO</a>
-      <a href={profile.vibooLandingUrl} target="_blank" rel="noopener noreferrer">
-        {isZh ? 'VIBOO 官网 ↗' : 'VIBOO Landing Page ↗'}
-      </a>
-      <a href={isZh ? '/zh/#work' : '/#work'}>{isZh ? '代表作' : 'Work'}</a>
-      <a href={isZh ? '/zh/about/' : '/about/'}>{isZh ? '关于' : 'About'}</a>
-      <a href={isZh ? '/zh/resume/' : '/resume/'}>{isZh ? '履历' : 'Resume'}</a>
-      <a href={`mailto:${profile.email}`}>{isZh ? '邮件' : 'Email'}</a>
-      <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-    </nav>
+  <div class="container footer-stack">
+    <div class="footer-inner">
+      <span>
+        &copy; 2026 {isZh ? profile.zh.fullName : profile.fullName} &middot; {isZh ? profile.zh.location : profile.location} &middot;
+        <span class="mono">{isZh ? `更新于 ${profile.zh.lastUpdated}` : `Updated ${profile.lastUpdated}`}</span>
+      </span>
+      <nav class="footer-links" aria-label={isZh ? '页脚导航' : 'Footer navigation'}>
+        <a href={isZh ? '/zh/viboo/' : '/viboo/'}>VIBOO</a>
+        <a href={profile.vibooLandingUrl} target="_blank" rel="noopener noreferrer">
+          {isZh ? 'VIBOO 官网 ↗' : 'VIBOO Landing Page ↗'}
+        </a>
+        <a href={isZh ? '/zh/#work' : '/#work'}>{isZh ? '代表作' : 'Work'}</a>
+        <a href={isZh ? '/zh/about/' : '/about/'}>{isZh ? '关于' : 'About'}</a>
+        <a href={isZh ? '/zh/resume/' : '/resume/'}>{isZh ? '履历' : 'Resume'}</a>
+        <a href={`mailto:${profile.email}`}>{isZh ? '邮件' : 'Email'}</a>
+        <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+    </div>
+
+    <div class="footer-colophon" aria-label={isZh ? '制作注记' : 'Colophon'}>
+      <span class="footer-colophon__label">{isZh ? '制作注记 · COLOPHON' : 'COLOPHON'}</span>
+      <span class="footer-colophon__text">
+        {isZh
+          ? `由 Astro 静态生成，全部图示采用纯内联 SVG（零 WebGL、零外部 CDN），交互以渐进增强的轻量原生脚本实现，禁用脚本下核心内容与图纸保持完整可读 · 最近核对 ${profile.lastUpdatedIso}`
+          : `Statically built with Astro, pure inline SVG engineering figures (zero WebGL, zero external CDNs), and lightweight progressive-enhancement scripts so all prose and diagrams stay legible with JavaScript disabled · Last verified ${profile.lastUpdatedIso}`}
+      </span>
+    </div>
   </div>
 </footer>

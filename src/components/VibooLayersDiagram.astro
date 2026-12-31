@@ -13,12 +13,92 @@ const sansFont = isZh
 const monoFont = isZh
   ? "ui-monospace, SFMono-Regular, Menlo, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace"
   : "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+
+const layers = isZh
+  ? [
+      {
+        id: 'sequencing',
+        btn: '01 · AI 排曲决策层',
+        kicker: '层级 01 · 软件层 · AI SEQUENCING',
+        title: 'AI 排曲决策层：接管日常选曲与整晚节奏',
+        body: '根据当前曲目与房间能量曲线持续准备默认下一首候补，确保即便派对主人整晚不触碰任何实体控件，播放队列也能自然连贯地推进。',
+        meta: '接口输出：proposal（默认下一首提案） · 边界：只提供建议，不锁定最终播放权',
+      },
+      {
+        id: 'control',
+        btn: '02 · 低注意力实体控制层',
+        kicker: '层级 02 · 主人交互层 · LOW-ATTENTION PHYSICAL CONTROL',
+        title: '低注意力实体控制层：不看屏幕也能当场改歌',
+        body: '把最常发生的“沿用默认”与“立即改写下一首”收敛为直觉实体触控与两秒内可读状态反馈，让主人继续留在宾客交谈中，而无需解锁手机翻找多层菜单。',
+        meta: '双向交互：override（覆盖队列）⇄ handoff（确认交接） · 边界：仅公开抽象控制层，不公开工业外观图',
+      },
+      {
+        id: 'playback',
+        btn: '03 · 连续音频播放层',
+        kicker: '层级 03 · 音频输出层 · CONTINUOUS AUDIO PLAYBACK',
+        title: '连续音频播放层：绝不生硬打断正在播放的曲目',
+        body: '将“改写下一首”与“正在播放的曲目 A”严格解耦：主人现场介入只会更新下一首交接槽，当前曲目完整自然播完后再平滑衔接，并把最新播放状态回传给排曲层。',
+        meta: '状态回传：status → 更新后续候补队列 · 边界：真实长时稳定度与现场过渡时机仍在原型实测中',
+      },
+    ]
+  : [
+      {
+        id: 'sequencing',
+        btn: '01 · AI Sequencing',
+        kicker: 'LAYER 01 · SOFTWARE · AI SEQUENCING',
+        title: 'AI Sequencing Layer: carries routine pacing & default queue',
+        body: 'Continuously prepares the default next track based on room pacing so the evening flows coherently on its own even if the host never touches a control.',
+        meta: 'Output: proposal (default next slot) · Boundary: suggests candidates without locking editorial authority',
+      },
+      {
+        id: 'control',
+        btn: '02 · Low-Attention Physical Control',
+        kicker: 'LAYER 02 · HOST INTERFACE · LOW-ATTENTION PHYSICAL CONTROL',
+        title: 'Low-Attention Physical Control Layer: tactile override without menus',
+        body: 'Maps the two critical party moments—accept default vs. redirect next track—into immediate tactile actions with sub-2s glanceable status so hosts stay in the conversation.',
+        meta: 'Bidirectional link: override ⇄ handoff · Boundary: abstract control layer only; no industrial exterior shown',
+      },
+      {
+        id: 'playback',
+        btn: '03 · Continuous Audio Playback',
+        kicker: 'LAYER 03 · AUDIO OUTPUT · CONTINUOUS AUDIO PLAYBACK',
+        title: 'Continuous Audio Playback Layer: never hijacks the active track',
+        body: 'Decouples queue edits from live audio output: overriding the upcoming slot leaves the currently playing track intact until clean handoff, then reports playback state back to Layer 01.',
+        meta: 'Feedback: status → refreshes upcoming candidates · Boundary: long-session reliability & room transition tuning remain in test',
+      },
+    ];
+
+const defaultLayer = layers[1];
 ---
 
 <figure>
-  <div class="diagram-frame diagram-frame--wide">
+  <div class="diagram-frame diagram-frame--wide" data-stage-diagram="viboo-layers">
+    <div class="diagram-toolbar">
+      <span class="diagram-toolbar__title">
+        {isZh ? '点击三层架构卡片查看职责与公开边界' : 'Select any control layer to inspect scope & boundary'}
+      </span>
+      <div class="diagram-toggle-group" role="tablist" aria-label={isZh ? 'VIBOO 三层架构切换' : 'VIBOO three-layer architecture'}>
+        {layers.map((layer) => (
+          <button
+            type="button"
+            class={`seg-btn${layer.id === defaultLayer.id ? ' is-active' : ''}`}
+            role="tab"
+            aria-selected={layer.id === defaultLayer.id ? 'true' : 'false'}
+            data-stage-btn={layer.id}
+            data-kicker={layer.kicker}
+            data-title={layer.title}
+            data-body={layer.body}
+            data-meta={layer.meta}
+          >
+            {layer.btn}
+          </button>
+        ))}
+      </div>
+    </div>
+
     <!-- Desktop wide abstract layers + lineage -->
     <svg
+      data-blueprint
       class="diagram-svg--desktop"
       viewBox="0 0 920 408"
       width="920"
@@ -32,8 +112,8 @@ const monoFont = isZh
       </title>
       <desc id="fig03-viboo-desc">
         {isZh
-          ? '上半部分展示 VIBOO 三层抽象协同架构：AI 排曲决策层、低注意力实体控制层、连续音频播放层；下半部分展示从早期原型 Vibe Box（Innox Summer Camp 2026 最佳项目奖）演进至当前独立产品线 VIBOO 的脉络。不展示定型工业设计外观。'
-          : 'Top half shows three interconnected abstract layers for VIBOO: AI Sequencing Layer, Low-Attention Physical Control Layer, and Continuous Audio Playback Layer with bidirectional feedback. Bottom half shows prototype lineage from Vibe Box (Earlier Prototype, Innox Summer Camp 2026 Best Project Award) to VIBOO (Current Physical AI Instrument). No industrial-design exterior depicted.'}
+          ? '上半部分展示 VIBOO 三层抽象协同架构：AI 排曲决策层、低注意力实体控制层、连续音频播放层；下半部分展示从早期原型 Vibe Box 演进至 VIBOO 的脉络。不展示定型工业设计外观。'
+          : 'Top half shows three interconnected abstract layers for VIBOO: AI Sequencing Layer, Low-Attention Physical Control Layer, and Continuous Audio Playback Layer with bidirectional feedback. Bottom half shows prototype lineage from Vibe Box to VIBOO. No industrial-design exterior depicted.'}
       </desc>
       <defs>
         <marker id="vl-d-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -51,36 +131,38 @@ const monoFont = isZh
         <line x1="460" y1="42" x2="460" y2="48" />
         <line x1="896" y1="42" x2="896" y2="48" />
       </g>
-      <text x="24" y="27" font-family={monoFont} font-size="11" fill="#58615E" letter-spacing="0.04em">
+      <text x="24" y="27" font-family={monoFont} font-size="11" fill="#525D59" letter-spacing="0.04em">
         {isZh ? '图 03 · 抽象系统层级与原型演进脉络' : 'FIG. 03 · ABSTRACT SYSTEM LAYERS & PROTOTYPE LINEAGE'}
       </text>
-      <text x="896" y="27" text-anchor="end" font-family={monoFont} font-size="10" fill="#58615E">
-        {isZh ? '系统框图' : 'SYSTEM BLOCK DIAGRAM'}
+      <text x="896" y="27" text-anchor="end" font-family={monoFont} font-size="10" fill="#525D59">
+        {isZh ? '可点击架构框图' : 'INTERACTIVE BLOCK DIAGRAM'}
       </text>
 
       <!-- TOP HALF -->
-      <text x="24" y="70" font-family={monoFont} font-size="10.5" fill="#58615E" font-weight="600" letter-spacing="0.04em">
+      <text x="24" y="70" font-family={monoFont} font-size="10.5" fill="#525D59" font-weight="600" letter-spacing="0.04em">
         {isZh ? '第一部分 — 三层协同控制回路（抽象架构）' : 'PART A — THREE-LAYER COORDINATION LOOP (ABSTRACT ARCHITECTURE)'}
       </text>
 
       <!-- Layer 1 -->
-      <rect x="24" y="84" width="248" height="92" rx="4" fill="#FFFFFF" stroke="#17221F" stroke-width="1.45" />
-      <text x="40" y="106" font-family={monoFont} font-size="10" fill="#58615E">
-        {isZh ? '层级 01 · 软件层' : 'LAYER 01 · SOFTWARE'}
-      </text>
-      <text x="40" y="130" font-family={sansFont} font-size="15" font-weight="600" fill="#17221F">
-        {isZh ? 'AI 排曲决策层' : 'AI Sequencing Layer'}
-      </text>
-      <text x="40" y="150" font-family={sansFont} font-size="11.5" fill="#58615E">
-        {isZh ? '候补曲目筛选、能量节奏' : 'Track candidates, energy pacing'}
-      </text>
-      <text x="40" y="165" font-family={sansFont} font-size="11.5" fill="#58615E">
-        {isZh ? '与默认下一首队列排序' : '& default next-track queue'}
-      </text>
+      <g class="svg-interactive-node" data-stage-node="sequencing">
+        <rect data-stage-box x="24" y="84" width="248" height="92" rx="4" fill="#FFFFFF" stroke="#17221F" stroke-width="1.45" />
+        <text data-stage-kicker x="40" y="106" font-family={monoFont} font-size="10" fill="#525D59">
+          {isZh ? '层级 01 · 软件层' : 'LAYER 01 · SOFTWARE'}
+        </text>
+        <text x="40" y="130" font-family={sansFont} font-size="15" font-weight="600" fill="#17221F">
+          {isZh ? 'AI 排曲决策层' : 'AI Sequencing Layer'}
+        </text>
+        <text x="40" y="150" font-family={sansFont} font-size="11.5" fill="#525D59">
+          {isZh ? '候补曲目筛选、能量节奏' : 'Track candidates, energy pacing'}
+        </text>
+        <text x="40" y="165" font-family={sansFont} font-size="11.5" fill="#525D59">
+          {isZh ? '与默认下一首队列排序' : '& default next-track queue'}
+        </text>
+      </g>
 
       <!-- Bidirectional arrows L1 <-> L2 -->
       <line x1="272" y1="118" x2="328" y2="118" stroke="#17221F" stroke-width="1.45" marker-end="url(#vl-d-ink)" />
-      <text x="304" y="111" text-anchor="middle" font-family={monoFont} font-size="9" fill="#58615E">
+      <text x="304" y="111" text-anchor="middle" font-family={monoFont} font-size="9" fill="#525D59">
         {isZh ? '建议' : 'proposal'}
       </text>
       <line x1="336" y1="142" x2="280" y2="142" stroke="#214DCC" stroke-width="1.55" marker-end="url(#vl-d-blue)" />
@@ -89,23 +171,25 @@ const monoFont = isZh
       </text>
 
       <!-- Layer 2 -->
-      <rect x="336" y="84" width="248" height="92" rx="4" fill="#E8EEFA" stroke="#214DCC" stroke-width="1.75" />
-      <text x="352" y="106" font-family={monoFont} font-size="10" fill="#214DCC" font-weight="600">
-        {isZh ? '层级 02 · 主人交互层' : 'LAYER 02 · HOST INTERFACE'}
-      </text>
-      {isZh ? (
-        <>
-          <text x="352" y="130" font-family={sansFont} font-size="15" font-weight="600" fill="#17221F">低注意力实体控制层</text>
-          <text x="352" y="150" font-family={sansFont} font-size="11.5" fill="#58615E">直接触觉接管与队列状态反馈</text>
-          <text x="352" y="165" font-family={sansFont} font-size="11.5" fill="#58615E">无需翻找菜单或反复盯屏</text>
-        </>
-      ) : (
-        <>
-          <text x="352" y="128" font-family={sansFont} font-size="14.5" font-weight="600" fill="#17221F">Low-Attention Physical</text>
-          <text x="352" y="146" font-family={sansFont} font-size="14.5" font-weight="600" fill="#17221F">Control Layer</text>
-          <text x="352" y="165" font-family={sansFont} font-size="11.5" fill="#58615E">Direct tactile override &amp; cue state</text>
-        </>
-      )}
+      <g class="svg-interactive-node" data-stage-node="control">
+        <rect data-stage-box x="336" y="84" width="248" height="92" rx="4" fill="#E8EEFA" stroke="#214DCC" stroke-width="1.85" />
+        <text data-stage-kicker x="352" y="106" font-family={monoFont} font-size="10" fill="#214DCC" font-weight="600">
+          {isZh ? '层级 02 · 主人交互层' : 'LAYER 02 · HOST INTERFACE'}
+        </text>
+        {isZh ? (
+          <>
+            <text x="352" y="130" font-family={sansFont} font-size="15" font-weight="600" fill="#17221F">低注意力实体控制层</text>
+            <text x="352" y="150" font-family={sansFont} font-size="11.5" fill="#525D59">直接触觉接管与队列状态反馈</text>
+            <text x="352" y="165" font-family={sansFont} font-size="11.5" fill="#525D59">无需翻找菜单或反复盯屏</text>
+          </>
+        ) : (
+          <>
+            <text x="352" y="128" font-family={sansFont} font-size="14.5" font-weight="600" fill="#17221F">Low-Attention Physical</text>
+            <text x="352" y="146" font-family={sansFont} font-size="14.5" font-weight="600" fill="#17221F">Control Layer</text>
+            <text x="352" y="165" font-family={sansFont} font-size="11.5" fill="#525D59">Direct tactile override &amp; cue state</text>
+          </>
+        )}
+      </g>
 
       <!-- Bidirectional arrows L2 <-> L3 -->
       <line x1="584" y1="118" x2="640" y2="118" stroke="#214DCC" stroke-width="1.55" marker-end="url(#vl-d-blue)" />
@@ -113,33 +197,35 @@ const monoFont = isZh
         {isZh ? '交接' : 'handoff'}
       </text>
       <line x1="648" y1="142" x2="592" y2="142" stroke="#17221F" stroke-width="1.45" marker-end="url(#vl-d-ink)" />
-      <text x="616" y="156" text-anchor="middle" font-family={monoFont} font-size="9" fill="#58615E">
+      <text x="616" y="156" text-anchor="middle" font-family={monoFont} font-size="9" fill="#525D59">
         {isZh ? '状态' : 'status'}
       </text>
 
       <!-- Layer 3 -->
-      <rect x="648" y="84" width="248" height="92" rx="4" fill="#FFFFFF" stroke="#17221F" stroke-width="1.45" />
-      <text x="664" y="106" font-family={monoFont} font-size="10" fill="#58615E">
-        {isZh ? '层级 03 · 音频输出层' : 'LAYER 03 · AUDIO OUTPUT'}
-      </text>
-      {isZh ? (
-        <>
-          <text x="664" y="130" font-family={sansFont} font-size="15" font-weight="600" fill="#17221F">连续音频播放层</text>
-          <text x="664" y="150" font-family={sansFont} font-size="11.5" fill="#58615E">确保正在播放的曲目不被中断</text>
-          <text x="664" y="165" font-family={sansFont} font-size="11.5" fill="#58615E">按节拍与结构平滑衔接下一首</text>
-        </>
-      ) : (
-        <>
-          <text x="664" y="128" font-family={sansFont} font-size="14.5" font-weight="600" fill="#17221F">Continuous Audio</text>
-          <text x="664" y="146" font-family={sansFont} font-size="14.5" font-weight="600" fill="#17221F">Playback Layer</text>
-          <text x="664" y="165" font-family={sansFont} font-size="11.5" fill="#58615E">Active track stays uninterrupted</text>
-        </>
-      )}
+      <g class="svg-interactive-node" data-stage-node="playback">
+        <rect data-stage-box x="648" y="84" width="248" height="92" rx="4" fill="#FFFFFF" stroke="#17221F" stroke-width="1.45" />
+        <text data-stage-kicker x="664" y="106" font-family={monoFont} font-size="10" fill="#525D59">
+          {isZh ? '层级 03 · 音频输出层' : 'LAYER 03 · AUDIO OUTPUT'}
+        </text>
+        {isZh ? (
+          <>
+            <text x="664" y="130" font-family={sansFont} font-size="15" font-weight="600" fill="#17221F">连续音频播放层</text>
+            <text x="664" y="150" font-family={sansFont} font-size="11.5" fill="#525D59">确保正在播放的曲目不被中断</text>
+            <text x="664" y="165" font-family={sansFont} font-size="11.5" fill="#525D59">按节拍与结构平滑衔接下一首</text>
+          </>
+        ) : (
+          <>
+            <text x="664" y="128" font-family={sansFont} font-size="14.5" font-weight="600" fill="#17221F">Continuous Audio</text>
+            <text x="664" y="146" font-family={sansFont} font-size="14.5" font-weight="600" fill="#17221F">Playback Layer</text>
+            <text x="664" y="165" font-family={sansFont} font-size="11.5" fill="#525D59">Active track stays uninterrupted</text>
+          </>
+        )}
+      </g>
 
       <!-- Feedback bar -->
-      <path d="M 772 176 L 772 198 L 148 198 L 148 184" fill="none" stroke="#58615E" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#vl-d-ink)" />
+      <path d="M 772 176 L 772 198 L 148 198 L 148 184" fill="none" stroke="#525D59" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#vl-d-ink)" />
       <rect x="330" y="187" width="260" height="20" rx="2" fill="#F7F7F2" />
-      <text x="460" y="201" text-anchor="middle" font-family={monoFont} font-size="9.5" fill="#58615E">
+      <text x="460" y="201" text-anchor="middle" font-family={monoFont} font-size="9.5" fill="#525D59">
         {isZh ? '播放状态回传并更新后续队列' : 'PLAYBACK STATE UPDATES NEXT QUEUE'}
       </text>
 
@@ -152,17 +238,17 @@ const monoFont = isZh
       </text>
 
       <!-- Node 1: Vibe Box -->
-      <rect x="24" y="264" width="388" height="100" rx="4" fill="#EFEFE8" stroke="#58615E" stroke-width="1.35" stroke-dasharray="5 3" />
-      <text x="40" y="286" font-family={monoFont} font-size="10" fill="#58615E">
+      <rect x="24" y="264" width="388" height="100" rx="4" fill="#EFEFE8" stroke="#525D59" stroke-width="1.35" stroke-dasharray="5 3" />
+      <text x="40" y="286" font-family={monoFont} font-size="10" fill="#525D59">
         {isZh ? '早期原型 · 前身 · 2026' : 'EARLIER PROTOTYPE · PRECURSOR · 2026'}
       </text>
       <text x="40" y="310" font-family={sansFont} font-size="15.5" font-weight="600" fill="#17221F">
-        Vibe Box <tspan font-size="12" font-weight="400" fill="#58615E">{isZh ? '（早期原型）' : '(Earlier Prototype)'}</tspan>
+        Vibe Box <tspan font-size="12" font-weight="400" fill="#525D59">{isZh ? '（早期原型）' : '(Earlier Prototype)'}</tspan>
       </text>
       <text x="40" y="331" font-family={sansFont} font-size="11.5" fill="#17221F">
         {isZh ? 'Innox Summer Camp 2026 · 最佳项目奖' : 'Innox Summer Camp 2026 · Best Project Award'}
       </text>
-      <text x="40" y="348" font-family={sansFont} font-size="11" fill="#58615E">
+      <text x="40" y="348" font-family={sansFont} font-size="11" fill="#525D59">
         {isZh ? '探索性 AI 音频 + Arduino 响应式灯光实验站' : 'Exploratory AI audio + Arduino lighting station'}
       </text>
 
@@ -171,7 +257,7 @@ const monoFont = isZh
       <text x="456" y="303" text-anchor="middle" font-family={monoFont} font-size="9.5" fill="#214DCC" font-weight="600">
         {isZh ? '演进' : 'EVOLVED'}
       </text>
-      <text x="456" y="330" text-anchor="middle" font-family={monoFont} font-size="9" fill="#58615E">
+      <text x="456" y="330" text-anchor="middle" font-family={monoFont} font-size="9" fill="#525D59">
         {isZh ? '独立产品线' : 'distinct track'}
       </text>
 
@@ -187,12 +273,11 @@ const monoFont = isZh
       <text x="522" y="331" font-family={sansFont} font-size="11.5" fill="#17221F">
         {isZh ? '主人优先的队列交接与低注意力触觉覆盖' : 'Host-first queue handoff & tactile override'}
       </text>
-      <text x="522" y="348" font-family={sansFont} font-size="11" fill="#58615E">
+      <text x="522" y="348" font-family={sansFont} font-size="11" fill="#525D59">
         {isZh ? '面向家庭派对场景的独立迭代产品' : 'Independent product line for house parties'}
       </text>
 
-      <!-- Mandatory disclaimer -->
-      <text x="24" y="391" font-family={monoFont} font-size="10" fill="#58615E">
+      <text x="24" y="391" font-family={monoFont} font-size="10" fill="#525D59">
         {isZh
           ? '不展示定型工业设计外观 · 早期原型荣誉与当前 VIBOO 产品规格严格区分'
           : 'No industrial-design exterior depicted · Precursor honors kept distinct from current VIBOO specifications'}
@@ -228,34 +313,40 @@ const monoFont = isZh
 
       <rect x="0.5" y="0.5" width="399" height="567" rx="4" fill="#F7F7F2" stroke="#CFD5D1" />
       <line x1="16" y1="38" x2="384" y2="38" stroke="#CFD5D1" />
-      <text x="16" y="24" font-family={monoFont} font-size="10.2" fill="#58615E">
+      <text x="16" y="24" font-family={monoFont} font-size="10.2" fill="#525D59">
         {isZh ? '图 03 · 系统层级与原型演进' : 'FIG. 03 · LAYERS & PROTOTYPE LINEAGE'}
       </text>
 
-      <text x="16" y="60" font-family={monoFont} font-size="9.8" fill="#58615E" font-weight="600">
+      <text x="16" y="60" font-family={monoFont} font-size="9.8" fill="#525D59" font-weight="600">
         {isZh ? '第一部分 — 三层抽象控制回路' : 'PART A — ABSTRACT THREE-LAYER LOOP'}
       </text>
 
-      <rect x="16" y="72" width="368" height="66" rx="4" fill="#FFFFFF" stroke="#17221F" stroke-width="1.4" />
-      <text x="30" y="92" font-family={monoFont} font-size="9.5" fill="#58615E">{isZh ? '层级 01 · 软件层' : 'LAYER 01 · SOFTWARE'}</text>
-      <text x="30" y="112" font-family={sansFont} font-size="14" font-weight="600" fill="#17221F">{isZh ? 'AI 排曲决策层' : 'AI Sequencing Layer'}</text>
-      <text x="30" y="128" font-family={sansFont} font-size="11" fill="#58615E">{isZh ? '节奏把控与默认下一首建议' : 'Energy pacing & default next-track suggestion'}</text>
+      <g class="svg-interactive-node" data-stage-node="sequencing">
+        <rect data-stage-box x="16" y="72" width="368" height="66" rx="4" fill="#FFFFFF" stroke="#17221F" stroke-width="1.4" />
+        <text data-stage-kicker x="30" y="92" font-family={monoFont} font-size="9.5" fill="#525D59">{isZh ? '层级 01 · 软件层' : 'LAYER 01 · SOFTWARE'}</text>
+        <text x="30" y="112" font-family={sansFont} font-size="14" font-weight="600" fill="#17221F">{isZh ? 'AI 排曲决策层' : 'AI Sequencing Layer'}</text>
+        <text x="30" y="128" font-family={sansFont} font-size="11" fill="#525D59">{isZh ? '节奏把控与默认下一首建议' : 'Energy pacing & default next-track suggestion'}</text>
+      </g>
 
       <line x1="160" y1="138" x2="160" y2="160" stroke="#17221F" stroke-width="1.4" marker-end="url(#vl-m-ink)" />
       <line x1="240" y1="166" x2="240" y2="144" stroke="#214DCC" stroke-width="1.5" marker-end="url(#vl-m-blue)" />
 
-      <rect x="16" y="166" width="368" height="66" rx="4" fill="#E8EEFA" stroke="#214DCC" stroke-width="1.65" />
-      <text x="30" y="186" font-family={monoFont} font-size="9.5" fill="#214DCC" font-weight="600">{isZh ? '层级 02 · 主人交互层' : 'LAYER 02 · HOST INTERFACE'}</text>
-      <text x="30" y="206" font-family={sansFont} font-size="14" font-weight="600" fill="#17221F">{isZh ? '低注意力实体控制层' : 'Low-Attention Physical Control Layer'}</text>
-      <text x="30" y="222" font-family={sansFont} font-size="11" fill="#58615E">{isZh ? '直接触觉接管，无需翻找多层菜单' : 'Direct tactile override without menu diving'}</text>
+      <g class="svg-interactive-node" data-stage-node="control">
+        <rect data-stage-box x="16" y="166" width="368" height="66" rx="4" fill="#E8EEFA" stroke="#214DCC" stroke-width="1.75" />
+        <text data-stage-kicker x="30" y="186" font-family={monoFont} font-size="9.5" fill="#214DCC" font-weight="600">{isZh ? '层级 02 · 主人交互层' : 'LAYER 02 · HOST INTERFACE'}</text>
+        <text x="30" y="206" font-family={sansFont} font-size="14" font-weight="600" fill="#17221F">{isZh ? '低注意力实体控制层' : 'Low-Attention Physical Control Layer'}</text>
+        <text x="30" y="222" font-family={sansFont} font-size="11" fill="#525D59">{isZh ? '直接触觉接管，无需翻找多层菜单' : 'Direct tactile override without menu diving'}</text>
+      </g>
 
       <line x1="160" y1="232" x2="160" y2="254" stroke="#214DCC" stroke-width="1.5" marker-end="url(#vl-m-blue)" />
       <line x1="240" y1="260" x2="240" y2="238" stroke="#17221F" stroke-width="1.4" marker-end="url(#vl-m-ink)" />
 
-      <rect x="16" y="260" width="368" height="66" rx="4" fill="#FFFFFF" stroke="#17221F" stroke-width="1.4" />
-      <text x="30" y="280" font-family={monoFont} font-size="9.5" fill="#58615E">{isZh ? '层级 03 · 音频输出层' : 'LAYER 03 · AUDIO OUTPUT'}</text>
-      <text x="30" y="300" font-family={sansFont} font-size="14" font-weight="600" fill="#17221F">{isZh ? '连续音频播放层' : 'Continuous Audio Playback Layer'}</text>
-      <text x="30" y="316" font-family={sansFont} font-size="11" fill="#58615E">{isZh ? '当前曲目完整播完后再平滑衔接' : 'Current track finishes cleanly before handoff'}</text>
+      <g class="svg-interactive-node" data-stage-node="playback">
+        <rect data-stage-box x="16" y="260" width="368" height="66" rx="4" fill="#FFFFFF" stroke="#17221F" stroke-width="1.4" />
+        <text data-stage-kicker x="30" y="280" font-family={monoFont} font-size="9.5" fill="#525D59">{isZh ? '层级 03 · 音频输出层' : 'LAYER 03 · AUDIO OUTPUT'}</text>
+        <text x="30" y="300" font-family={sansFont} font-size="14" font-weight="600" fill="#17221F">{isZh ? '连续音频播放层' : 'Continuous Audio Playback Layer'}</text>
+        <text x="30" y="316" font-family={sansFont} font-size="11" fill="#525D59">{isZh ? '当前曲目完整播完后再平滑衔接' : 'Current track finishes cleanly before handoff'}</text>
+      </g>
 
       <line x1="16" y1="346" x2="384" y2="346" stroke="#CFD5D1" stroke-dasharray="3 3" />
 
@@ -263,28 +354,35 @@ const monoFont = isZh
         {isZh ? '第二部分 — 原型演进脉络' : 'PART B — PROTOTYPE LINEAGE'}
       </text>
 
-      <rect x="16" y="380" width="368" height="68" rx="4" fill="#EFEFE8" stroke="#58615E" stroke-width="1.3" stroke-dasharray="4 3" />
-      <text x="30" y="399" font-family={monoFont} font-size="9.5" fill="#58615E">{isZh ? '早期原型 · 2026' : 'EARLIER PROTOTYPE · 2026'}</text>
+      <rect x="16" y="380" width="368" height="68" rx="4" fill="#EFEFE8" stroke="#525D59" stroke-width="1.3" stroke-dasharray="4 3" />
+      <text x="30" y="399" font-family={monoFont} font-size="9.5" fill="#525D59">{isZh ? '早期原型 · 2026' : 'EARLIER PROTOTYPE · 2026'}</text>
       <text x="30" y="420" font-family={sansFont} font-size="14" font-weight="600" fill="#17221F">{isZh ? 'Vibe Box（早期原型）' : 'Vibe Box (Earlier Prototype)'}</text>
-      <text x="30" y="437" font-family={sansFont} font-size="11" fill="#58615E">{isZh ? 'Innox Summer Camp 2026 · 最佳项目奖' : 'Innox Summer Camp 2026 · Best Project Award'}</text>
+      <text x="30" y="437" font-family={sansFont} font-size="11" fill="#525D59">{isZh ? 'Innox Summer Camp 2026 · 最佳项目奖' : 'Innox Summer Camp 2026 · Best Project Award'}</text>
 
       <line x1="200" y1="448" x2="200" y2="470" stroke="#214DCC" stroke-width="1.8" marker-end="url(#vl-m-blue)" />
 
       <rect x="16" y="476" width="368" height="66" rx="4" fill="#E8EEFA" stroke="#214DCC" stroke-width="1.65" />
       <text x="30" y="495" font-family={monoFont} font-size="9.5" fill="#214DCC" font-weight="600">{isZh ? '当前独立产品线' : 'CURRENT INDEPENDENT TRACK'}</text>
       <text x="30" y="515" font-family={sansFont} font-size="14" font-weight="600" fill="#17221F">{isZh ? 'VIBOO（当前实体 AI 乐器）' : 'VIBOO (Current Physical AI Instrument)'}</text>
-      <text x="30" y="532" font-family={sansFont} font-size="11" fill="#58615E">{isZh ? '主人优先的队列控制与触觉接管' : 'Host-first queue control & tactile override'}</text>
+      <text x="30" y="532" font-family={sansFont} font-size="11" fill="#525D59">{isZh ? '主人优先的队列控制与触觉接管' : 'Host-first queue control & tactile override'}</text>
 
-      <text x="16" y="558" font-family={monoFont} font-size="9.2" fill="#58615E">
+      <text x="16" y="558" font-family={monoFont} font-size="9.2" fill="#525D59">
         {isZh ? '不展示定型工业设计外观' : 'No industrial-design exterior depicted'}
       </text>
     </svg>
+
+    <div class="diagram-detail-card" role="tabpanel" aria-live="polite" data-stage-detail>
+      <span class="diagram-detail-card__kicker" data-stage-detail-kicker>{defaultLayer.kicker}</span>
+      <h3 class="diagram-detail-card__title" data-stage-detail-title>{defaultLayer.title}</h3>
+      <p class="diagram-detail-card__body" data-stage-detail-body>{defaultLayer.body}</p>
+      <p class="diagram-detail-card__meta" data-stage-detail-meta>{defaultLayer.meta}</p>
+    </div>
   </div>
   <figcaption class="diagram-caption">
     {isZh ? (
-      <><strong>图 03</strong> — 抽象系统层级与原型演进脉络。VIBOO 承接了早期 Vibe Box 实验原型的问题洞察，但作为独立产品架构演进。</>
+      <><strong>图 03</strong> — 抽象系统层级与原型演进脉络。点击上方任一层级可展开其核心职责与公开边界。</>
     ) : (
-      <><strong>Fig. 03</strong> — Abstract system layers and prototype lineage. VIBOO evolved from the earlier Vibe Box camp prototype while remaining a distinct product architecture.</>
+      <><strong>Fig. 03</strong> — Abstract system layers and prototype lineage. Click any control layer to inspect its responsibilities and public boundaries.</>
     )}
   </figcaption>
 </figure>

@@ -4,6 +4,7 @@
     "index": "00",
     "title": "Vibe Box",
     "category": "Earlier Prototype · Precursor to VIBOO",
+    "filterKey": "systems",
     "question": "How can one physical station coordinate room energy, audio, and reactive lighting?",
     "tradeoff": "Built as an exploratory AI-assisted DJ station prototype (AI audio, Arduino, reactive LED arrays, and built-in speaker) at Innox Summer Camp 2026; its lessons informed VIBOO’s narrower focus on low-attention tactile queue override.",
     "evidenceType": "Earlier prototype / precursor to VIBOO · Best Project Award (Innox Summer Camp 2026)",
@@ -12,6 +13,7 @@
     "date": "2026",
     "lastVerified": "Dec 2026",
     "published": false,
+    "resumeFeatured": false,
     "precursorOf": "viboo",
     "diagramType": "none",
     "zh": {
@@ -31,6 +33,7 @@
     "index": "01",
     "title": "Canine Stress & Behavior Collar",
     "category": "Embedded · Sensing · ML",
+    "filterKey": "hardware",
     "question": "Which motion signals deserve the owner’s attention?",
     "tradeoff": "Paired an ESP32-S3 + 6-axis IMU wearable with edge summarization and human-in-the-loop filtering to suppress alert fatigue, rather than forwarding raw threshold spikes.",
     "evidenceType": "Architecture & prototype notes · field test limits stated",
@@ -39,6 +42,7 @@
     "date": "2025 – 2026",
     "lastVerified": "Dec 2026",
     "published": true,
+    "resumeFeatured": true,
     "diagramType": "collar",
     "zh": {
       "title": "犬只情绪与行为监测项圈",
@@ -57,6 +61,7 @@
     "index": "02",
     "title": "Direct-Drive Articulated Desk Lamp",
     "category": "Mechatronics · Motion Control",
+    "filterKey": "hardware",
     "question": "What should one joint prove before five move together?",
     "tradeoff": "Isolated a single brushless direct-drive joint to validate gravity compensation, back-drivable hand positioning, and holding stability before committing to a five-axis arm.",
     "evidenceType": "Single-joint trade-off notes · load & thermal pending",
@@ -65,6 +70,7 @@
     "date": "2026",
     "lastVerified": "Dec 2026",
     "published": true,
+    "resumeFeatured": true,
     "diagramType": "lamp",
     "zh": {
       "title": "无刷直驱多关节机械臂台灯",
@@ -83,6 +89,7 @@
     "index": "03",
     "title": "Point-Cloud 3D Reconstruction & Volume Estimation",
     "category": "3D Geometry · Algorithms",
+    "filterKey": "vision",
     "question": "How do you keep noisy scan edges from distorting a volume estimate?",
     "tradeoff": "Inserted slice-based contour refinement ahead of meshing and volume integration to reject boundary artifacts from raw tank scans instead of relying on unfiltered surface fitting.",
     "evidenceType": "Algorithmic pipeline notes · industrial data confidential",
@@ -91,6 +98,7 @@
     "date": "Dec 2023 – Feb 2024",
     "lastVerified": "Dec 2026",
     "published": true,
+    "resumeFeatured": true,
     "diagramType": "pointcloud",
     "zh": {
       "title": "点云三维重建与罐体体积估算",
@@ -101,6 +109,34 @@
       "role": "图形算法工程师实习生（博智林机器人）",
       "stage": "实习交付成果（2023.12 – 2024.02）",
       "date": "2023.12 – 2024.02",
+      "lastVerified": "2026 年 12 月"
+    }
+  },
+  {
+    "slug": "folding-bike-electronics",
+    "index": "04",
+    "title": "Folding-Bike Electronics Architecture",
+    "category": "Embedded Systems · BLE · iOS",
+    "filterKey": "systems",
+    "question": "How do you link a custom cycling suite without a walled garden or data loss?",
+    "tradeoff": "Decoupled a 4-device BLE suite around a dual-role ESP32-S3 hub, standard 0x1818 cycling power GATT, host-tested C11 cores, and a direct iOS HealthKit MVP before full board bring-up.",
+    "evidenceType": "Host-tested C11 cores & iOS MVP · board bring-up & road tests pending",
+    "role": "Independent systems architect & embedded/iOS builder",
+    "stage": "Architecture specs, host-tested C11 cores & iOS MVP",
+    "date": "2026",
+    "lastVerified": "Dec 2026",
+    "published": true,
+    "resumeFeatured": false,
+    "diagramType": "bike",
+    "zh": {
+      "title": "折叠车电子装备系统架构",
+      "category": "嵌入式系统 · BLE · iOS",
+      "question": "如何在不陷入生态围墙、不丢失数据的前提下串联整套骑行电子装备？",
+      "tradeoff": "围绕双角色 ESP32-S3 码表中枢与标准 0x1818 功率协议拆解四设备 BLE 拓扑，先跑通纯 C11 硬件无关单测核心与 iOS 无损 HealthKit MVP，再推进实板联调。",
+      "evidenceType": "C11 核心单测与 iOS MVP 已完成 · 实板点亮与路测待验证",
+      "role": "独立系统架构与嵌入式 / iOS 开发者",
+      "stage": "架构规格、C11 宿主单测核心与 iOS MVP",
+      "date": "2026",
       "lastVerified": "2026 年 12 月"
     }
   }

@@ -2,7 +2,7 @@
 import type { Lang } from '../lib/i18n';
 
 interface Props {
-  type: 'collar' | 'lamp' | 'pointcloud';
+  type: 'collar' | 'lamp' | 'pointcloud' | 'bike';
   caption: string;
   lang?: Lang;
 }
@@ -44,6 +44,15 @@ const specsEn = {
     ],
     footer: 'Scope: Python / C++ / OpenCV / NumPy internship pipeline · Raw industrial scans and client benchmarks remain confidential',
   },
+  bike: {
+    header: 'FIG. 02 · MODULAR BLE SUITE · STANDARD SENSORS → DUAL-ROLE HUB → LOSSLESS HEALTHKIT',
+    boxes: [
+      { step: '01 · PERIPHERALS', title: '0x1818 & Smart Lights', sub: 'BLE 0x1818 CPS + Varia-compat rear', accent: false },
+      { step: '02 · DUAL-ROLE HUB', title: 'ESP32-S3 Computer', sub: 'Pure C11 cores + Flash ride log', accent: true },
+      { step: '03 · COMPANION APP', title: 'iOS HealthKit Sync', sub: 'HKWorkout: power, cadence & route', accent: false },
+    ],
+    footer: 'Scope: Architecture specs, host-tested C11 cores & iOS MVP · Board bring-up, tri-color e-ink LUT & road tests remain pending',
+  },
 };
 
 const specsZh = {
@@ -74,6 +83,15 @@ const specsZh = {
     ],
     footer: '范围：Python / C++ / OpenCV / NumPy 实习算法管线 · 原始工业扫描与客户精度日志保密未公开',
   },
+  bike: {
+    header: '图 02 · 模块化 BLE 骑行系统 · 标准传感外设 → 双角色码表 → 无损 HealthKit',
+    boxes: [
+      { step: '01 · 外设节点', title: '0x1818 功率与车灯', sub: '标准 BLE 功率协议 + Varia 兼容后灯', accent: false },
+      { step: '02 · 双角色中枢', title: 'ESP32-S3 码表', sub: '纯 C11 硬件无关单测核心 + Flash 轨迹', accent: true },
+      { step: '03 · 同步应用', title: 'iOS HealthKit 同步', sub: '完整 HKWorkout（功率 / 踏频 / 路线）', accent: false },
+    ],
+    footer: '范围：系统规格、C11 宿主单测核心与 iOS MVP · 实板点亮、三色墨水屏 LUT 与路测标定尚待验证',
+  },
 };
 
 const spec = (isZh ? specsZh : specsEn)[type];
@@ -82,6 +100,7 @@ const spec = (isZh ? specsZh : specsEn)[type];
 <figure>
   <div class="diagram-frame diagram-frame--wide">
     <svg
+      data-blueprint
       viewBox="0 0 920 226"
       width="920"
       height="226"

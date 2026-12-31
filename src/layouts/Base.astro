@@ -2,6 +2,7 @@
 import Head from '../components/Head.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import CommandPalette from '../components/CommandPalette.astro';
 import type { Lang } from '../lib/i18n';
 
 interface Props {
@@ -11,9 +12,18 @@ interface Props {
   ogType?: 'website' | 'article';
   noindex?: boolean;
   lang?: Lang;
+  showReadingProgress?: boolean;
 }
 
-const { title, description, canonicalPath, ogType, noindex, lang = 'en' } = Astro.props;
+const {
+  title,
+  description,
+  canonicalPath,
+  ogType,
+  noindex,
+  lang = 'en',
+  showReadingProgress = false,
+} = Astro.props;
 const currentPath = canonicalPath ?? Astro.url.pathname;
 const htmlLang = lang === 'zh' ? 'zh-Hans' : 'en';
 const skipLabel = lang === 'zh' ? '跳至正文内容' : 'Skip to main content';
@@ -32,11 +42,18 @@ const skipLabel = lang === 'zh' ? '跳至正文内容' : 'Skip to main content';
     />
   </head>
   <body>
+    {showReadingProgress && (
+      <div class="reading-progress no-print" aria-hidden="true">
+        <div class="reading-progress__bar" id="reading-progress-bar"></div>
+      </div>
+    )}
     <a class="skip-link" href="#top">{skipLabel}</a>
     <Header currentPath={currentPath} lang={lang} />
     <main id="top">
       <slot />
     </main>
     <Footer lang={lang} />
+    <CommandPalette currentPath={currentPath} lang={lang} />
+    <script src="../scripts/site-interactions.ts"></script>
   </body>
 </html>

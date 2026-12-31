@@ -11,6 +11,7 @@ const zh = profile.zh;
   description="程子恒的学术背景、工程与科研经历、工作方法及当前重点：VIBOO 联合创始人兼 CEO，香港科技大学综合系统与设计（CS）及大数据科技背景。"
   canonicalPath="/zh/about/"
   lang="zh"
+  showReadingProgress={true}
 >
   <section class="page-header">
     <div class="container">
@@ -59,6 +60,18 @@ const zh = profile.zh;
           <div class="note-card">
             <p class="mono">交流合作</p>
             <p>{zh.now.collaboration}</p>
+            <div class="contact-email-row" style="margin-top: 4px; margin-bottom: 0;">
+              <a class="mono" href={`mailto:${profile.email}`}>{profile.email}</a>
+              <button
+                type="button"
+                class="copy-email-btn"
+                data-copy-email={profile.email}
+                data-label-default="复制邮箱"
+                data-label-copied="已复制 ✓"
+              >
+                复制邮箱
+              </button>
+            </div>
           </div>
         </div>
       </div>

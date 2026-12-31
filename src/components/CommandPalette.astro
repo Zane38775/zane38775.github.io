@@ -1,0 +1,170 @@
+---
+import profile from '../data/profile.json';
+import projects from '../data/projects.json';
+import { getSwitchHref, type Lang } from '../lib/i18n';
+
+interface Props {
+  currentPath: string;
+  lang?: Lang;
+}
+
+const { currentPath, lang = 'en' } = Astro.props;
+const isZh = lang === 'zh';
+const switchHref = getSwitchHref(currentPath, lang);
+const publishedProjects = projects.filter((p) => p.published);
+
+interface CmdItem {
+  id: string;
+  group: string;
+  label: string;
+  hint: string;
+  keywords: string;
+  action: 'link' | 'external' | 'download' | 'copy-email';
+  href?: string;
+  downloadName?: string;
+}
+
+const items: CmdItem[] = [
+  {
+    id: 'viboo-landing',
+    group: isZh ? '核心产品' : 'Flagship',
+    label: isZh ? '访问 VIBOO 官网（dj.viboo.top） ↗' : 'Visit VIBOO Landing Page (dj.viboo.top) ↗',
+    hint: 'dj.viboo.top',
+    keywords: 'viboo landing page website dj.viboo.top 官网 首页 产品',
+    action: 'external',
+    href: profile.vibooLandingUrl,
+  },
+  {
+    id: 'viboo-notes',
+    group: isZh ? '核心产品' : 'Flagship',
+    label: isZh ? 'VIBOO 交互设计手记' : 'VIBOO Interaction Notes',
+    hint: isZh ? '/zh/viboo/' : '/viboo/',
+    keywords: 'viboo notes interaction handoff vibe box 交互 手记 概念',
+    action: 'link',
+    href: isZh ? '/zh/viboo/' : '/viboo/',
+  },
+  ...publishedProjects.map((project) => ({
+    id: `work-${project.slug}`,
+    group: isZh ? '代表工程' : 'Engineering Work',
+    label: isZh
+      ? `/${project.index} ${project.zh.title}`
+      : `/${project.index} ${project.title}`,
+    hint: isZh ? `/zh/work/${project.slug}/` : `/work/${project.slug}/`,
+    keywords: `${project.slug} ${project.title} ${project.category} ${project.zh.title} ${project.zh.category} ${project.filterKey} work project 代表作 工程`,
+    action: 'link' as const,
+    href: isZh ? `/zh/work/${project.slug}/` : `/work/${project.slug}/`,
+  })),
+  {
+    id: 'resume-pdf-en',
+    group: isZh ? '履历与联系' : 'Résumé & Actions',
+    label: isZh ? '下载一页 A4 英文履历 PDF（EN）' : 'Download One-Page Résumé PDF (EN)',
+    hint: 'A4 · EN PDF',
+    keywords: 'resume cv pdf download english 英文 简历 履历 下载',
+    action: 'download',
+    href: '/resume/zane-cheng-resume-en.pdf',
+    downloadName: 'zane-cheng-resume-en.pdf',
+  },
+  {
+    id: 'resume-pdf-zh',
+    group: isZh ? '履历与联系' : 'Résumé & Actions',
+    label: isZh ? '下载一页 A4 中文履历 PDF（ZH）' : 'Download One-Page Résumé PDF (ZH)',
+    hint: 'A4 · ZH PDF',
+    keywords: 'resume cv pdf download chinese zh 中文 简历 履历 下载',
+    action: 'download',
+    href: '/resume/zane-cheng-resume-zh.pdf',
+    downloadName: 'zane-cheng-resume-zh.pdf',
+  },
+  {
+    id: 'copy-email',
+    group: isZh ? '履历与联系' : 'Résumé & Actions',
+    label: isZh ? '复制联系邮箱' : 'Copy Contact Email',
+    hint: profile.email,
+    keywords: `email copy contact mail 邮箱 复制 联系 ${profile.email}`,
+    action: 'copy-email',
+  },
+  {
+    id: 'switch-lang',
+    group: isZh ? '履历与联系' : 'Résumé & Actions',
+    label: isZh ? '切换语言（中文 ↔ English）' : 'Switch Language (EN ↔ 中文)',
+    hint: switchHref,
+    keywords: 'language switch english chinese zh en 语言 切换 中文 英文',
+    action: 'link',
+    href: switchHref,
+  },
+];
+---
+
+<dialog
+  id="cmdk-dialog"
+  class="cmdk-dialog no-print"
+  aria-labelledby="cmdk-title"
+  data-email={profile.email}
+  data-copied-msg={isZh ? `已复制 ${profile.email} ✓` : `Copied ${profile.email} ✓`}
+  data-empty-msg={isZh ? '没有匹配的快捷命令' : 'No matching commands'}
+>
+  <div class="cmdk-panel">
+    <div class="cmdk-header">
+      <span id="cmdk-title" class="sr-only">
+        {isZh ? '全局快捷命令面板' : 'Quick Command Palette'}
+      </span>
+      <span class="cmdk-search-icon" aria-hidden="true">⌘</span>
+      <input
+        id="cmdk-input"
+        class="cmdk-input"
+        type="text"
+        autocomplete="off"
+        spellcheck="false"
+        role="combobox"
+        aria-expanded="true"
+        aria-controls="cmdk-listbox"
+        aria-autocomplete="list"
+        placeholder={isZh ? '搜索 VIBOO、代表作、简历 PDF、邮箱或语言…' : 'Type a command: VIBOO, work, résumé PDF, email, language…'}
+      />
+      <button
+        type="button"
+        class="cmdk-esc-btn"
+        data-cmdk-close
+        aria-label={isZh ? '关闭命令面板' : 'Close command palette'}
+      >
+        ESC
+      </button>
+    </div>
+
+    <div
+      id="cmdk-listbox"
+      class="cmdk-list"
+      role="listbox"
+      aria-label={isZh ? '快捷命令列表' : 'Quick commands'}
+    >
+      {items.map((item, idx) => (
+        <button
+          type="button"
+          class={`cmdk-item${idx === 0 ? ' is-active' : ''}`}
+          role="option"
+          aria-selected={idx === 0 ? 'true' : 'false'}
+          data-cmdk-item
+          data-action={item.action}
+          data-href={item.href ?? ''}
+          data-download={item.downloadName ?? ''}
+          data-keywords={item.keywords.toLowerCase()}
+        >
+          <span class="cmdk-item__main">
+            <span class="cmdk-item__group">{item.group}</span>
+            <span class="cmdk-item__label">{item.label}</span>
+          </span>
+          <span class="cmdk-item__hint">{item.hint}</span>
+        </button>
+      ))}
+      <p id="cmdk-empty" class="cmdk-empty" hidden>
+        {isZh ? '没有匹配的快捷命令' : 'No matching commands'}
+      </p>
+    </div>
+
+    <div class="cmdk-footer">
+      <span id="cmdk-status" role="status" aria-live="polite">
+        {isZh ? '↑ ↓ 选择 · Enter 执行 · Esc 关闭' : '↑ ↓ Navigate · Enter Run · Esc Close'}
+      </span>
+      <span class="mono">⌘K / Ctrl+K</span>
+    </div>
+  </div>
+</dialog>

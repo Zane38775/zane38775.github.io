@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import profile from '../../data/profile.json';
 import projects from '../../data/projects.json';
 
-const publishedProjects = projects.filter((p) => p.published);
+const publishedProjects = projects.filter((p) => p.published && p.resumeFeatured);
 ---
 
 <Base
@@ -38,6 +38,15 @@ const publishedProjects = projects.filter((p) => p.published);
           </a>
           <button id="print-resume-btn" class="btn btn--secondary" type="button">
             Print
+          </button>
+          <button
+            type="button"
+            class="copy-email-btn"
+            data-copy-email={profile.email}
+            data-label-default="Copy Email"
+            data-label-copied="Copied ✓"
+          >
+            Copy Email
           </button>
           <a class="text-action" href={`mailto:${profile.email}`}>
             Email Zane &rarr;

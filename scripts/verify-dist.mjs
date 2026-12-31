@@ -71,6 +71,12 @@ const pairedRoutes = [
     enFile: 'work/point-cloud-volume/index.html',
     zhFile: 'zh/work/point-cloud-volume/index.html',
   },
+  {
+    en: '/work/folding-bike-electronics/',
+    zh: '/zh/work/folding-bike-electronics/',
+    enFile: 'work/folding-bike-electronics/index.html',
+    zhFile: 'zh/work/folding-bike-electronics/index.html',
+  },
 ];
 
 const requiredFiles = [
@@ -231,5 +237,5 @@ if (errors.length > 0) {
 }
 
 console.log(
-  `OK: Verified ${distFiles.length} dist files, ${srcFiles.length} src files, 7 EN/ZH paired routes (14 pages), bidirectional hreflang, approved ${approvedVibooUrl} links, 2 resume PDFs, 0 redline hits, and 0 broken internal links.`
+  `OK: Verified ${distFiles.length} dist files, ${srcFiles.length} src files, ${pairedRoutes.length} EN/ZH paired routes (${pairedRoutes.length * 2} pages), bidirectional hreflang, approved ${approvedVibooUrl} links, 2 resume PDFs, 0 redline hits, and 0 broken internal links.`
 );

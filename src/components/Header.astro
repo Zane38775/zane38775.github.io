@@ -40,24 +40,43 @@ const menuOpenLabel = isZh ? '菜单' : 'Menu';
 const menuCloseLabel = isZh ? '关闭' : 'Close';
 const menuOpenAria = isZh ? '打开导航菜单' : 'Open navigation menu';
 const menuCloseAria = isZh ? '关闭导航菜单' : 'Close navigation menu';
+const pulseLabel = isZh ? '中国香港 · 正在打造 VIBOO' : 'Hong Kong · Building VIBOO';
+const cmdkAria = isZh ? '打开快捷命令面板（⌘K / Ctrl+K）' : 'Open quick command palette (⌘K / Ctrl+K)';
 ---
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="site-brand" href={homeHref} aria-current={currentPath === homeHref ? 'page' : undefined}>
-      <span>{isZh ? profile.zh.name : profile.name}</span>
-      <span class="site-brand__sub">VIBOO</span>
-    </a>
+    <div class="header-brand-group">
+      <a class="site-brand" href={homeHref} aria-current={currentPath === homeHref ? 'page' : undefined}>
+        <span>{isZh ? profile.zh.name : profile.name}</span>
+        <span class="site-brand__sub">VIBOO</span>
+      </a>
+      <span class="status-pulse status-pulse--header" title={pulseLabel}>
+        <span class="status-pulse__dot" aria-hidden="true"></span>
+        <span>{pulseLabel}</span>
+      </span>
+    </div>
 
     <nav class="nav-desktop" aria-label={isZh ? '主导航' : 'Primary navigation'}>
       {navItems.map((item) => (
         <a
+          class="nav-link"
           href={item.href}
           aria-current={isCurrent(item.match) ? 'page' : undefined}
         >
           {item.label}
         </a>
       ))}
+      <button
+        type="button"
+        class="cmdk-trigger"
+        data-cmdk-open
+        aria-haspopup="dialog"
+        aria-controls="cmdk-dialog"
+        aria-label={cmdkAria}
+      >
+        <span aria-hidden="true">⌘K</span>
+      </button>
       <a
         class="lang-switch"
         href={switchHref}
@@ -70,6 +89,16 @@ const menuCloseAria = isZh ? '关闭导航菜单' : 'Close navigation menu';
     </nav>
 
     <div class="header-mobile-actions">
+      <button
+        type="button"
+        class="cmdk-trigger cmdk-trigger--mobile"
+        data-cmdk-open
+        aria-haspopup="dialog"
+        aria-controls="cmdk-dialog"
+        aria-label={cmdkAria}
+      >
+        <span aria-hidden="true">⌘K</span>
+      </button>
       <a
         class="lang-switch lang-switch--mobile"
         href={switchHref}
@@ -125,40 +154,3 @@ const menuCloseAria = isZh ? '关闭导航菜单' : 'Close navigation menu';
     </div>
   </nav>
 </header>
-
-<script is:inline>
-  (() => {
-    const toggle = document.getElementById('mobile-menu-toggle');
-    const panel = document.getElementById('mobile-nav');
-    const label = document.getElementById('mobile-menu-label');
-    if (!toggle || !panel || !label) return;
-
-    const openLabel = toggle.getAttribute('data-open-label') || 'Menu';
-    const closeLabel = toggle.getAttribute('data-close-label') || 'Close';
-    const openAria = toggle.getAttribute('data-open-aria') || 'Open navigation menu';
-    const closeAria = toggle.getAttribute('data-close-aria') || 'Close navigation menu';
-
-    const setOpen = (open) => {
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? closeAria : openAria);
-      label.textContent = open ? closeLabel : openLabel;
-      panel.hidden = !open;
-      panel.inert = !open;
-    };
-
-    toggle.addEventListener('click', () => {
-      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
-    });
-
-    panel.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => setOpen(false));
-    });
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
-        setOpen(false);
-        toggle.focus();
-      }
-    });
-  })();
-</script>

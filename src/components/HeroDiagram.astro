@@ -13,32 +13,102 @@ const sansFont = isZh
 const monoFont = isZh
   ? "ui-monospace, SFMono-Regular, Menlo, Consolas, 'PingFang SC', 'Microsoft YaHei', monospace"
   : "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+
+const copy = isZh
+  ? {
+      figMeta: '图 01 · VIBOO 控制交接模型',
+      chipAuto: '自动队列',
+      chipOverride: '主人现场接管',
+      svgTitle: 'VIBOO 交互概念：软件建议下一首，主人现场接管',
+      svgDesc:
+        '可交互抽象状态流图示：曲目 A 正在播放，软件默认建议曲目 B，派对主人可点击切换为现场接管改播曲目 C，曲目 A 自然播完后再平滑衔接。',
+      laneAuto: '01 / 软件默认队列',
+      nowPlaying: '正在播放',
+      trackA: '曲目 A',
+      trackBAuto: '曲目 B（默认已确认）',
+      trackBOver: '曲目 B（已延后）',
+      nextAutoLabel: '建议下一首 · 自动',
+      nextDeferredLabel: 'AI 建议 · 已延后',
+      laneOver: '02 / 主人现场接管',
+      hostStepsIn: '主人介入',
+      subCStandby: '待命 · 实体接管入口',
+      subCOver: '已确认下一首 · 实体控制',
+      titleC: '主人现场接管 → 曲目 C',
+      handoffNote: '曲目 A 完整播完，绝不生硬打断现场',
+      statusAuto: '当前队列：曲目 A → 曲目 B（AI 默认）',
+      statusOver: '已锁定接管：曲目 A 播完 → 曲目 C',
+      btnAuto: '保持 AI 建议（曲目 B）',
+      btnOver: '主人现场接管 → 曲目 C',
+      footnote: '交互状态模型示意 · 占位曲目 · 非真机音频或外观',
+      captionLead: '图 01',
+      captionBody: '软件负责建议，主人保留决定权（点击按钮体验队列交接状态）。',
+    }
+  : {
+      figMeta: 'FIG. 01 · INTERACTIVE HANDOFF MODEL',
+      chipAuto: 'AUTO QUEUE',
+      chipOverride: 'HOST OVERRIDE',
+      svgTitle: 'VIBOO interaction concept: software suggests, host overrides',
+      svgDesc:
+        'Interactive abstract flow diagram showing Track A playing, software suggesting Track B next, and the host overriding the queue with Track C on the spot while Track A finishes cleanly.',
+      laneAuto: '01 / SOFTWARE QUEUE',
+      nowPlaying: 'NOW PLAYING',
+      trackA: 'Track A',
+      trackBAuto: 'Track B (Confirmed)',
+      trackBOver: 'Track B (Deferred)',
+      nextAutoLabel: 'NEXT · AUTO QUEUE',
+      nextDeferredLabel: 'AI PICK · DEFERRED',
+      laneOver: '02 / HOST OVERRIDE ON THE SPOT',
+      hostStepsIn: 'HOST STEPS IN',
+      subCStandby: 'STANDBY · TACTILE OVERRIDE',
+      subCOver: 'CONFIRMED NEXT · PHYSICAL CONTROL',
+      titleC: 'Host overrides with Track C',
+      handoffNote: 'Track A finishes cleanly — never hijacks floor',
+      statusAuto: 'Queue state: Track A → Track B (AI default)',
+      statusOver: 'Override locked: Track A finishes cleanly → Track C',
+      btnAuto: 'Keep AI Pick (Track B)',
+      btnOver: 'Host Override → Track C',
+      footnote: 'Interactive state-model demo — placeholder tracks, no audio hardware depicted',
+      captionLead: 'Fig. 01',
+      captionBody: 'The software suggests. The host decides. Click to toggle queue handoff state.',
+    };
 ---
 
 <figure class="hero-figure">
-  <div class="diagram-frame">
+  <div
+    class="diagram-frame"
+    data-viboo-sandbox
+    data-mode="auto"
+    data-chip-auto={copy.chipAuto}
+    data-chip-override={copy.chipOverride}
+    data-trackb-auto={copy.trackBAuto}
+    data-trackb-override={copy.trackBOver}
+    data-subb-auto={copy.nextAutoLabel}
+    data-subb-override={copy.nextDeferredLabel}
+    data-subc-auto={copy.subCStandby}
+    data-subc-override={copy.subCOver}
+    data-status-auto={copy.statusAuto}
+    data-status-override={copy.statusOver}
+  >
+    <div class="sandbox-head">
+      <span class="sandbox-meta">{copy.figMeta}</span>
+      <span class="state-chip" data-sandbox-chip>{copy.chipAuto}</span>
+    </div>
+
     <svg
-      viewBox="0 0 460 330"
+      data-blueprint
+      viewBox="0 0 460 286"
       width="460"
-      height="330"
+      height="286"
       role="img"
       aria-labelledby="fig01-title fig01-desc"
       xmlns="http://www.w3.org/2000/svg"
     >
-      <title id="fig01-title">
-        {isZh
-          ? 'VIBOO 交互概念：软件建议下一首，主人现场接管'
-          : 'VIBOO interaction concept: software suggests, host overrides'}
-      </title>
-      <desc id="fig01-desc">
-        {isZh
-          ? '抽象状态流图示：曲目 A 正在播放，软件默认建议曲目 B，派对主人可通过实体控制现场改播曲目 C，同时曲目 A 自然播完后再平滑衔接。'
-          : 'Abstract flow diagram showing Track A playing, software suggesting Track B next, and the host overriding the queue with Track C on the spot.'}
-      </desc>
+      <title id="fig01-title">{copy.svgTitle}</title>
+      <desc id="fig01-desc">{copy.svgDesc}</desc>
 
       <defs>
         <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M 1 1 L 9 5 L 1 9 z" fill="#58615E" />
+          <path d="M 1 1 L 9 5 L 1 9 z" fill="#8C9692" />
         </marker>
         <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
           <path d="M 1 1 L 9 5 L 1 9 z" fill="#214DCC" />
@@ -46,82 +116,140 @@ const monoFont = isZh
       </defs>
 
       <!-- Engineering sheet frame -->
-      <rect x="0.5" y="0.5" width="459" height="329" rx="4" fill="#F7F7F2" stroke="#CFD5D1" />
-      <line x1="20" y1="42" x2="440" y2="42" stroke="#CFD5D1" stroke-width="1" />
-      <text x="20" y="27" font-family={monoFont} font-size="11" fill="#58615E" letter-spacing="0.04em">
-        {isZh ? '图 01 · 交互概念（占位曲目示意）' : 'FIG. 01 · INTERACTION CONCEPT (PLACEHOLDER TRACKS)'}
-      </text>
+      <rect x="0.5" y="0.5" width="459" height="285" rx="4" fill="#F7F7F2" stroke="#CFD5D1" />
 
       <!-- Top lane: Software default path -->
-      <text x="20" y="68" font-family={monoFont} font-size="10.5" fill="#58615E" letter-spacing="0.04em">
-        {isZh ? '01 / 软件默认队列' : '01 / SOFTWARE QUEUE'}
+      <text x="18" y="28" font-family={monoFont} font-size="10" fill="#525D59" letter-spacing="0.04em">
+        {copy.laneAuto}
       </text>
 
       <!-- Node A: Track A Playing -->
-      <rect x="20" y="82" width="136" height="66" rx="4" fill="#FAFAF6" stroke="#17221F" stroke-width="1.5" />
-      <circle cx="35" cy="100" r="3.5" fill="#17221F" />
-      <text x="45" y="104" font-family={monoFont} font-size="10" fill="#58615E">
-        {isZh ? '正在播放' : 'NOW PLAYING'}
+      <rect x="18" y="40" width="136" height="68" rx="4" fill="#FFFFFF" stroke="#17221F" stroke-width="1.6" />
+      <circle cx="33" cy="58" r="3.6" fill="#16A34A" />
+      <text x="43" y="61.5" font-family={monoFont} font-size="9.5" fill="#525D59">
+        {copy.nowPlaying}
       </text>
-      <text x="32" y="131" font-family={sansFont} font-size="15" font-weight="600" fill="#17221F">
-        {isZh ? '曲目 A' : 'Track A'}
+      <text x="30" y="88" font-family={sansFont} font-size="15" font-weight="600" fill="#17221F">
+        {copy.trackA}
       </text>
 
       <!-- Connector A -> B -->
-      <line x1="156" y1="115" x2="210" y2="115" stroke="#58615E" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-muted)" />
-      <text x="183" y="105" text-anchor="middle" font-family={monoFont} font-size="9.5" fill="#58615E">AI</text>
+      <line
+        data-sb-line-b
+        x1="154"
+        y1="74"
+        x2="208"
+        y2="74"
+        stroke="#214DCC"
+        stroke-width="2"
+        stroke-dasharray="5 3"
+        marker-end="url(#arrow-accent)"
+      />
+      <text x="181" y="64" text-anchor="middle" font-family={monoFont} font-size="9.5" fill="#525D59">AI</text>
 
       <!-- Node B: AI Suggests Track B -->
-      <rect x="218" y="82" width="222" height="66" rx="4" fill="#EFEFE8" stroke="#58615E" stroke-width="1.25" stroke-dasharray="5 3" />
-      <text x="232" y="104" font-family={monoFont} font-size="10" fill="#58615E">
-        {isZh ? '建议下一首 · 自动' : 'SUGGESTED NEXT · AUTO'}
+      <rect
+        data-sb-box-b
+        x="216"
+        y="40"
+        width="226"
+        height="68"
+        rx="4"
+        fill="#E8EEFA"
+        stroke="#214DCC"
+        stroke-width="1.75"
+      />
+      <text data-sb-sub-b x="230" y="61.5" font-family={monoFont} font-size="9.5" font-weight="600" fill="#214DCC">
+        {copy.nextAutoLabel}
       </text>
-      <text x="232" y="131" font-family={sansFont} font-size="15" font-weight="500" fill="#17221F">
-        {isZh ? '曲目 B' : 'Track B'}
-      </text>
-      <text x={isZh ? 298 : 314} y="130" font-family={monoFont} font-size="10" fill="#58615E">
-        {isZh ? '（延后）' : '(deferred)'}
+      <text data-sb-text-b x="230" y="88" font-family={sansFont} font-size="14.5" font-weight="600" fill="#17221F">
+        {copy.trackBAuto}
       </text>
 
-      <!-- Divider (stops right of branch line) -->
-      <line x1="118" y1="174" x2="440" y2="174" stroke="#CFD5D1" stroke-width="1" stroke-dasharray="2 3" />
+      <!-- Divider -->
+      <line x1="118" y1="134" x2="442" y2="134" stroke="#CFD5D1" stroke-width="1" stroke-dasharray="2 3" />
 
-      <!-- Bottom lane label (aligned cleanly with Node C, zero line collision) -->
-      <text x="160" y="198" font-family={monoFont} font-size="10.5" fill="#214DCC" font-weight="600" letter-spacing="0.04em">
-        {isZh ? '02 / 主人现场接管' : '02 / HOST OVERRIDE ON THE SPOT'}
+      <!-- Bottom lane label -->
+      <text data-sb-lane-c x="158" y="158" font-family={monoFont} font-size="10" fill="#525D59" font-weight="600" letter-spacing="0.04em">
+        {copy.laneOver}
       </text>
 
       <!-- Clean branch connector: Track A -> pill -> Node C -->
-      <line x1="74" y1="148" x2="74" y2="210" stroke="#214DCC" stroke-width="2" />
-      <rect x="20" y="210" width="108" height="24" rx="3" fill="#E8EEFA" stroke="#214DCC" stroke-width="1.25" />
-      <text x="74" y="226" text-anchor="middle" font-family={monoFont} font-size="10" fill="#214DCC" font-weight="600">
-        {isZh ? '主人介入' : 'HOST STEPS IN'}
+      <line data-sb-branch-top x1="74" y1="108" x2="74" y2="170" stroke="#8C9692" stroke-width="1.8" />
+      <rect data-sb-pill-c x="18" y="170" width="112" height="24" rx="3" fill="#EFEFE8" stroke="#8C9692" stroke-width="1.25" />
+      <text data-sb-pill-text x="74" y="186" text-anchor="middle" font-family={monoFont} font-size="9.8" fill="#525D59" font-weight="600">
+        {copy.hostStepsIn}
       </text>
-      <path d="M 74 234 L 74 252 L 152 252" fill="none" stroke="#214DCC" stroke-width="2" marker-end="url(#arrow-accent)" />
+      <path
+        data-sb-path-c
+        d="M 74 194 L 74 214 L 150 214"
+        fill="none"
+        stroke="#8C9692"
+        stroke-width="1.8"
+        marker-end="url(#arrow-muted)"
+      />
 
       <!-- Node C: Host Overrides with Track C -->
-      <rect x="160" y="212" width="280" height="74" rx="4" fill="#E8EEFA" stroke="#214DCC" stroke-width="1.75" />
-      <text x="176" y="234" font-family={monoFont} font-size="10" fill="#214DCC" font-weight="600">
-        {isZh ? '已确认下一首 · 实体控制' : 'CONFIRMED NEXT · PHYSICAL CONTROL'}
+      <rect
+        data-sb-box-c
+        x="158"
+        y="170"
+        width="284"
+        height="78"
+        rx="4"
+        fill="#FFFFFF"
+        stroke="#AEB7B2"
+        stroke-width="1.4"
+        stroke-dasharray="4 3"
+      />
+      <text data-sb-sub-c x="174" y="192" font-family={monoFont} font-size="9.5" fill="#525D59" font-weight="600">
+        {copy.subCStandby}
       </text>
-      <text x="176" y="260" font-family={sansFont} font-size={isZh ? '15' : '15.5'} font-weight="600" fill="#17221F">
-        {isZh ? '主人改播曲目 C' : 'Host overrides with Track C'}
+      <text data-sb-title-c x="174" y="218" font-family={sansFont} font-size={isZh ? '14.5' : '15'} font-weight="600" fill="#525D59">
+        {copy.titleC}
       </text>
-      <text x="176" y="277" font-family={monoFont} font-size="9.5" fill="#58615E">
-        {isZh ? '曲目 A 播完后再平滑衔接' : 'Track A finishes cleanly before handoff'}
+      <text x="174" y="236" font-family={monoFont} font-size="9.2" fill="#525D59">
+        {copy.handoffNote}
       </text>
 
-      <!-- Footer note inside frame -->
-      <text x="20" y="312" font-family={monoFont} font-size="10" fill="#58615E">
-        {isZh ? '仅示意抽象状态流 · 不展示任何硬件外观' : 'Abstract state flow only · no hardware exterior depicted'}
+      <!-- Footer note inside SVG -->
+      <text x="18" y="272" font-family={monoFont} font-size="9.4" fill="#525D59">
+        {copy.footnote}
       </text>
     </svg>
+
+    <div class="sandbox-progress">
+      <div class="sandbox-progress__row">
+        <span data-sandbox-status>{copy.statusAuto}</span>
+        <span data-sandbox-pct>42%</span>
+      </div>
+      <div class="sandbox-progress__track" aria-hidden="true">
+        <div class="sandbox-progress__fill" data-sandbox-bar style="width: 42%;"></div>
+      </div>
+    </div>
+
+    <div class="sandbox-controls" role="group" aria-label={isZh ? '切换 VIBOO 队列交接模式' : 'Toggle VIBOO queue handoff mode'}>
+      <button
+        type="button"
+        class="seg-btn is-active"
+        data-sandbox-btn="auto"
+        aria-pressed="true"
+      >
+        {copy.btnAuto}
+      </button>
+      <button
+        type="button"
+        class="seg-btn"
+        data-sandbox-btn="override"
+        aria-pressed="false"
+      >
+        {copy.btnOver}
+      </button>
+    </div>
+
+    <p class="sandbox-footnote">{copy.footnote}</p>
   </div>
   <figcaption class="diagram-caption">
-    {isZh ? (
-      <><strong>图 01</strong> — 软件负责建议，主人保留决定权（交互概念）。</>
-    ) : (
-      <><strong>Fig. 01</strong> — The software suggests. The host decides. Interaction concept.</>
-    )}
+    <strong>{copy.captionLead}</strong> — {copy.captionBody}
   </figcaption>
 </figure>

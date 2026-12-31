@@ -13,7 +13,7 @@ const workSchema = z.object({
   date: z.string(),
   lastVerified: z.string(),
   evidenceType: z.string(),
-  diagramType: z.enum(['collar', 'lamp', 'pointcloud']),
+  diagramType: z.enum(['collar', 'lamp', 'pointcloud', 'bike']),
   diagramCaption: z.string(),
   openQuestion: z.string(),
   emailSubject: z.string(),

@@ -8,11 +8,22 @@ import profile from '../data/profile.json';
 import projects from '../data/projects.json';
 
 const publishedProjects = projects.filter((p) => p.published);
+const countBy = (key: string) =>
+  key === 'all'
+    ? publishedProjects.length
+    : publishedProjects.filter((p) => p.filterKey === key).length;
+
+const filters = [
+  { key: 'all', label: `All (${countBy('all')})` },
+  { key: 'hardware', label: `Hardware (${countBy('hardware')})` },
+  { key: 'vision', label: `Vision & 3D (${countBy('vision')})` },
+  { key: 'systems', label: `Systems (${countBy('systems')})` },
+];
 ---
 
 <Base
   title="Zane Cheng — Co-founder & CEO of VIBOO"
-  description="Zane Cheng (HKUST) — Co-founder & CEO of VIBOO, building a physical instrument for AI-assisted DJing at house parties, alongside engineering notes across embedded sensing, direct-drive mechanics, and 3D geometry."
+  description="Zane Cheng (HKUST) — Co-founder & CEO of VIBOO, building a physical instrument for AI-assisted DJing at house parties, alongside engineering notes across embedded sensing, direct-drive mechanics, 3D geometry, and BLE cycling systems."
   canonicalPath="/"
   lang="en"
 >
@@ -20,6 +31,10 @@ const publishedProjects = projects.filter((p) => p.published);
   <section class="section section--first">
     <div class="container hero-grid">
       <div class="hero-copy">
+        <span class="status-pulse status-pulse--hero">
+          <span class="status-pulse__dot" aria-hidden="true"></span>
+          <span>Hong Kong · Building VIBOO</span>
+        </span>
         <p class="identity-line">{profile.identityLine}</p>
         <p class="background-line">{profile.backgroundLine}</p>
         <h1 class="hero-h1">{profile.heroHeadline}</h1>
@@ -86,7 +101,7 @@ const publishedProjects = projects.filter((p) => p.published);
 
   <!-- 3. SELECTED ENGINEERING WORK -->
   <section id="work" class="section" aria-labelledby="work-heading">
-    <div class="container">
+    <div class="container" data-work-filter-root>
       <span id="projects" class="sr-only" aria-hidden="true"></span>
       <div class="section-head">
         <div>
@@ -99,12 +114,43 @@ const publishedProjects = projects.filter((p) => p.published);
         </p>
       </div>
 
+      <div class="work-filter-bar">
+        <div class="work-filter-pills" role="group" aria-label="Filter engineering notes by category">
+          {filters.map((f, idx) => (
+            <button
+              type="button"
+              class={`filter-pill${idx === 0 ? ' is-active' : ''}`}
+              data-filter-btn={f.key}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+        <span
+          class="work-filter-count"
+          data-filter-count
+          data-template="Showing {n} of {total} notes"
+          aria-live="polite"
+        >
+          Showing {publishedProjects.length} of {publishedProjects.length} notes
+        </span>
+      </div>
+
       <div class="work-list">
         {publishedProjects.map((project) => (
-          <a class="work-row" href={`/work/${project.slug}/`}>
+          <a
+            class="work-row"
+            href={`/work/${project.slug}/`}
+            data-work-item
+            data-filter-key={project.filterKey}
+          >
             <div class="work-row__thumb">
               <div class="work-thumb-box">
-                <WorkThumb type={project.diagramType as 'collar' | 'lamp' | 'pointcloud'} lang="en" />
+                <WorkThumb
+                  type={project.diagramType as 'collar' | 'lamp' | 'pointcloud' | 'bike'}
+                  lang="en"
+                />
               </div>
               <span class="work-row__index">/{project.index} &middot; {project.date}</span>
             </div>
@@ -193,12 +239,23 @@ const publishedProjects = projects.filter((p) => p.published);
           Want to discuss VIBOO, hardware or industrial-design collaboration, or an engineering note
           here? Email me the situation you’re working on and one question we could test together.
         </p>
-        <a
-          class="contact-email"
-          href={`mailto:${profile.email}?subject=Hello%20Zane%20%E2%80%94%20VIBOO%20%2F%20Engineering`}
-        >
-          {profile.email}
-        </a>
+        <div class="contact-email-row">
+          <a
+            class="contact-email"
+            href={`mailto:${profile.email}?subject=Hello%20Zane%20%E2%80%94%20VIBOO%20%2F%20Engineering`}
+          >
+            {profile.email}
+          </a>
+          <button
+            type="button"
+            class="copy-email-btn"
+            data-copy-email={profile.email}
+            data-label-default="Copy Email"
+            data-label-copied="Copied ✓"
+          >
+            Copy Email
+          </button>
+        </div>
         <div class="actions">
           <a
             class="btn btn--primary"

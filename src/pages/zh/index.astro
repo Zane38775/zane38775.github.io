@@ -9,11 +9,22 @@ import projects from '../../data/projects.json';
 
 const zh = profile.zh;
 const publishedProjects = projects.filter((p) => p.published);
+const countBy = (key: string) =>
+  key === 'all'
+    ? publishedProjects.length
+    : publishedProjects.filter((p) => p.filterKey === key).length;
+
+const filters = [
+  { key: 'all', label: `全部 (${countBy('all')})` },
+  { key: 'hardware', label: `硬件与机电 (${countBy('hardware')})` },
+  { key: 'vision', label: `视觉与三维 (${countBy('vision')})` },
+  { key: 'systems', label: `系统 (${countBy('systems')})` },
+];
 ---
 
 <Base
   title="程子恒（Zane Cheng）— VIBOO 联合创始人兼 CEO"
-  description="程子恒（香港科技大学）— VIBOO 联合创始人兼 CEO，正在打造面向家庭派对的实体 AI 辅助 DJ 乐器；同步记录嵌入式传感、无刷直驱机械与三维点云几何工程手记。"
+  description="程子恒（香港科技大学）— VIBOO 联合创始人兼 CEO，正在打造面向家庭派对的实体 AI 辅助 DJ 乐器；同步记录嵌入式传感、无刷直驱机械、三维点云几何与 BLE 骑行系统工程手记。"
   canonicalPath="/zh/"
   lang="zh"
 >
@@ -21,6 +32,10 @@ const publishedProjects = projects.filter((p) => p.published);
   <section class="section section--first">
     <div class="container hero-grid">
       <div class="hero-copy">
+        <span class="status-pulse status-pulse--hero">
+          <span class="status-pulse__dot" aria-hidden="true"></span>
+          <span>中国香港 · 正在打造 VIBOO</span>
+        </span>
         <p class="identity-line">{zh.identityLine}</p>
         <p class="background-line">{zh.backgroundLine}</p>
         <h1 class="hero-h1">{zh.heroHeadline}</h1>
@@ -83,7 +98,7 @@ const publishedProjects = projects.filter((p) => p.published);
 
   <!-- 3. SELECTED ENGINEERING WORK -->
   <section id="work" class="section" aria-labelledby="work-heading">
-    <div class="container">
+    <div class="container" data-work-filter-root>
       <span id="projects" class="sr-only" aria-hidden="true"></span>
       <div class="section-head">
         <div>
@@ -95,12 +110,43 @@ const publishedProjects = projects.filter((p) => p.published);
         </p>
       </div>
 
+      <div class="work-filter-bar">
+        <div class="work-filter-pills" role="group" aria-label="按分类筛选工程手记">
+          {filters.map((f, idx) => (
+            <button
+              type="button"
+              class={`filter-pill${idx === 0 ? ' is-active' : ''}`}
+              data-filter-btn={f.key}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+        <span
+          class="work-filter-count"
+          data-filter-count
+          data-template="当前显示 {n} / {total} 篇手记"
+          aria-live="polite"
+        >
+          当前显示 {publishedProjects.length} / {publishedProjects.length} 篇手记
+        </span>
+      </div>
+
       <div class="work-list">
         {publishedProjects.map((project) => (
-          <a class="work-row" href={`/zh/work/${project.slug}/`}>
+          <a
+            class="work-row"
+            href={`/zh/work/${project.slug}/`}
+            data-work-item
+            data-filter-key={project.filterKey}
+          >
             <div class="work-row__thumb">
               <div class="work-thumb-box">
-                <WorkThumb type={project.diagramType as 'collar' | 'lamp' | 'pointcloud'} lang="zh" />
+                <WorkThumb
+                  type={project.diagramType as 'collar' | 'lamp' | 'pointcloud' | 'bike'}
+                  lang="zh"
+                />
               </div>
               <span class="work-row__index">/{project.index} &middot; {project.zh.date}</span>
             </div>
@@ -188,12 +234,23 @@ const publishedProjects = projects.filter((p) => p.published);
         <p class="section-note" style="margin-bottom: 20px;">
           如果你想交流 VIBOO、硬件或工业设计协作，或站内的某篇工程手记，欢迎直接发邮件告诉我你正在面对的具体场景，以及一个我们可以一起验证的问题。
         </p>
-        <a
-          class="contact-email"
-          href={`mailto:${profile.email}?subject=${encodeURIComponent('你好 Zane — VIBOO / 工程交流')}`}
-        >
-          {profile.email}
-        </a>
+        <div class="contact-email-row">
+          <a
+            class="contact-email"
+            href={`mailto:${profile.email}?subject=${encodeURIComponent('你好 Zane — VIBOO / 工程交流')}`}
+          >
+            {profile.email}
+          </a>
+          <button
+            type="button"
+            class="copy-email-btn"
+            data-copy-email={profile.email}
+            data-label-default="复制邮箱"
+            data-label-copied="已复制 ✓"
+          >
+            复制邮箱
+          </button>
+        </div>
         <div class="actions">
           <a
             class="btn btn--primary"
