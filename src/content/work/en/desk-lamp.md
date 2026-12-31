@@ -11,7 +11,7 @@ date: "2026"
 lastVerified: "Dec 2026"
 evidenceType: "Single-joint trade-off notes · load & thermal pending"
 diagramType: "lamp"
-diagramCaption: "Fig. 03 — Single-joint direct-drive control loop balancing gravity compensation and back-drivable manual override."
+diagramCaption: "Fig. 02 — Single-joint direct-drive control loop balancing gravity compensation and back-drivable manual override."
 openQuestion: "How much continuous holding torque can a compact direct-drive joint sustain within a safe enclosure temperature rise without adding gear backlash?"
 emailSubject: "Question about Direct-Drive Articulated Desk Lamp"
 ---
@@ -26,6 +26,8 @@ emailSubject: "Question about Direct-Drive Articulated Desk Lamp"
 ## 2. System Architecture & Key Trade-offs
 
 Instead of designing a full five-axis lamp assembly up front, the work deliberately isolates one motorized joint with closed-loop angle sensing and torque-based control.
+
+<!-- work-tradeoff-diagram:lamp -->
 
 ### Key engineering trade-off
 

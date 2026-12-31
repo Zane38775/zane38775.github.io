@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import CareerTimelineDiagram from '../../components/CareerTimelineDiagram.astro';
 import profile from '../../data/profile.json';
 ---
 
@@ -66,7 +67,10 @@ import profile from '../../data/profile.json';
           <p>
             My engineering work spans real-time computer vision, 3D point-cloud reconstruction,
             wearable IMU prototyping, and direct-drive mechatronics—alongside academic exchanges at
-            the National University of Singapore and Charles University in Prague.
+            the National University of Singapore and Charles University in Prague. That hardware-plus-AI
+            thread led through an earlier camp prototype, <strong>Vibe Box</strong> (Best Project
+            Award, Innox Summer Camp 2026), into building <strong>VIBOO</strong> as an independent
+            physical AI DJ instrument.
           </p>
           <p>
             Outside work, I spend time on photography, music production, and table tennis.
@@ -100,10 +104,19 @@ import profile from '../../data/profile.json';
     <div class="container">
       <div class="section-head">
         <div>
+          <p class="kicker">2022 – 2026 Overview</p>
+          <h2 class="section-title">Academic, engineering &amp; product timeline</h2>
+        </div>
+        <a class="text-action" href="/resume/">Open printable résumé &rarr;</a>
+      </div>
+
+      <CareerTimelineDiagram />
+
+      <div class="section-head" style="margin-top: 56px;">
+        <div>
           <p class="kicker">Experience &amp; Research</p>
           <h2 class="section-title">Selected roles</h2>
         </div>
-        <a class="text-action" href="/resume/">Open printable résumé &rarr;</a>
       </div>
 
       <div class="timeline">

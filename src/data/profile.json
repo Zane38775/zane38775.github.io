@@ -27,6 +27,14 @@
     "engineering": "Prototyping single-joint direct-drive mechanics and embedded control loops where tactile overrides stay predictable under real physical constraints.",
     "collaboration": "Open to conversations with hardware/industrial-design collaborators, early testers, and investors interested in physical AI instruments."
   },
+  "vibooLineage": {
+    "precursorName": "Vibe Box",
+    "precursorYear": "2026",
+    "precursorHonor": "Best Project Award — Innox Summer Camp 2026",
+    "precursorRelation": "Earlier prototype / precursor to VIBOO",
+    "precursorSummary": "VIBOO grew out of an earlier prototype called Vibe Box (Best Project Award, Innox Summer Camp 2026), an exploratory AI-assisted DJ station combining AI audio, Arduino-driven reactive lighting, and a built-in speaker to test how a single physical device could shape room atmosphere.",
+    "currentSeparation": "Vibe Box was an exploratory camp prototype; VIBOO is the current independent product track focused specifically on host-first queue handoff, low-attention tactile override, and continuous audio continuity. Earlier prototype specifications and honors are documented as precursor context rather than claims about a finalized VIBOO unit."
+  },
   "education": [
     {
       "period": "Sep 2022 – Jun 2026",
@@ -81,6 +89,11 @@
     }
   ],
   "honors": [
+    {
+      "year": "2026",
+      "title": "Best Project Award — Innox Summer Camp (Vibe Box)",
+      "org": "Earlier prototype / precursor to VIBOO"
+    },
     {
       "year": "2024 – 2026",
       "title": "Student Ambassador — Academy of Interdisciplinary Studies",

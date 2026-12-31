@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import HeroDiagram from '../components/HeroDiagram.astro';
+import ScreenVsInstrumentDiagram from '../components/ScreenVsInstrumentDiagram.astro';
+import MethodLoopDiagram from '../components/MethodLoopDiagram.astro';
 import WorkThumb from '../components/WorkThumb.astro';
 import profile from '../data/profile.json';
 import projects from '../data/projects.json';
@@ -33,29 +35,33 @@ const publishedProjects = projects.filter((p) => p.published);
 
   <!-- 2. VIBOO FLAGSHIP -->
   <section class="section section--tinted" aria-labelledby="viboo-heading">
-    <div class="container flagship-grid">
-      <div class="flagship-lead">
-        <p class="kicker">01 · Flagship Focus</p>
-        <h2 id="viboo-heading" class="section-title">
-          A friend requests a song. What happens to the queue?
-        </h2>
-      </div>
-      <div class="flagship-body">
-        <p>
-          We’re designing software to help hosts pick tracks, order the set, and manage playback.
-          Physical controls would let the host change what comes next on the spot and return to the
-          conversation—without stepping away to manage a laptop or phone screen.
-        </p>
-        <p>
-          Why combine software with a physical instrument? Because party hosting is a social loop,
-          not a desk workflow. Automation should carry the routine sequencing while tactile control
-          keeps final editorial judgment firmly with the host.
-        </p>
-        <div class="flagship-meta">
-          <span class="boundary-tag">Interaction concept · public design notes only</span>
-          <a class="text-action" href="/viboo/">Read the design notes &rarr;</a>
+    <div class="container">
+      <div class="flagship-grid">
+        <div class="flagship-lead">
+          <p class="kicker">01 · Flagship Focus</p>
+          <h2 id="viboo-heading" class="section-title">
+            A friend requests a song. What happens to the queue?
+          </h2>
+        </div>
+        <div class="flagship-body">
+          <p>
+            We’re designing software to help hosts pick tracks, order the set, and manage playback.
+            Physical controls would let the host change what comes next on the spot and return to the
+            conversation—without stepping away to manage a laptop or phone screen.
+          </p>
+          <p>
+            Why combine software with a physical instrument? Because party hosting is a social loop,
+            not a desk workflow. Automation should carry the routine sequencing while tactile control
+            keeps final editorial judgment firmly with the host.
+          </p>
+          <div class="flagship-meta">
+            <span class="boundary-tag">Interaction concept · public design notes only</span>
+            <a class="text-action" href="/viboo/">Read the design notes &rarr;</a>
+          </div>
         </div>
       </div>
+
+      <ScreenVsInstrumentDiagram />
     </div>
   </section>
 
@@ -109,46 +115,50 @@ const publishedProjects = projects.filter((p) => p.published);
 
   <!-- 4. BACKGROUND & APPROACH (preserves #about, #skills, #experience anchors) -->
   <section id="about" class="section section--tinted" aria-labelledby="approach-heading">
-    <div class="container two-col">
+    <div class="container">
       <span id="skills" class="sr-only" aria-hidden="true"></span>
       <span id="experience" class="sr-only" aria-hidden="true"></span>
-      <div class="col-5">
-        <p class="kicker">03 · Background &amp; Approach</p>
-        <h2 id="approach-heading" class="section-title">
-          Start with the constraint. Separate tested facts from open bets.
-        </h2>
-      </div>
-      <div class="col-7">
-        <div class="prose-stack">
-          {profile.approach.map((paragraph) => (
-            <p>{paragraph}</p>
-          ))}
+      <div class="two-col">
+        <div class="col-5">
+          <p class="kicker">03 · Background &amp; Approach</p>
+          <h2 id="approach-heading" class="section-title">
+            Start with the constraint. Separate tested facts from open bets.
+          </h2>
         </div>
+        <div class="col-7">
+          <div class="prose-stack">
+            {profile.approach.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </div>
 
-        <dl class="fact-strip">
-          <div class="fact-item">
-            <dt>Current focus</dt>
-            <dd>{profile.role}</dd>
-          </div>
-          <div class="fact-item">
-            <dt>Education</dt>
-            <dd>HKUST · ISD (CS) + Big Data, 2022–2026</dd>
-          </div>
-          <div class="fact-item">
-            <dt>Core domains</dt>
-            <dd>Embedded systems · Sensing · Vision &amp; 3D geometry</dd>
-          </div>
-          <div class="fact-item">
-            <dt>Last verified</dt>
-            <dd class="mono">{profile.now.updatedLabel}</dd>
-          </div>
-        </dl>
+          <dl class="fact-strip">
+            <div class="fact-item">
+              <dt>Current focus</dt>
+              <dd>{profile.role}</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Education</dt>
+              <dd>HKUST · ISD (CS) + Big Data, 2022–2026</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Core domains</dt>
+              <dd>Embedded systems · Sensing · Vision &amp; 3D geometry</dd>
+            </div>
+            <div class="fact-item">
+              <dt>Last verified</dt>
+              <dd class="mono">{profile.now.updatedLabel}</dd>
+            </div>
+          </dl>
 
-        <div class="actions" style="margin-top: 24px;">
-          <a class="text-action" href="/about/">About &amp; now &rarr;</a>
-          <a class="text-action" href="/resume/">View résumé &rarr;</a>
+          <div class="actions" style="margin-top: 24px;">
+            <a class="text-action" href="/about/">About &amp; now &rarr;</a>
+            <a class="text-action" href="/resume/">View résumé &rarr;</a>
+          </div>
         </div>
       </div>
+
+      <MethodLoopDiagram />
     </div>
   </section>
 

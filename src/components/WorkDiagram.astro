@@ -8,7 +8,7 @@ const { type, caption } = Astro.props;
 
 const specs = {
   collar: {
-    header: 'SYSTEM PIPELINE · INPUT → FILTERING → HUMAN-IN-THE-LOOP FEEDBACK',
+    header: 'FIG. 02 · SYSTEM PIPELINE · INPUT → FILTERING → HUMAN-IN-THE-LOOP FEEDBACK',
     boxes: [
       { step: '01 · SENSING', title: 'Collar Node', sub: 'ESP32-S3 + MPU6050 6-axis IMU', accent: false },
       { step: '02 · TRANSPORT & EDGE', title: 'Windowed Telemetry', sub: 'Structured JSON to edge analyzer', accent: false },
@@ -17,7 +17,7 @@ const specs = {
     footer: 'Scope: prototype PCB + firmware-to-edge pipeline · Continuous BLE runtime & cross-breed error rates remain unverified field limits',
   },
   lamp: {
-    header: 'SINGLE-JOINT CONTROL LOOP · ANGLE SENSING → GRAVITY COMPENSATION → COMPLIANCE',
+    header: 'FIG. 02 · SINGLE-JOINT CONTROL LOOP · ANGLE SENSING → GRAVITY COMPENSATION',
     boxes: [
       { step: '01 · INPUT', title: 'Angle + Hand Force', sub: 'Joint encoder + direct manual push', accent: false },
       { step: '02 · CONTROL', title: 'Torque Balance', sub: 'Gravity feedforward + compliant hold', accent: true },
@@ -26,7 +26,7 @@ const specs = {
     footer: 'Scope: single-joint architecture & trade-off study · Load ceiling, thermal rise & five-axis coordination are pending bench validation',
   },
   pointcloud: {
-    header: 'GEOMETRY PIPELINE · RAW SCAN → SLICE REFINEMENT → VOLUME INTEGRATION',
+    header: 'FIG. 02 · GEOMETRY PIPELINE · RAW SCAN → SLICE REFINEMENT → VOLUME INTEGRAL',
     boxes: [
       { step: '01 · INPUT', title: 'Raw Point Cloud', sub: 'Industrial tank scan with edge noise', accent: false },
       { step: '02 · REFINEMENT', title: 'Slice Contour Filter', sub: '2D cross-section outlier rejection', accent: true },

@@ -7,40 +7,171 @@ const { type } = Astro.props;
 ---
 
 {type === 'collar' && (
-  <svg viewBox="0 0 100 64" width="100" height="64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <rect x="0.5" y="0.5" width="99" height="63" rx="3" fill="#F7F7F2" stroke="#CFD5D1" />
-    <path d="M10 38 L22 38 L27 24 L33 44 L39 30 L45 38 L56 38" fill="none" stroke="#17221F" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
-    <line x1="56" y1="38" x2="68" y2="38" stroke="#58615E" stroke-width="1.25" stroke-dasharray="2 2" />
-    <rect x="68" y="25" width="22" height="26" rx="3" fill="#E8EEFA" stroke="#214DCC" stroke-width="1.4" />
-    <circle cx="79" cy="38" r="4" fill="#214DCC" />
+  <svg viewBox="0 0 220 138" width="220" height="138" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="wt-collar-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M 1 1 L 9 5 L 1 9 z" fill="#214DCC" />
+      </marker>
+    </defs>
+    <!-- Blueprint frame + top ruler ticks -->
+    <rect x="0.5" y="0.5" width="219" height="137" rx="3" fill="#F7F7F2" stroke="#CFD5D1" />
+    <line x1="8" y1="20" x2="212" y2="20" stroke="#CFD5D1" stroke-width="0.9" />
+    <g stroke="#AEB7B2" stroke-width="0.8">
+      <line x1="56" y1="20" x2="56" y2="24" />
+      <line x1="110" y1="20" x2="110" y2="25" />
+      <line x1="164" y1="20" x2="164" y2="24" />
+    </g>
+    <text x="10" y="13.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" fill="#58615E" letter-spacing="0.04em">01 · WINDOWED IMU</text>
+    <text x="210" y="13.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" fill="#58615E">CONCEPT</text>
+
+    <!-- Block 1: IMU WINDOW -->
+    <rect x="10" y="30" width="94" height="50" rx="3" fill="#FFFFFF" stroke="#17221F" stroke-width="1.2" />
+    <text x="16" y="42" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.2" font-weight="600" fill="#17221F">IMU WINDOW</text>
+    <!-- Dashed window box around conceptual waveform -->
+    <rect x="28" y="48" width="44" height="24" rx="1.5" fill="#EFEFE8" stroke="#58615E" stroke-width="0.9" stroke-dasharray="2.5 2" />
+    <path d="M 15 62 L 24 62 L 29 55 L 35 66 L 42 52 L 49 65 L 57 54 L 64 62 L 72 60 L 79 58 L 86 62 L 98 62" fill="none" stroke="#17221F" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Arrow 1 -> 2 -->
+    <line x1="104" y1="55" x2="117" y2="55" stroke="#214DCC" stroke-width="1.4" marker-end="url(#wt-collar-arr)" />
+
+    <!-- Block 2: EDGE FILTER -->
+    <rect x="122" y="30" width="88" height="50" rx="3" fill="#E8EEFA" stroke="#214DCC" stroke-width="1.35" />
+    <text x="128" y="42" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.2" font-weight="600" fill="#214DCC">EDGE FILTER</text>
+    <!-- Filter threshold schematic -->
+    <line x1="129" y1="57" x2="202" y2="57" stroke="#214DCC" stroke-width="1" stroke-dasharray="3 2" />
+    <path d="M 131 70 L 143 70 L 148 53 L 154 70 L 170 70 L 176 50 L 185 50 L 190 70 L 200 70" fill="none" stroke="#17221F" stroke-width="1.3" stroke-linejoin="round" />
+    <circle cx="180" cy="50" r="2.4" fill="#214DCC" />
+
+    <!-- Arrow 2 -> 3 -->
+    <path d="M 166 80 L 166 90" fill="none" stroke="#214DCC" stroke-width="1.4" marker-end="url(#wt-collar-arr)" />
+
+    <!-- Block 3: OWNER CHECK -->
+    <rect x="10" y="95" width="200" height="32" rx="3" fill="#FFFFFF" stroke="#17221F" stroke-width="1.25" />
+    <circle cx="25" cy="111" r="6.5" fill="#E8EEFA" stroke="#214DCC" stroke-width="1.2" />
+    <path d="M 22 111 L 24.4 113.4 L 28.5 108.5" fill="none" stroke="#214DCC" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="38" y="109" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.6" font-weight="600" fill="#17221F">OWNER CHECK</text>
+    <text x="38" y="120.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="7.8" fill="#58615E">confirm sustained anomaly · cut noise</text>
   </svg>
 )}
 
 {type === 'lamp' && (
-  <svg viewBox="0 0 100 64" width="100" height="64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <rect x="0.5" y="0.5" width="99" height="63" rx="3" fill="#F7F7F2" stroke="#CFD5D1" />
-    <circle cx="34" cy="40" r="11" fill="#FAFAF6" stroke="#17221F" stroke-width="1.75" />
-    <circle cx="34" cy="40" r="3.5" fill="#214DCC" />
-    <line x1="42" y1="33" x2="78" y2="17" stroke="#17221F" stroke-width="2" stroke-linecap="round" />
-    <path d="M22 28 A16 16 0 0 1 44 25" fill="none" stroke="#214DCC" stroke-width="1.5" />
-    <line x1="78" y1="21" x2="78" y2="41" stroke="#58615E" stroke-width="1.35" stroke-dasharray="2 2" />
-    <path d="M74 37 L78 43 L82 37" fill="none" stroke="#58615E" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+  <svg viewBox="0 0 220 138" width="220" height="138" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="wt-lamp-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M 1 1 L 9 5 L 1 9 z" fill="#214DCC" />
+      </marker>
+      <marker id="wt-lamp-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M 1 1 L 9 5 L 1 9 z" fill="#58615E" />
+      </marker>
+    </defs>
+    <!-- Blueprint frame + ruler -->
+    <rect x="0.5" y="0.5" width="219" height="137" rx="3" fill="#F7F7F2" stroke="#CFD5D1" />
+    <line x1="8" y1="20" x2="212" y2="20" stroke="#CFD5D1" stroke-width="0.9" />
+    <g stroke="#AEB7B2" stroke-width="0.8">
+      <line x1="56" y1="20" x2="56" y2="24" />
+      <line x1="110" y1="20" x2="110" y2="25" />
+      <line x1="164" y1="20" x2="164" y2="24" />
+    </g>
+    <text x="10" y="13.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" fill="#58615E" letter-spacing="0.04em">02 · 1-DOF DIRECT DRIVE</text>
+    <text x="210" y="13.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" fill="#58615E">STATICS</text>
+
+    <!-- Ground reference / base hatching -->
+    <line x1="34" y1="116" x2="84" y2="116" stroke="#17221F" stroke-width="1.4" />
+    <g stroke="#AEB7B2" stroke-width="1">
+      <line x1="38" y1="116" x2="32" y2="123" />
+      <line x1="48" y1="116" x2="42" y2="123" />
+      <line x1="58" y1="116" x2="52" y2="123" />
+      <line x1="68" y1="116" x2="62" y2="123" />
+      <line x1="78" y1="116" x2="72" y2="123" />
+    </g>
+    <line x1="59" y1="116" x2="59" y2="95" stroke="#17221F" stroke-width="2" />
+
+    <!-- Horizontal datum + angle theta arc with ticks -->
+    <line x1="59" y1="84" x2="152" y2="84" stroke="#AEB7B2" stroke-width="1" stroke-dasharray="3 2.5" />
+    <path d="M 102 84 A 43 43 0 0 0 97.5 64" fill="none" stroke="#58615E" stroke-width="1.15" />
+    <line x1="100" y1="74" x2="105" y2="72" stroke="#58615E" stroke-width="0.9" />
+    <text x="108" y="79" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#17221F">θ</text>
+
+    <!-- Arm link + L dimension offset -->
+    <line x1="59" y1="84" x2="162" y2="41" stroke="#17221F" stroke-width="2.6" stroke-linecap="round" />
+    <!-- Dimension line for L -->
+    <line x1="55" y1="72" x2="156" y2="30" stroke="#58615E" stroke-width="0.9" stroke-dasharray="2 2" />
+    <text x="102" y="45" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#17221F">L</text>
+
+    <!-- Pivot motor concentric circles -->
+    <circle cx="59" cy="84" r="12" fill="#FFFFFF" stroke="#17221F" stroke-width="1.6" />
+    <circle cx="59" cy="84" r="4" fill="#214DCC" />
+
+    <!-- Torque balance arc tau around pivot -->
+    <path d="M 38 77 A 22 22 0 0 1 65 62" fill="none" stroke="#214DCC" stroke-width="1.5" marker-end="url(#wt-lamp-blue)" />
+    <text x="20" y="69" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#214DCC">τ</text>
+
+    <!-- CoM & gravity vector mg -->
+    <circle cx="162" cy="41" r="4.5" fill="#17221F" />
+    <line x1="162" y1="46" x2="162" y2="96" stroke="#58615E" stroke-width="1.5" stroke-dasharray="3 2" marker-end="url(#wt-lamp-ink)" />
+    <text x="169" y="88" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.5" font-weight="600" fill="#58615E">mg</text>
+
+    <!-- Back-drive bidirectional hand-push arc at tip -->
+    <path d="M 181 29 A 28 28 0 0 1 186 58" fill="none" stroke="#214DCC" stroke-width="1.5" marker-start="url(#wt-lamp-blue)" marker-end="url(#wt-lamp-blue)" />
+    <text x="145" y="122" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" fill="#214DCC">back-drivable</text>
   </svg>
 )}
 
 {type === 'pointcloud' && (
-  <svg viewBox="0 0 100 64" width="100" height="64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <rect x="0.5" y="0.5" width="99" height="63" rx="3" fill="#F7F7F2" stroke="#CFD5D1" />
-    <g fill="#58615E">
-      <circle cx="16" cy="24" r="1.8" /><circle cx="24" cy="18" r="1.8" /><circle cx="32" cy="23" r="1.8" />
-      <circle cx="18" cy="36" r="1.8" /><circle cx="28" cy="33" r="1.8" /><circle cx="36" cy="42" r="1.8" />
-      <circle cx="21" cy="47" r="1.8" /><circle cx="31" cy="48" r="1.8" />
+  <svg viewBox="0 0 220 138" width="220" height="138" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="wt-pc-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M 1 1 L 9 5 L 1 9 z" fill="#214DCC" />
+      </marker>
+    </defs>
+    <!-- Blueprint frame + ruler -->
+    <rect x="0.5" y="0.5" width="219" height="137" rx="3" fill="#F7F7F2" stroke="#CFD5D1" />
+    <line x1="8" y1="20" x2="212" y2="20" stroke="#CFD5D1" stroke-width="0.9" />
+    <g stroke="#AEB7B2" stroke-width="0.8">
+      <line x1="56" y1="20" x2="56" y2="24" />
+      <line x1="110" y1="20" x2="110" y2="25" />
+      <line x1="164" y1="20" x2="164" y2="24" />
     </g>
-    <line x1="43" y1="32" x2="55" y2="32" stroke="#214DCC" stroke-width="1.5" />
-    <ellipse cx="73" cy="22" rx="15" ry="5.5" fill="none" stroke="#214DCC" stroke-width="1.5" />
-    <ellipse cx="73" cy="33" rx="15" ry="5.5" fill="none" stroke="#17221F" stroke-width="1.5" />
-    <ellipse cx="73" cy="44" rx="15" ry="5.5" fill="none" stroke="#17221F" stroke-width="1.5" />
-    <line x1="58" y1="22" x2="58" y2="44" stroke="#17221F" stroke-width="1.25" />
-    <line x1="88" y1="22" x2="88" y2="44" stroke="#17221F" stroke-width="1.25" />
+    <text x="10" y="13.5" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8.5" fill="#58615E" letter-spacing="0.04em">03 · SLICE INTEGRAL</text>
+    <text x="210" y="13.5" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" fill="#58615E">3D GEO</text>
+
+    <!-- Left: Raw scan scatter + filter boundary -->
+    <rect x="14" y="34" width="64" height="72" rx="2" fill="#FFFFFF" stroke="#AEB7B2" stroke-width="1" stroke-dasharray="3 2" />
+    <!-- Interior valid points -->
+    <g fill="#17221F">
+      <circle cx="32" cy="48" r="1.8" /><circle cx="46" cy="45" r="1.8" /><circle cx="58" cy="49" r="1.8" />
+      <circle cx="28" cy="60" r="1.8" /><circle cx="62" cy="62" r="1.8" /><circle cx="29" cy="74" r="1.8" />
+      <circle cx="61" cy="76" r="1.8" /><circle cx="35" cy="88" r="1.8" /><circle cx="48" cy="91" r="1.8" />
+      <circle cx="59" cy="87" r="1.8" />
+    </g>
+    <!-- Stray noise outliers outside contour -->
+    <g fill="#AEB7B2" stroke="#58615E" stroke-width="0.6">
+      <circle cx="19" cy="40" r="1.8" /><circle cx="71" cy="41" r="1.8" />
+      <circle cx="18" cy="82" r="1.8" /><circle cx="72" cy="96" r="1.8" />
+    </g>
+    <!-- Filtered contour boundary dashed -->
+    <ellipse cx="46" cy="69" rx="18" ry="23" fill="none" stroke="#214DCC" stroke-width="1.15" stroke-dasharray="2.5 2" />
+    <text x="46" y="122" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" fill="#58615E">FILTER BOUND</text>
+
+    <!-- Arrow -->
+    <line x1="84" y1="70" x2="105" y2="70" stroke="#214DCC" stroke-width="1.5" marker-end="url(#wt-pc-arr)" />
+
+    <!-- Right: Clean layered slices with Δz dimension -->
+    <g fill="none">
+      <line x1="118" y1="44" x2="118" y2="94" stroke="#17221F" stroke-width="1.2" />
+      <line x1="176" y1="44" x2="176" y2="94" stroke="#17221F" stroke-width="1.2" />
+      <ellipse cx="147" cy="44" rx="29" ry="8.5" fill="#E8EEFA" stroke="#214DCC" stroke-width="1.4" />
+      <ellipse cx="147" cy="61" rx="29" ry="8.5" stroke="#17221F" stroke-width="1.25" />
+      <ellipse cx="147" cy="78" rx="29" ry="8.5" stroke="#17221F" stroke-width="1.25" />
+      <ellipse cx="147" cy="94" rx="29" ry="8.5" stroke="#58615E" stroke-width="1.15" stroke-dasharray="3 2" />
+    </g>
+
+    <!-- Δz vertical dimension ticks -->
+    <line x1="184" y1="61" x2="195" y2="61" stroke="#214DCC" stroke-width="0.9" />
+    <line x1="184" y1="78" x2="195" y2="78" stroke="#214DCC" stroke-width="0.9" />
+    <line x1="191" y1="61" x2="191" y2="78" stroke="#214DCC" stroke-width="1.2" />
+    <text x="197" y="73" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="9.2" font-weight="600" fill="#214DCC">Δz</text>
+
+    <text x="147" y="122" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="8" fill="#17221F">∑ A·Δz VOLUME</text>
   </svg>
 )}

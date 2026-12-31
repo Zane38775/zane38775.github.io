@@ -11,7 +11,7 @@ date: "Dec 2023 – Feb 2024"
 lastVerified: "Dec 2026"
 evidenceType: "Algorithmic pipeline notes · industrial data confidential"
 diagramType: "pointcloud"
-diagramCaption: "Fig. 04 — Raw point cloud to slice-based contour refinement and watertight volume estimation."
+diagramCaption: "Fig. 02 — Raw point cloud to slice-based contour refinement and watertight volume estimation."
 openQuestion: "Which boundary-outlier signatures remain hardest to separate from genuine structural dents without manual inspection?"
 emailSubject: "Question about Point-Cloud 3D Reconstruction"
 ---
@@ -26,6 +26,8 @@ emailSubject: "Question about Point-Cloud 3D Reconstruction"
 ## 2. System Architecture & Key Trade-offs
 
 The pipeline decomposes 3D reconstruction into explicit geometric filtering stages before computing volume, making intermediate cross-sections inspectable rather than relying on a single global meshing pass.
+
+<!-- work-tradeoff-diagram:pointcloud -->
 
 ### Key engineering trade-off
 

@@ -1,5 +1,21 @@
 [
   {
+    "slug": "vibe-box",
+    "index": "00",
+    "title": "Vibe Box",
+    "category": "Earlier Prototype · Precursor to VIBOO",
+    "question": "How can one physical station coordinate room energy, audio, and reactive lighting?",
+    "tradeoff": "Built as an exploratory AI-assisted DJ station prototype (AI audio, Arduino, reactive LED arrays, and built-in speaker) at Innox Summer Camp 2026; its lessons informed VIBOO’s narrower focus on low-attention tactile queue override.",
+    "evidenceType": "Earlier prototype / precursor to VIBOO · Best Project Award (Innox Summer Camp 2026)",
+    "role": "Builder — embedded & AI",
+    "stage": "Earlier prototype (Innox Summer Camp 2026 · Best Project Award)",
+    "date": "2026",
+    "lastVerified": "Dec 2026",
+    "published": false,
+    "precursorOf": "viboo",
+    "diagramType": "none"
+  },
+  {
     "slug": "canine-collar",
     "index": "01",
     "title": "Canine Stress & Behavior Collar",

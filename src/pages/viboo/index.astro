@@ -1,7 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
 import VibooFlowDiagram from '../../components/VibooFlowDiagram.astro';
+import VibooLayersDiagram from '../../components/VibooLayersDiagram.astro';
 import profile from '../../data/profile.json';
+import projects from '../../data/projects.json';
+
+const vibeBox = projects.find((p) => p.slug === 'vibe-box');
+const lineage = profile.vibooLineage;
 ---
 
 <Base
@@ -74,12 +79,52 @@ import profile from '../../data/profile.json';
     </div>
   </section>
 
-  <!-- Role / Focus / Boundaries -->
-  <section class="section section--tinted">
+  <!-- Abstract System Layers & Precursor Lineage -->
+  <section class="section section--tinted" aria-labelledby="lineage-heading">
     <div class="container">
       <div class="section-head">
         <div>
-          <p class="kicker">02 · Scope &amp; Evidence Boundaries</p>
+          <p class="kicker">02 · Origin &amp; Abstract Architecture</p>
+          <h2 id="lineage-heading" class="section-title">
+            Three abstract control layers &amp; the Vibe Box precursor
+          </h2>
+        </div>
+        <p class="section-note">
+          VIBOO separates sequencing, tactile host intervention, and audio playback into three
+          cooperating layers. Its problem framing evolved out of an earlier camp prototype rather
+          than inheriting that prototype’s hardware directly.
+        </p>
+      </div>
+
+      <VibooLayersDiagram />
+
+      <div class="cards-grid" style="margin-top: 24px;">
+        <article class="note-card">
+          <p class="mono">ORIGIN / PRECURSOR · {lineage.precursorYear}</p>
+          <h3>{lineage.precursorName} — {lineage.precursorRelation}</h3>
+          <p>{lineage.precursorSummary}</p>
+          {vibeBox && (
+            <p class="mono" style="margin-top: 4px;">
+              Recorded context: {vibeBox.stage} · {vibeBox.role}
+            </p>
+          )}
+        </article>
+
+        <article class="note-card">
+          <p class="mono">LINEAGE BOUNDARY</p>
+          <h3>Why Vibe Box and VIBOO are documented separately</h3>
+          <p>{lineage.currentSeparation}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Role / Focus / Boundaries -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="kicker">03 · Scope &amp; Evidence Boundaries</p>
           <h2 class="section-title">What I own, what we’re building, and what remains open</h2>
         </div>
       </div>
@@ -129,10 +174,10 @@ import profile from '../../data/profile.json';
   </section>
 
   <!-- Invitation to discuss -->
-  <section class="section">
+  <section class="section section--tinted">
     <div class="container two-col">
       <div class="col-5">
-        <p class="kicker">03 · Discuss VIBOO</p>
+        <p class="kicker">04 · Discuss VIBOO</p>
         <h2 class="section-title">Tell me about a time the party playlist lost the room.</h2>
       </div>
       <div class="col-7">

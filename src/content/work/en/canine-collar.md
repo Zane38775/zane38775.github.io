@@ -27,6 +27,8 @@ emailSubject: "Question about Canine Stress & Behavior Collar"
 
 The prototype pairs an **ESP32-S3** microcontroller with an **MPU6050 6-axis IMU** on a compact collar board. Rather than building an opaque black-box classifier that fires automatic alarms, the architecture separates continuous motion capture from an edge analyzer with a **human-in-the-loop** review layer.
 
+<!-- work-tradeoff-diagram:collar -->
+
 ### Key engineering trade-off
 
 - **Option considered — threshold alerts directly on raw IMU readings:** Simple to implement on-device and minimal bandwidth, but highly vulnerable to false positives from normal play, scratching, or collar slippage.
