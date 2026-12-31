@@ -1,0 +1,47 @@
+[
+  {
+    "slug": "canine-collar",
+    "index": "01",
+    "title": "Canine Stress & Behavior Collar",
+    "category": "Embedded · Sensing · ML",
+    "question": "Which motion signals deserve the owner’s attention?",
+    "tradeoff": "Paired an ESP32-S3 + 6-axis IMU wearable with edge summarization and human-in-the-loop filtering to suppress alert fatigue, rather than forwarding raw threshold spikes.",
+    "evidenceType": "Architecture & prototype notes · field test limits stated",
+    "role": "Final-year project — embedded hardware & software",
+    "stage": "Completed prototype (HKUST FYP)",
+    "date": "2025 – 2026",
+    "lastVerified": "Dec 2026",
+    "published": true,
+    "diagramType": "collar"
+  },
+  {
+    "slug": "desk-lamp",
+    "index": "02",
+    "title": "Direct-Drive Articulated Desk Lamp",
+    "category": "Mechatronics · Motion Control",
+    "question": "What should one joint prove before five move together?",
+    "tradeoff": "Isolated a single brushless direct-drive joint to validate gravity compensation, back-drivable hand positioning, and holding stability before committing to a five-axis arm.",
+    "evidenceType": "Single-joint trade-off notes · load & thermal pending",
+    "role": "Independent hardware exploration",
+    "stage": "Single-joint architecture & verification",
+    "date": "2026",
+    "lastVerified": "Dec 2026",
+    "published": true,
+    "diagramType": "lamp"
+  },
+  {
+    "slug": "point-cloud-volume",
+    "index": "03",
+    "title": "Point-Cloud 3D Reconstruction & Volume Estimation",
+    "category": "3D Geometry · Algorithms",
+    "question": "How do you keep noisy scan edges from distorting a volume estimate?",
+    "tradeoff": "Inserted slice-based contour refinement ahead of meshing and volume integration to reject boundary artifacts from raw tank scans instead of relying on unfiltered surface fitting.",
+    "evidenceType": "Algorithmic pipeline notes · industrial data confidential",
+    "role": "Graphics Algorithm Engineer Intern (Bright Dream Robotics)",
+    "stage": "Internship deliverable",
+    "date": "Dec 2023 – Feb 2024",
+    "lastVerified": "Dec 2026",
+    "published": true,
+    "diagramType": "pointcloud"
+  }
+]

@@ -1,0 +1,124 @@
+---
+interface Props {
+  type: 'collar' | 'lamp' | 'pointcloud';
+  caption: string;
+}
+
+const { type, caption } = Astro.props;
+
+const specs = {
+  collar: {
+    header: 'SYSTEM PIPELINE · INPUT → FILTERING → HUMAN-IN-THE-LOOP FEEDBACK',
+    boxes: [
+      { step: '01 · SENSING', title: 'Collar Node', sub: 'ESP32-S3 + MPU6050 6-axis IMU', accent: false },
+      { step: '02 · TRANSPORT & EDGE', title: 'Windowed Telemetry', sub: 'Structured JSON to edge analyzer', accent: false },
+      { step: '03 · DECISION', title: 'Filtered Summary', sub: 'Anomaly review to curb alert fatigue', accent: true },
+    ],
+    footer: 'Scope: prototype PCB + firmware-to-edge pipeline · Continuous BLE runtime & cross-breed error rates remain unverified field limits',
+  },
+  lamp: {
+    header: 'SINGLE-JOINT CONTROL LOOP · ANGLE SENSING → GRAVITY COMPENSATION → COMPLIANCE',
+    boxes: [
+      { step: '01 · INPUT', title: 'Angle + Hand Force', sub: 'Joint encoder + direct manual push', accent: false },
+      { step: '02 · CONTROL', title: 'Torque Balance', sub: 'Gravity feedforward + compliant hold', accent: true },
+      { step: '03 · ACTUATION', title: 'Direct-Drive Joint', sub: 'Gearless brushless single-axis test', accent: false },
+    ],
+    footer: 'Scope: single-joint architecture & trade-off study · Load ceiling, thermal rise & five-axis coordination are pending bench validation',
+  },
+  pointcloud: {
+    header: 'GEOMETRY PIPELINE · RAW SCAN → SLICE REFINEMENT → VOLUME INTEGRATION',
+    boxes: [
+      { step: '01 · INPUT', title: 'Raw Point Cloud', sub: 'Industrial tank scan with edge noise', accent: false },
+      { step: '02 · REFINEMENT', title: 'Slice Contour Filter', sub: '2D cross-section outlier rejection', accent: true },
+      { step: '03 · OUTPUT', title: '3D Mesh & Volume', sub: 'Clean shell build & volume integration', accent: false },
+    ],
+    footer: 'Scope: Python / C++ / OpenCV / NumPy internship pipeline · Raw industrial scans and client benchmarks remain confidential',
+  },
+};
+
+const spec = specs[type];
+---
+
+<figure>
+  <div class="diagram-frame diagram-frame--wide">
+    <svg
+      viewBox="0 0 920 226"
+      width="920"
+      height="226"
+      role="img"
+      aria-label={caption}
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <marker id={`wd-arrow-${type}`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 1 1 L 9 5 L 1 9 z" fill="#214DCC" />
+        </marker>
+      </defs>
+
+      <rect x="0.5" y="0.5" width="919" height="225" rx="4" fill="#F7F7F2" stroke="#CFD5D1" />
+      <line x1="24" y1="42" x2="896" y2="42" stroke="#CFD5D1" />
+      <text x="24" y="27" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#58615E" letter-spacing="0.05em">{spec.header}</text>
+
+      {spec.boxes.map((box, idx) => {
+        const x = 24 + idx * 308;
+        return (
+          <g>
+            <rect
+              x={x}
+              y="66"
+              width="256"
+              height="98"
+              rx="4"
+              fill={box.accent ? '#E8EEFA' : '#FAFAF6'}
+              stroke={box.accent ? '#214DCC' : '#17221F'}
+              stroke-width={box.accent ? '1.75' : '1.4'}
+            />
+            <text
+              x={x + 18}
+              y="91"
+              font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+              font-size="10.5"
+              fill={box.accent ? '#214DCC' : '#58615E'}
+              font-weight={box.accent ? '600' : '400'}
+            >
+              {box.step}
+            </text>
+            <text
+              x={x + 18}
+              y="121"
+              font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+              font-size="16"
+              font-weight="600"
+              fill="#17221F"
+            >
+              {box.title}
+            </text>
+            <text
+              x={x + 18}
+              y="145"
+              font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+              font-size="12"
+              fill="#58615E"
+            >
+              {box.sub}
+            </text>
+            {idx < 2 && (
+              <line
+                x1={x + 256}
+                y1="115"
+                x2={x + 300}
+                y2="115"
+                stroke="#214DCC"
+                stroke-width="1.75"
+                marker-end={`url(#wd-arrow-${type})`}
+              />
+            )}
+          </g>
+        );
+      })}
+
+      <text x="24" y="202" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10" fill="#58615E">{spec.footer}</text>
+    </svg>
+  </div>
+  <figcaption class="diagram-caption">{caption}</figcaption>
+</figure>

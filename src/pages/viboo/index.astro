@@ -1,0 +1,155 @@
+---
+import Base from '../../layouts/Base.astro';
+import VibooFlowDiagram from '../../components/VibooFlowDiagram.astro';
+import profile from '../../data/profile.json';
+---
+
+<Base
+  title="VIBOO — Interaction Design Notes · Zane Cheng"
+  description="How VIBOO separates AI queue suggestion from physical host override at house parties—interaction concept, founder scope, and verified vs. open engineering questions."
+  canonicalPath="/viboo/"
+  ogType="article"
+>
+  <section class="page-header">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">VIBOO</span>
+      </nav>
+      <p class="kicker">Flagship Product · Interaction Design Notes</p>
+      <h1 class="page-title">The software suggests. The host decides.</h1>
+      <p class="page-lead">
+        At a house party, a playlist often drifts away from the room, yet fixing it usually pulls
+        the host back to a laptop or phone screen. VIBOO explores a physical instrument for
+        AI-assisted DJing where software handles routine sequencing and tactile controls let the
+        host step in immediately.
+      </p>
+
+      <dl class="meta-bar">
+        <div>
+          <dt>Role</dt>
+          <dd>Co-founder &amp; CEO</dd>
+        </div>
+        <div>
+          <dt>Domain</dt>
+          <dd>Physical AI Instrument · House Parties</dd>
+        </div>
+        <div>
+          <dt>Public Scope</dt>
+          <dd>Interaction concept &amp; control model</dd>
+        </div>
+        <div>
+          <dt>Last Checked</dt>
+          <dd class="mono">{profile.lastUpdated}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Scenario & Two-Row Diagram -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="kicker">01 · The Host Override Moment</p>
+          <h2 class="section-title">Changing the next track without breaking the room</h2>
+        </div>
+        <p class="section-note">
+          Picture a mid-evening conversation: Track A is playing well, the software already lined up
+          Track B, and a friend asks for Track C. The host should be able to redirect the queue in a
+          single physical motion without cutting off Track A or staring into menus.
+        </p>
+      </div>
+
+      <VibooFlowDiagram />
+
+      <div class="callout" style="margin-top: 24px;">
+        <p>
+          <strong>Public boundary:</strong> This page shares the interaction model and control
+          principles only. No industrial-design exterior, mechanical enclosure drawing, or
+          unverified performance benchmark is published here.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Role / Focus / Boundaries -->
+  <section class="section section--tinted">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <p class="kicker">02 · Scope &amp; Evidence Boundaries</p>
+          <h2 class="section-title">What I own, what we’re building, and what remains open</h2>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <article class="note-card">
+          <p class="mono">01 / MY ROLE</p>
+          <h3>Product definition &amp; systems integration</h3>
+          <ul>
+            <li>Defining the host-first control loop between AI track sequencing and immediate physical intervention.</li>
+            <li>Leading embedded-to-software architecture decisions, prototyping priorities, and user-testing synthesis.</li>
+            <li>Coordinating hardware exploration, software iteration, and external partner conversations in Hong Kong.</li>
+          </ul>
+        </article>
+
+        <article class="note-card">
+          <p class="mono">02 / CURRENT FOCUS</p>
+          <h3>Reliable handoff between suggestion and override</h3>
+          <ul>
+            <li>Keeping queue transitions predictable when the host accepts the software default versus overriding late in a track.</li>
+            <li>Validating tactile control ergonomics and audio/control state feedback on real hardware prototypes.</li>
+            <li>Testing how non-DJ hosts understand queue state at a glance in noisy, low-attention social settings.</li>
+          </ul>
+        </article>
+
+        <article class="note-card">
+          <p class="mono">03 / VERIFIED DESIGN PRINCIPLES</p>
+          <h3>What guides current engineering decisions</h3>
+          <ul>
+            <li><strong>Never hijack the floor:</strong> Overriding the upcoming slot must preserve the currently playing track until handoff.</li>
+            <li><strong>Low screen dependency:</strong> Routine status should be legible in under two seconds so hosts stay present with guests.</li>
+            <li><strong>Graceful fallback:</strong> If the host never touches a control, the queue still progresses coherently on its own.</li>
+          </ul>
+        </article>
+
+        <article class="note-card">
+          <p class="mono">04 / OPEN QUESTIONS</p>
+          <h3>What we are still testing before broad claims</h3>
+          <ul>
+            <li>Which tactile gestures remain intuitive to first-time hosts without a verbal walkthrough?</li>
+            <li>How should override latency, cue preview, and transition timing adapt when a room’s energy shifts abruptly?</li>
+            <li>What long-session reliability and hardware cost trade-offs hold up outside controlled demos?</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Invitation to discuss -->
+  <section class="section">
+    <div class="container two-col">
+      <div class="col-5">
+        <p class="kicker">03 · Discuss VIBOO</p>
+        <h2 class="section-title">Tell me about a time the party playlist lost the room.</h2>
+      </div>
+      <div class="col-7">
+        <p class="section-note" style="margin-bottom: 24px;">
+          If you are an investor, hardware or industrial-design collaborator, or a host who cares
+          about how music shapes a gathering, I’d be glad to compare notes.
+        </p>
+        <div class="actions">
+          <a
+            class="btn btn--primary"
+            href={`mailto:${profile.email}?subject=VIBOO%20%E2%80%94%20Conversation`}
+          >
+            Email Zane about VIBOO
+          </a>
+          <a class="text-action" href="/#work">Browse engineering notes &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

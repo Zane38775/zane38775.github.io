@@ -1,0 +1,109 @@
+{
+  "name": "Zane Cheng",
+  "fullName": "Ziheng (Zane) Cheng",
+  "nativeName": "程子恒",
+  "role": "Co-founder & CEO of VIBOO",
+  "identityLine": "Zane Cheng · Co-founder & CEO of VIBOO",
+  "backgroundLine": "HKUST · Systems Design / Embedded Systems & Software",
+  "backgroundLineCompact": "HKUST · Embedded systems & software",
+  "heroHeadline": "I’m building VIBOO, a physical instrument for AI-assisted DJing at house parties.",
+  "heroQuestion": "How can a host spend less time looking at a screen and still change the music on the spot?",
+  "location": "Hong Kong SAR",
+  "languages": "Mandarin (native) · English (fluent)",
+  "interests": "Photography · Music production · Table tennis",
+  "email": "chengziheng0621@outlook.com",
+  "github": "https://github.com/Zane38775",
+  "githubHandle": "github.com/Zane38775",
+  "siteUrl": "https://zane38775.github.io",
+  "lastUpdated": "Dec 2026",
+  "lastUpdatedIso": "2026-12-31",
+  "approach": [
+    "I studied Integrative Systems & Design (CS Stream) and Big Data Technology at HKUST, working across embedded sensing, computer vision, and 3D point-cloud reconstruction.",
+    "In each project note, I start with the person and the constraint, trace the path from input to decision and feedback, and separate what has been tested from what still needs verification."
+  ],
+  "now": {
+    "updatedLabel": "Updated Dec 2026",
+    "product": "Defining the software-to-physical control loop for VIBOO so house-party hosts can accept an AI-suggested queue or step in manually without staring at a screen.",
+    "engineering": "Prototyping single-joint direct-drive mechanics and embedded control loops where tactile overrides stay predictable under real physical constraints.",
+    "collaboration": "Open to conversations with hardware/industrial-design collaborators, early testers, and investors interested in physical AI instruments."
+  },
+  "education": [
+    {
+      "period": "Sep 2022 – Jun 2026",
+      "degree": "BSc, Integrative Systems & Design (CS Stream) + Big Data Technology",
+      "institution": "The Hong Kong University of Science and Technology (HKUST)",
+      "location": "Hong Kong",
+      "notes": "Focus on embedded hardware prototyping, machine learning, computer vision, 3D modeling, and systems engineering."
+    },
+    {
+      "period": "Jan 2025 – May 2025",
+      "degree": "Semester Exchange — Computer Science & Mathematics",
+      "institution": "National University of Singapore (NUS)",
+      "location": "Singapore",
+      "notes": "Undergraduate exchange focusing on computer science and mathematical foundations."
+    },
+    {
+      "period": "Jun 2023 – Aug 2023",
+      "degree": "Summer Exchange — Central & Eastern European Study",
+      "institution": "Charles University",
+      "location": "Prague",
+      "notes": "Interdisciplinary summer academic program."
+    }
+  ],
+  "experience": [
+    {
+      "period": "2026 – Present",
+      "role": "Co-founder & CEO",
+      "org": "VIBOO",
+      "location": "Hong Kong",
+      "summary": "Leading product definition, human-in-the-loop interaction design, and systems integration for a physical AI-assisted DJ instrument designed for house parties."
+    },
+    {
+      "period": "Jun 2025 – Sep 2025",
+      "role": "AI & Computer Vision Engineer Intern",
+      "org": "Fase Technology",
+      "location": "Hong Kong",
+      "summary": "Built an on-premise real-time vehicle-recognition pipeline combining YOLOv8 and ByteTrack tracking with LLM-assisted vehicle attribute and multi-region plate parsing."
+    },
+    {
+      "period": "Jun 2024 – Jun 2025",
+      "role": "Undergraduate Researcher (UROP)",
+      "org": "HKUST",
+      "location": "Hong Kong",
+      "summary": "Trained and evaluated U-Net and DeepLabV3 semantic segmentation pipelines in PyTorch for photo-based food nutrition analysis, covering data analysis and visualization."
+    },
+    {
+      "period": "Dec 2023 – Feb 2024",
+      "role": "Graphics Algorithm Engineer Intern",
+      "org": "Bright Dream Robotics",
+      "location": "Guangdong",
+      "summary": "Developed point-cloud processing, slice-based contour refinement, and 3D surface reconstruction algorithms in Python and C++ for industrial tank volume estimation."
+    }
+  ],
+  "honors": [
+    {
+      "year": "2024 – 2026",
+      "title": "Student Ambassador — Academy of Interdisciplinary Studies",
+      "org": "HKUST"
+    },
+    {
+      "year": "2023",
+      "title": "Bronze Medal — “Our Livable City, We Engineer”",
+      "org": "The Hong Kong Institution of Engineers (HKIE)"
+    }
+  ],
+  "capabilities": [
+    {
+      "group": "Embedded & Hardware",
+      "items": ["Microcontrollers (ESP32-S3, Arduino)", "C / C++", "6-axis IMU & sensor integration", "Direct-drive actuation prototyping", "PCB bring-up"]
+    },
+    {
+      "group": "Algorithms & Vision",
+      "items": ["Point-cloud processing & 3D reconstruction", "Signal filtering & event windowing", "YOLOv8 / ByteTrack", "Semantic segmentation (PyTorch, OpenCV)"]
+    },
+    {
+      "group": "Systems & Software",
+      "items": ["Python", "TypeScript / JavaScript", "Real-time edge pipelines", "Human-in-the-loop interaction design"]
+    }
+  ]
+}

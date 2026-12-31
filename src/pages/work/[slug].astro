@@ -1,0 +1,100 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import WorkDiagram from '../../components/WorkDiagram.astro';
+import profile from '../../data/profile.json';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('work');
+  return entries.map((entry) => ({
+    params: { slug: entry.data.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const data = entry.data;
+---
+
+<Base
+  title={`${data.title} — Engineering Note · Zane Cheng`}
+  description={data.summary}
+  canonicalPath={`/work/${data.slug}/`}
+  ogType="article"
+>
+  <section class="page-header">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/#work">Work</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">/{data.index}</span>
+      </nav>
+
+      <p class="kicker">Engineering Note /{data.index} &middot; {data.category}</p>
+      <h1 class="page-title">{data.title}</h1>
+      <p class="page-lead">{data.question}</p>
+
+      <dl class="meta-bar">
+        <div>
+          <dt>Role</dt>
+          <dd>{data.role}</dd>
+        </div>
+        <div>
+          <dt>Stage</dt>
+          <dd>{data.stage}</dd>
+        </div>
+        <div>
+          <dt>Period</dt>
+          <dd class="mono">{data.date}</dd>
+        </div>
+        <div>
+          <dt>Last Checked</dt>
+          <dd class="mono">{data.lastVerified}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- System Diagram -->
+  <section class="section">
+    <div class="container">
+      <WorkDiagram type={data.diagramType} caption={data.diagramCaption} />
+    </div>
+  </section>
+
+  <!-- Three-Part Engineering Note -->
+  <section class="section section--tinted">
+    <div class="container">
+      <article class="article-body">
+        <Content />
+      </article>
+    </div>
+  </section>
+
+  <!-- Open Question & Next Actions -->
+  <section class="section">
+    <div class="container two-col">
+      <div class="col-5">
+        <p class="kicker">Next Open Question</p>
+        <h2 class="section-title">What I would test next</h2>
+      </div>
+      <div class="col-7">
+        <div class="callout" style="margin-bottom: 24px;">
+          <p>{data.openQuestion}</p>
+        </div>
+        <div class="actions">
+          <a
+            class="btn btn--primary"
+            href={`mailto:${profile.email}?subject=${encodeURIComponent(data.emailSubject)}`}
+          >
+            Discuss this project
+          </a>
+          <a class="text-action" href="/#work">&larr; Back to selected work</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

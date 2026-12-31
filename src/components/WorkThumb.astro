@@ -1,0 +1,46 @@
+---
+interface Props {
+  type: 'collar' | 'lamp' | 'pointcloud';
+}
+
+const { type } = Astro.props;
+---
+
+{type === 'collar' && (
+  <svg viewBox="0 0 100 64" width="100" height="64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0.5" y="0.5" width="99" height="63" rx="3" fill="#F7F7F2" stroke="#CFD5D1" />
+    <path d="M10 38 L22 38 L27 24 L33 44 L39 30 L45 38 L56 38" fill="none" stroke="#17221F" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+    <line x1="56" y1="38" x2="68" y2="38" stroke="#58615E" stroke-width="1.25" stroke-dasharray="2 2" />
+    <rect x="68" y="25" width="22" height="26" rx="3" fill="#E8EEFA" stroke="#214DCC" stroke-width="1.4" />
+    <circle cx="79" cy="38" r="4" fill="#214DCC" />
+  </svg>
+)}
+
+{type === 'lamp' && (
+  <svg viewBox="0 0 100 64" width="100" height="64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0.5" y="0.5" width="99" height="63" rx="3" fill="#F7F7F2" stroke="#CFD5D1" />
+    <circle cx="34" cy="40" r="11" fill="#FAFAF6" stroke="#17221F" stroke-width="1.75" />
+    <circle cx="34" cy="40" r="3.5" fill="#214DCC" />
+    <line x1="42" y1="33" x2="78" y2="17" stroke="#17221F" stroke-width="2" stroke-linecap="round" />
+    <path d="M22 28 A16 16 0 0 1 44 25" fill="none" stroke="#214DCC" stroke-width="1.5" />
+    <line x1="78" y1="21" x2="78" y2="41" stroke="#58615E" stroke-width="1.35" stroke-dasharray="2 2" />
+    <path d="M74 37 L78 43 L82 37" fill="none" stroke="#58615E" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+)}
+
+{type === 'pointcloud' && (
+  <svg viewBox="0 0 100 64" width="100" height="64" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0.5" y="0.5" width="99" height="63" rx="3" fill="#F7F7F2" stroke="#CFD5D1" />
+    <g fill="#58615E">
+      <circle cx="16" cy="24" r="1.8" /><circle cx="24" cy="18" r="1.8" /><circle cx="32" cy="23" r="1.8" />
+      <circle cx="18" cy="36" r="1.8" /><circle cx="28" cy="33" r="1.8" /><circle cx="36" cy="42" r="1.8" />
+      <circle cx="21" cy="47" r="1.8" /><circle cx="31" cy="48" r="1.8" />
+    </g>
+    <line x1="43" y1="32" x2="55" y2="32" stroke="#214DCC" stroke-width="1.5" />
+    <ellipse cx="73" cy="22" rx="15" ry="5.5" fill="none" stroke="#214DCC" stroke-width="1.5" />
+    <ellipse cx="73" cy="33" rx="15" ry="5.5" fill="none" stroke="#17221F" stroke-width="1.5" />
+    <ellipse cx="73" cy="44" rx="15" ry="5.5" fill="none" stroke="#17221F" stroke-width="1.5" />
+    <line x1="58" y1="22" x2="58" y2="44" stroke="#17221F" stroke-width="1.25" />
+    <line x1="88" y1="22" x2="88" y2="44" stroke="#17221F" stroke-width="1.25" />
+  </svg>
+)}

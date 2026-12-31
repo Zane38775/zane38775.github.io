@@ -1,0 +1,192 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroDiagram from '../components/HeroDiagram.astro';
+import WorkThumb from '../components/WorkThumb.astro';
+import profile from '../data/profile.json';
+import projects from '../data/projects.json';
+
+const publishedProjects = projects.filter((p) => p.published);
+---
+
+<Base
+  title="Zane Cheng — Co-founder & CEO of VIBOO"
+  description="Zane Cheng (HKUST) — Co-founder & CEO of VIBOO, building a physical instrument for AI-assisted DJing at house parties, alongside engineering notes across embedded sensing, direct-drive mechanics, and 3D geometry."
+  canonicalPath="/"
+>
+  <!-- 1. HERO -->
+  <section class="section section--first">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="identity-line">{profile.identityLine}</p>
+        <p class="background-line">{profile.backgroundLine}</p>
+        <h1 class="hero-h1">{profile.heroHeadline}</h1>
+        <p class="hero-question">{profile.heroQuestion}</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="/viboo/">Explore VIBOO</a>
+          <a class="text-action" href="#work">Selected work &rarr;</a>
+        </div>
+      </div>
+
+      <HeroDiagram />
+    </div>
+  </section>
+
+  <!-- 2. VIBOO FLAGSHIP -->
+  <section class="section section--tinted" aria-labelledby="viboo-heading">
+    <div class="container flagship-grid">
+      <div class="flagship-lead">
+        <p class="kicker">01 · Flagship Focus</p>
+        <h2 id="viboo-heading" class="section-title">
+          A friend requests a song. What happens to the queue?
+        </h2>
+      </div>
+      <div class="flagship-body">
+        <p>
+          We’re designing software to help hosts pick tracks, order the set, and manage playback.
+          Physical controls would let the host change what comes next on the spot and return to the
+          conversation—without stepping away to manage a laptop or phone screen.
+        </p>
+        <p>
+          Why combine software with a physical instrument? Because party hosting is a social loop,
+          not a desk workflow. Automation should carry the routine sequencing while tactile control
+          keeps final editorial judgment firmly with the host.
+        </p>
+        <div class="flagship-meta">
+          <span class="boundary-tag">Interaction concept · public design notes only</span>
+          <a class="text-action" href="/viboo/">Read the design notes &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SELECTED ENGINEERING WORK -->
+  <section id="work" class="section" aria-labelledby="work-heading">
+    <div class="container">
+      <span id="projects" class="sr-only" aria-hidden="true"></span>
+      <div class="section-head">
+        <div>
+          <p class="kicker">02 · Selected Engineering Work</p>
+          <h2 id="work-heading" class="section-title">Engineering decisions in practice.</h2>
+        </div>
+        <p class="section-note">
+          Each note frames one real constraint, the system trade-off chosen, and what remains
+          unverified.
+        </p>
+      </div>
+
+      <div class="work-list">
+        {publishedProjects.map((project) => (
+          <a class="work-row" href={`/work/${project.slug}/`}>
+            <div class="work-row__thumb">
+              <div class="work-thumb-box">
+                <WorkThumb type={project.diagramType as 'collar' | 'lamp' | 'pointcloud'} />
+              </div>
+              <span class="work-row__index">/{project.index} &middot; {project.date}</span>
+            </div>
+
+            <div>
+              <h3 class="work-row__title">{project.title}</h3>
+              <p class="work-row__question">{project.question}</p>
+            </div>
+
+            <div class="work-row__tradeoff-col">
+              <span class="work-row__label">Engineering trade-off</span>
+              <p class="work-row__tradeoff">{project.tradeoff}</p>
+            </div>
+
+            <div class="work-row__evidence">
+              <div>
+                <span class="work-row__label">Evidence boundary</span>
+                <p class="work-row__evidence-text">{project.evidenceType}</p>
+              </div>
+              <span class="work-row__cta">Read note &rarr;</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. BACKGROUND & APPROACH (preserves #about, #skills, #experience anchors) -->
+  <section id="about" class="section section--tinted" aria-labelledby="approach-heading">
+    <div class="container two-col">
+      <span id="skills" class="sr-only" aria-hidden="true"></span>
+      <span id="experience" class="sr-only" aria-hidden="true"></span>
+      <div class="col-5">
+        <p class="kicker">03 · Background &amp; Approach</p>
+        <h2 id="approach-heading" class="section-title">
+          Start with the constraint. Separate tested facts from open bets.
+        </h2>
+      </div>
+      <div class="col-7">
+        <div class="prose-stack">
+          {profile.approach.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </div>
+
+        <dl class="fact-strip">
+          <div class="fact-item">
+            <dt>Current focus</dt>
+            <dd>{profile.role}</dd>
+          </div>
+          <div class="fact-item">
+            <dt>Education</dt>
+            <dd>HKUST · ISD (CS) + Big Data, 2022–2026</dd>
+          </div>
+          <div class="fact-item">
+            <dt>Core domains</dt>
+            <dd>Embedded systems · Sensing · Vision &amp; 3D geometry</dd>
+          </div>
+          <div class="fact-item">
+            <dt>Last verified</dt>
+            <dd class="mono">{profile.now.updatedLabel}</dd>
+          </div>
+        </dl>
+
+        <div class="actions" style="margin-top: 24px;">
+          <a class="text-action" href="/about/">About &amp; now &rarr;</a>
+          <a class="text-action" href="/resume/">View résumé &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CONTACT -->
+  <section id="contact" class="section" aria-labelledby="contact-heading">
+    <div class="container contact-box">
+      <div class="col-5">
+        <p class="kicker">04 · Contact</p>
+        <h2 id="contact-heading" class="section-title">Start with a concrete problem.</h2>
+      </div>
+      <div class="col-7">
+        <p class="section-note" style="margin-bottom: 20px;">
+          Want to discuss VIBOO, hardware or industrial-design collaboration, or an engineering note
+          here? Email me the situation you’re working on and one question we could test together.
+        </p>
+        <a
+          class="contact-email"
+          href={`mailto:${profile.email}?subject=Hello%20Zane%20%E2%80%94%20VIBOO%20%2F%20Engineering`}
+        >
+          {profile.email}
+        </a>
+        <div class="actions">
+          <a
+            class="btn btn--primary"
+            href={`mailto:${profile.email}?subject=Hello%20Zane%20%E2%80%94%20VIBOO%20%2F%20Engineering`}
+          >
+            Email Zane
+          </a>
+          <a
+            class="text-action"
+            href={profile.github}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub ({profile.githubHandle}) &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

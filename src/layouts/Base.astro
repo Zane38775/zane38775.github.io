@@ -1,0 +1,37 @@
+---
+import Head from '../components/Head.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+}
+
+const { title, description, canonicalPath, ogType, noindex } = Astro.props;
+const currentPath = Astro.url.pathname;
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <Head
+      title={title}
+      description={description}
+      canonicalPath={canonicalPath}
+      ogType={ogType}
+      noindex={noindex}
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#top">Skip to main content</a>
+    <Header currentPath={currentPath} />
+    <main id="top">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

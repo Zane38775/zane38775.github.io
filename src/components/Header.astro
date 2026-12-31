@@ -1,0 +1,103 @@
+---
+import profile from '../data/profile.json';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+const navItems = [
+  { label: 'VIBOO', href: '/viboo/', match: '/viboo/' },
+  { label: 'Work', href: '/#work', match: '/work/' },
+  { label: 'About', href: '/about/', match: '/about/' },
+  { label: 'Resume', href: '/resume/', match: '/resume/' },
+  { label: 'Contact', href: '/#contact', match: '' },
+];
+
+const isCurrent = (match: string) =>
+  Boolean(match) && (currentPath === match || (match === '/work/' && currentPath.startsWith('/work/')));
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="site-brand" href="/" aria-current={currentPath === '/' ? 'page' : undefined}>
+      <span>{profile.name}</span>
+      <span class="site-brand__sub">VIBOO</span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Primary navigation">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          aria-current={isCurrent(item.match) ? 'page' : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <button
+      id="mobile-menu-toggle"
+      class="menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobile-nav"
+      aria-label="Open navigation menu"
+    >
+      <span id="mobile-menu-label">Menu</span>
+    </button>
+  </div>
+
+  <nav
+    id="mobile-nav"
+    class="nav-mobile"
+    aria-label="Mobile navigation"
+    hidden
+    inert
+  >
+    <div class="container nav-mobile__list">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          aria-current={isCurrent(item.match) ? 'page' : undefined}
+        >
+          <span>{item.label}</span>
+          <span class="mono" aria-hidden="true">→</span>
+        </a>
+      ))}
+    </div>
+  </nav>
+</header>
+
+<script is:inline>
+  (() => {
+    const toggle = document.getElementById('mobile-menu-toggle');
+    const panel = document.getElementById('mobile-nav');
+    const label = document.getElementById('mobile-menu-label');
+    if (!toggle || !panel || !label) return;
+
+    const setOpen = (open) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+      label.textContent = open ? 'Close' : 'Menu';
+      panel.hidden = !open;
+      panel.inert = !open;
+    };
+
+    toggle.addEventListener('click', () => {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    panel.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  })();
+</script>

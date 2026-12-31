@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import profile from '../data/profile.json';
+---
+
+<Base
+  title="Page Not Found — Zane Cheng"
+  description="The requested page could not be found on zane38775.github.io."
+  canonicalPath="/404.html"
+  noindex={true}
+>
+  <section class="section section--first">
+    <div class="container">
+      <p class="kicker">HTTP 404 · Route Not Found</p>
+      <h1 class="page-title">This page doesn’t exist here.</h1>
+      <p class="page-lead" style="margin-bottom: 28px;">
+        The link may have moved during the site refresh. You can jump straight back to the main
+        sections below.
+      </p>
+      <div class="actions">
+        <a class="btn btn--primary" href="/">Return home</a>
+        <a class="text-action" href="/viboo/">VIBOO notes &rarr;</a>
+        <a class="text-action" href="/#work">Selected work &rarr;</a>
+        <a class="text-action" href={`mailto:${profile.email}`}>Contact &rarr;</a>
+      </div>
+    </div>
+  </section>
+</Base>

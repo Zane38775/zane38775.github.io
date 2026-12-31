@@ -1,0 +1,147 @@
+---
+import Base from '../../layouts/Base.astro';
+import profile from '../../data/profile.json';
+import projects from '../../data/projects.json';
+
+const publishedProjects = projects.filter((p) => p.published);
+---
+
+<Base
+  title="Résumé — Zane Cheng"
+  description="Conservative, print-ready web résumé for Ziheng (Zane) Cheng — Co-founder & CEO of VIBOO, HKUST BSc in Integrative Systems & Design (CS) + Big Data Technology."
+  canonicalPath="/resume/"
+>
+  <section class="page-header no-print">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Resume</span>
+      </nav>
+      <div class="section-head" style="margin-bottom: 0;">
+        <div>
+          <p class="kicker">Conservative Web Résumé &middot; {profile.lastUpdated}</p>
+          <h1 class="page-title" style="margin-bottom: 10px;">Curriculum Vitae</h1>
+          <p class="page-lead">
+            Verified roles, education, and selected engineering notes formatted cleanly for both
+            screen reading and A4 PDF printing.
+          </p>
+        </div>
+        <div class="actions">
+          <button id="print-resume-btn" class="btn btn--primary" type="button">
+            Print / Save as PDF
+          </button>
+          <a class="btn btn--secondary" href={`mailto:${profile.email}`}>
+            Email Zane
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <article class="resume-sheet" aria-label="Résumé of Ziheng (Zane) Cheng">
+        <header class="resume-top">
+          <div>
+            <h2 class="resume-name">{profile.fullName}</h2>
+            <p class="resume-role">{profile.role} &middot; {profile.location}</p>
+          </div>
+          <div class="resume-contact">
+            <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            <a href={profile.github} target="_blank" rel="noopener noreferrer">{profile.githubHandle}</a>
+            <span>{profile.siteUrl.replace('https://', '')}</span>
+          </div>
+        </header>
+
+        <section class="resume-section">
+          <h3 class="resume-section-title">Experience &amp; Research</h3>
+          {profile.experience.map((item) => (
+            <div class="resume-entry">
+              <div class="resume-entry__date">{item.period}</div>
+              <div>
+                <div class="resume-entry__head">{item.role}</div>
+                <div class="resume-entry__org">{item.org} &middot; {item.location}</div>
+                <p class="resume-entry__text">{item.summary}</p>
+              </div>
+            </div>
+          ))}
+        </section>
+
+        <section class="resume-section">
+          <h3 class="resume-section-title">Education</h3>
+          {profile.education.map((edu) => (
+            <div class="resume-entry">
+              <div class="resume-entry__date">{edu.period}</div>
+              <div>
+                <div class="resume-entry__head">{edu.degree}</div>
+                <div class="resume-entry__org">{edu.institution} &middot; {edu.location}</div>
+                <p class="resume-entry__text">{edu.notes}</p>
+              </div>
+            </div>
+          ))}
+        </section>
+
+        <section class="resume-section">
+          <h3 class="resume-section-title">Selected Engineering Notes</h3>
+          {publishedProjects.map((project) => (
+            <div class="resume-entry">
+              <div class="resume-entry__date">{project.date}</div>
+              <div>
+                <div class="resume-entry__head">
+                  <a href={`/work/${project.slug}/`}>{project.title}</a>
+                </div>
+                <div class="resume-entry__org">{project.role}</div>
+                <p class="resume-entry__text">{project.tradeoff}</p>
+              </div>
+            </div>
+          ))}
+        </section>
+
+        <section class="resume-section">
+          <h3 class="resume-section-title">Technical Areas</h3>
+          {profile.capabilities.map((cap) => (
+            <div class="resume-entry">
+              <div class="resume-entry__date">{cap.group}</div>
+              <p class="resume-entry__text">{cap.items.join(' · ')}</p>
+            </div>
+          ))}
+        </section>
+
+        <section class="resume-section">
+          <h3 class="resume-section-title">Honors &amp; Service</h3>
+          {profile.honors.map((honor) => (
+            <div class="resume-entry">
+              <div class="resume-entry__date">{honor.year}</div>
+              <div>
+                <div class="resume-entry__head">{honor.title}</div>
+                <div class="resume-entry__org">{honor.org}</div>
+              </div>
+            </div>
+          ))}
+        </section>
+
+        <section class="resume-section">
+          <h3 class="resume-section-title">Additional</h3>
+          <div class="resume-entry">
+            <div class="resume-entry__date">Languages</div>
+            <p class="resume-entry__text">{profile.languages}</p>
+          </div>
+          <div class="resume-entry">
+            <div class="resume-entry__date">Version</div>
+            <p class="resume-entry__text">Conservative public summary · Verified {profile.lastUpdated}</p>
+          </div>
+        </section>
+      </article>
+    </div>
+  </section>
+</Base>
+
+<script is:inline>
+  (() => {
+    const btn = document.getElementById('print-resume-btn');
+    if (btn) {
+      btn.addEventListener('click', () => window.print());
+    }
+  })();
+</script>
